@@ -3,7 +3,7 @@
   "baseline": "approved",
   "baselineCommit": "9d549edf1956b5846f49510568b3e339e89eda80",
   "releaseStatus": "planned",
-  "currentWave": 2,
+  "currentWave": 3,
   "features": [
     {
       "id": "F01",
@@ -19,11 +19,11 @@
     },
     {
       "id": "F02",
-      "status": "local_pass",
+      "status": "completed",
       "wave": 2,
       "branch": "feature/f02-identity",
       "implementationCommit": "8048f23234872ccd32f0ee5d0117a67310ae9667",
-      "mergedCommit": null,
+      "mergedCommit": "dbd5233006bad6058a643a6f6cc516fb74ad5d4d",
       "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/2",
       "latestEvaluation": "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local.json",
       "implementerSession": "/root/f02_implementer",
