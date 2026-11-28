@@ -16,7 +16,7 @@ from accounts.forms import LoginForm, SignupForm
 def signup(request):
     if request.user.is_authenticated:
         return redirect('/')
-    form = SignupForm(request.POST if request.method == 'POST' else None)
+    form = SignupForm(request.POST if request.method == 'POST' else None, label_suffix='')
     if request.method == 'POST' and form.is_valid() and form.register():
         return redirect('accounts:login')
     return render(request, 'accounts/signup.html', {'form': form})
@@ -36,7 +36,7 @@ def login(request):
     destination = _local_return(request)
     if request.user.is_authenticated:
         return redirect(destination)
-    form = LoginForm(request, request.POST if request.method == 'POST' else None)
+    form = LoginForm(request, request.POST if request.method == 'POST' else None, label_suffix='')
     if request.method == 'POST' and form.is_valid():
         start_session(request, form.user)
         return redirect(destination)

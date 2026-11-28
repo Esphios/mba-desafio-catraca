@@ -12,6 +12,15 @@ class IdentityTests(TestCase):
     email = 'strasse@example.test'
     password = 'local-test-password-123'
 
+    def test_TEST_A06_account_forms_render_exact_field_labels(self):
+        for path, labels in ((SIGNUP, ('Nome', 'E-mail', 'Senha')), (LOGIN, ('E-mail', 'Senha'))):
+            with self.subTest(path=path):
+                page = self.client.get(path)
+                self.assertEqual(page.status_code, 200)
+                html = page.content.decode()
+                for label in labels:
+                    self.assertTrue(f'>{label}</label>' in html, f'Expected label {label!r}')
+
     def test_TEST_A06_signup_canonicalizes_email_and_hashes_participant_password(self):
         page = self.client.get(SIGNUP)
         self.assertContains(page, 'Criar conta')
