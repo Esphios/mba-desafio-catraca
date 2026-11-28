@@ -31,14 +31,14 @@
     },
     {
       "id": "F03",
-      "status": "planned",
+      "status": "implementing",
       "wave": 3,
-      "branch": null,
+      "branch": "feature/f03-events",
       "implementationCommit": null,
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
-      "implementerSession": null,
+      "implementerSession": "/root/f03_implementer",
       "integratedRequired": false
     },
     {
