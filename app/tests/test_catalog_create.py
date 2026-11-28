@@ -1,6 +1,8 @@
 from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
+from catraca_platform.clock import clock_now
 from coredata.models import Event
 from django.test import Client, TestCase
 
@@ -117,3 +119,28 @@ class CreateEventTests(TestCase):
         self.assertEqual(self.client.get(CREATE_URL).status_code, 403)
         self.assertEqual(self.client.post(CREATE_URL, self.payload).status_code, 403)
         self.assertEqual(Event.objects.count(), 0)
+
+
+class CatalogFoundationTests(TestCase):
+    def test_x02_migrated_postgres_uses_foundation_clock_for_drafts(self):
+        organizer = fixture_factory('organizer')
+        self.client.force_login(organizer)
+        start = clock_now().replace(microsecond=0)
+        local = start.astimezone(ZoneInfo('America/Sao_Paulo'))
+        self.assertFalse(Event.objects.exists())
+        data = {'name': 'Evento X02', 'venue': 'Galpão', 'capacity': '5', 'price': '123,45'}
+
+        past = (local - timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%S')
+        response = self.client.post(CREATE_URL, data | {'starts_at': past})
+        self.assertEqual(response.status_code, 422)
+        self.assertIn('starts_at', response.context['form'].errors)
+        self.assertFalse(Event.objects.exists())
+
+        future = (local + timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%S')
+        response = self.client.post(CREATE_URL, data | {'starts_at': future})
+        self.assertEqual(response.status_code, 302)
+        event = Event.objects.get()
+        self.assertEqual(event.owner_id, organizer.pk)
+        self.assertEqual(event.status, Event.Status.DRAFT)
+        self.assertEqual(event.starts_at, start + timedelta(days=1))
+        self.assertEqual(event.price_cents, 12_345)
