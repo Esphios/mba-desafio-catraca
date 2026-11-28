@@ -31,10 +31,10 @@
     },
     {
       "id": "F03",
-      "status": "implementing",
+      "status": "ready_for_review",
       "wave": 3,
       "branch": "feature/f03-events",
-      "implementationCommit": null,
+      "implementationCommit": "7c63e4e64f2e4c3d7732f308df52af5e0693ac41",
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
