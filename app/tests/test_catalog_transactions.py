@@ -7,7 +7,7 @@ from time import monotonic
 from unittest.mock import patch
 from uuid import uuid4
 
-from accounts.access import require_organizer
+from accounts.access import Unauthenticated, require_organizer
 from catalog import services
 from catalog.forms import EventEditForm
 from catalog.services import EventEdit, InvalidEventInput
@@ -169,6 +169,17 @@ class EventTransactionTests(TestCase):
             locked.save(update_fields=['capacity'])
             raise RuntimeError('rollback')
         self.assertEqual(self.event_state(), original)
+
+    def test_organizer_commands_reject_missing_actor_without_mutating(self):
+        original = self.event_state()
+        for command, args in (
+            (services.edit_event, (self.edit,)),
+            (services.publish_event, ()),
+        ):
+            with self.subTest(command=command.__name__):
+                with self.assertRaises(Unauthenticated):
+                    command(None, self.event.pk, *args)
+                self.assertEqual(self.event_state(), original)
 
     def test_a31_rejects_invalid_dto_without_partial_write(self):
         original = self.event_state()

@@ -4,9 +4,7 @@
 
 {% block content %}
 <h1>Criar evento</h1>
-{% for message in messages %}
-    <p role="status">{{ message }}</p>
-{% endfor %}
+<p><a href="{% url 'catalog:event_list' %}">Meus eventos</a></p>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}

@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from uuid import UUID
 
-from accounts.access import Actor, WrongRole
+from accounts.access import Actor, Unauthenticated, WrongRole, owner_predicate
 from accounts.models import User
 from catraca_platform import clock
 from coredata.models import MAX_CAPACITY, MAX_PRICE_CENTS, Event, Ticket
@@ -113,6 +113,8 @@ def event_guard(event_id: UUID, actor: Actor | None = None) -> Iterator[Event]:
             event = events.get(pk=event_id)
         except Event.DoesNotExist:
             raise EventNotFound from None
+        if actor is not None and not owner_predicate(actor, event.owner_id):
+            raise EventNotFound
         yield event
 
 
@@ -128,6 +130,8 @@ def occupied_count(event_id: UUID) -> int:
 
 
 def edit_event(actor: Actor, event_id: UUID, data: EventEdit) -> Event:
+    if actor is None:
+        raise Unauthenticated
     with event_guard(event_id, actor) as event:
         if event.status == Event.Status.CANCELLED:
             raise EventClosed
@@ -142,6 +146,8 @@ def edit_event(actor: Actor, event_id: UUID, data: EventEdit) -> Event:
 
 
 def publish_event(actor: Actor, event_id: UUID) -> Event:
+    if actor is None:
+        raise Unauthenticated
     with event_guard(event_id, actor) as event:
         if event.status == Event.Status.CANCELLED:
             raise EventClosed

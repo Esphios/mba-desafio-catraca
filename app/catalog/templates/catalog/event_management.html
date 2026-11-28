@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.name }} | Catraca{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'catalog:event_list' %}">Meus eventos</a></p>
+<section data-testid="event-management">
+    <h1>{{ event.name }}</h1>
+    <p data-testid="event-state">{% if event.status == 'cancelled' %}Evento cancelado{% elif event.status == 'published' %}Publicado{% else %}Rascunho{% endif %}</p>
+    {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+
+    <dl>
+        <dt>Início</dt>
+        <dd><time datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:'d/m/Y H:i' }}</time></dd>
+        <dt>Local</dt><dd>{{ event.venue }}</dd>
+        <dt>Lotação</dt><dd>{{ event.capacity }}</dd>
+        <dt>Preço</dt><dd>R$ {{ price }}</dd>
+    </dl>
+
+    {% if event.controls.can_edit %}
+        <form method="post" action="{% url 'catalog:event_edit' event.id %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Salvar</button>
+        </form>
+    {% endif %}
+    {% if event.controls.can_publish %}
+        <form method="post" action="{% url 'catalog:event_publish' event.id %}">
+            {% csrf_token %}
+            <button type="submit">Publicar</button>
+        </form>
+    {% endif %}
+
+    {% if operations_partial %}{% include operations_partial %}{% endif %}
+</section>
+{% endblock %}
