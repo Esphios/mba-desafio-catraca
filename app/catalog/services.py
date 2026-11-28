@@ -1,12 +1,17 @@
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
+from uuid import UUID
 
 from accounts.access import Actor, WrongRole
 from accounts.models import User
 from catraca_platform import clock
-from coredata.models import MAX_CAPACITY, MAX_PRICE_CENTS, Event
+from coredata.models import MAX_CAPACITY, MAX_PRICE_CENTS, Event, Ticket
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import Count, F, OuterRef, Subquery
+from django.db.models.functions import Coalesce
 from django.utils.timezone import is_aware
 
 
@@ -17,6 +22,28 @@ class EventEdit:
     starts_at: datetime
     capacity: int
     price_cents: int
+
+
+@dataclass(frozen=True, slots=True)
+class PublicEvent:
+    id: str
+    name: str
+    venue: str
+    starts_at: datetime
+    price_cents: int
+    available_seats: int
+
+
+class EventNotFound(Exception):
+    pass
+
+
+class EventClosed(Exception):
+    pass
+
+
+class CapacityBelowOccupied(Exception):
+    pass
 
 
 class InvalidEventInput(ValidationError):
@@ -70,3 +97,84 @@ def create_event(actor: Actor, data: EventEdit) -> Event:
 
     validated = _validate_edit(data)
     return Event.objects.create(owner_id=actor.id, **asdict(validated))
+
+
+@contextmanager
+def event_guard(event_id: UUID, actor: Actor | None = None) -> Iterator[Event]:
+    """Hold the event row lock through the caller's aggregate writes."""
+    events = Event.objects.select_for_update(of=('self',))
+    if actor is not None:
+        if actor.role != User.Role.ORGANIZER:
+            raise WrongRole
+        events = events.filter(owner_id=actor.id)
+
+    with transaction.atomic():
+        try:
+            event = events.get(pk=event_id)
+        except Event.DoesNotExist:
+            raise EventNotFound from None
+        yield event
+
+
+def _occupying_tickets(event_id):
+    return Ticket.objects.filter(
+        event_id=event_id, status__in=(Ticket.Status.PENDING, Ticket.Status.CONFIRMED)
+    )
+
+
+def occupied_count(event_id: UUID) -> int:
+    """Count occupied seats in a new statement after acquisition of the write lock."""
+    return _occupying_tickets(event_id).count()
+
+
+def edit_event(actor: Actor, event_id: UUID, data: EventEdit) -> Event:
+    with event_guard(event_id, actor) as event:
+        if event.status == Event.Status.CANCELLED:
+            raise EventClosed
+        validated = _validate_edit(data)
+        if validated.capacity < occupied_count(event.pk):
+            raise CapacityBelowOccupied
+        fields = asdict(validated)
+        for field, value in fields.items():
+            setattr(event, field, value)
+        event.save(update_fields=fields)
+    return event
+
+
+def publish_event(actor: Actor, event_id: UUID) -> Event:
+    with event_guard(event_id, actor) as event:
+        if event.status == Event.Status.CANCELLED:
+            raise EventClosed
+        if event.status == Event.Status.DRAFT:
+            event.status = Event.Status.PUBLISHED
+            event.published_at = clock.clock_now()
+            event.save(update_fields=['status', 'published_at'])
+    return event
+
+
+def _public_events():
+    occupied = (
+        _occupying_tickets(OuterRef('pk'))
+        .values('event_id')
+        .annotate(total=Count('*'))
+        .values('total')
+    )
+    return (
+        Event.objects.filter(status=Event.Status.PUBLISHED)
+        .annotate(available_seats=F('capacity') - Coalesce(Subquery(occupied), 0))
+        .values('id', 'name', 'venue', 'starts_at', 'price_cents', 'available_seats')
+        .order_by('starts_at', 'id')
+    )
+
+
+def _public_event(row) -> PublicEvent:
+    return PublicEvent(**(row | {'id': str(row['id'])}))
+
+
+def public_catalog() -> list[PublicEvent]:
+    return [_public_event(row) for row in _public_events()]
+
+
+def public_detail(event_id: UUID) -> PublicEvent | None:
+    row = _public_events().filter(pk=event_id).first()
+    return _public_event(row) if row is not None else None
