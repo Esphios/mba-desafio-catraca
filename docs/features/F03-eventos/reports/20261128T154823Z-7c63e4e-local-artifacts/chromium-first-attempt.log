@@ -1,0 +1,2 @@
+{"item": "BROWSER", "playwright": "1.65.2", "chromium": "159.0.8154.6"}
+{"status": "browser probe exception", "exception": "Error", "file": "/opt/catraca-browser/playwright/_impl/utils/zones.py", "line": 58}

@@ -1,0 +1,3 @@
+X02 — POST vencido retornou 422. POST futuro criou rascunho.
+X03 — B viu o próprio evento. GET, edição e publicação de A retornaram 404. A permaneceu intacto.
+F02 — Sair retornou 302 e protegeu novamente a URL de gestão.

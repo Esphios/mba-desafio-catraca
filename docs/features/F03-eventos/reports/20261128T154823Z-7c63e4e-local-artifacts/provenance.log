@@ -1,0 +1,47 @@
+Candidato e logs coletados em UTC: 2026-11-28T15:45:00Z
+cwd: /home/eduar/work/catraca/f03-local-eval
+HEAD: 7c63e4e64f2e4c3d7732f308df52af5e0693ac41
+REF: fea7a8c75687dc0562aa4a712d08c183f18bc539
+BASE: 318f3537019311c98e11a9a605ce395313a91b98
+base ancestor of HEAD: 0
+HEAD ancestor of branch tip: 0
+git diff --check: 0
+product diff with branch tip (excludes state): 0
+working tree before artifacts:
+tracked changes from base:
+A	app/catalog/__init__.py
+A	app/catalog/forms.py
+A	app/catalog/management.py
+A	app/catalog/services.py
+A	app/catalog/templates/catalog/event_create.html
+A	app/catalog/templates/catalog/event_list.html
+A	app/catalog/templates/catalog/event_management.html
+A	app/catalog/urls.py
+A	app/catalog/views.py
+M	app/config/settings.py
+M	app/config/urls.py
+A	app/tests/test_catalog_create.py
+A	app/tests/test_catalog_management.py
+A	app/tests/test_catalog_transactions.py
+M	bin/gates
+A	scripts/browser_catalog_probe.py
+M	scripts/test_harness.py
+M	state/project-state.json
+Docker Compose: Docker Compose version v5.6.1
+Browser image id: sha256:8d265d4f3805d74d1b69ca546cc886081a895e40d7e6a1b718976127b87a26ae
+Host readiness: HTTP 200
+Foundation migrations from PostgreSQL:
+17.12 (Debian 17.12-1.pgdg12+1)|Etc/UTC
+accounts:0001_initial
+accounts:0002_enforce_canonical_email
+accounts:0003_normalize_legacy_emails
+coredata:0001_initial
+Validation command exits (gate, startup, candidate Chromium probe, HTTP/DB observer, independent Chromium probe):
+gate=0
+start=0
+browser=0
+http-db=0
+browser-independent=0
+Independent probe temporary sources (SHA-256):
+2db8e723aa26a87d4a1fc67dfbbf0536a2a0a113fec766acd0e603668553fb95  http-db-probe.py
+ecdad3eee527d4d13655cca91e96f544efd704648fbb8e458188a54166cfd653  browser-independent.py

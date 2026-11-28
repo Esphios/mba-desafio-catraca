@@ -1,0 +1,23 @@
+ Container catraca-f03-local-eval-worker-1 Stopping 
+ Container catraca-f03-local-eval-web-1 Stopping 
+ Container catraca-f03-local-eval-worker-1 Stopped 
+ Container catraca-f03-local-eval-worker-1 Removing 
+ Container catraca-f03-local-eval-worker-1 Removed 
+ Container catraca-f03-local-eval-web-1 Stopped 
+ Container catraca-f03-local-eval-web-1 Removing 
+ Container catraca-f03-local-eval-web-1 Removed 
+ Container catraca-f03-local-eval-bootstrap-1 Stopping 
+ Container catraca-f03-local-eval-bootstrap-1 Stopped 
+ Container catraca-f03-local-eval-bootstrap-1 Removing 
+ Container catraca-f03-local-eval-bootstrap-1 Removed 
+ Container catraca-f03-local-eval-db-1 Stopping 
+ Container catraca-f03-local-eval-db-1 Stopped 
+ Container catraca-f03-local-eval-db-1 Removing 
+ Container catraca-f03-local-eval-db-1 Removed 
+ Network catraca-f03-local-eval_default Removing 
+ Network catraca-f03-local-eval_default Removed 
+Catraca project catraca-f03-local-eval stopped; data volume preserved.
+bash bin/down exit=0
+Remaining project containers:
+Retained dedicated test volume:
+catraca-f03-local-eval_db_data

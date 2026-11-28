@@ -1,0 +1,8 @@
+web-1  | [2026-11-28 15:39:46 +0000] [1] [INFO] Starting gunicorn 27.0.1
+web-1  | [2026-11-28 15:39:46 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+web-1  | [2026-11-28 15:39:46 +0000] [1] [INFO] Using worker: gthread
+web-1  | [2026-11-28 15:39:46 +0000] [7] [INFO] Booting worker with pid: 7
+web-1  | [2026-11-28 15:39:46 +0000] [8] [INFO] Booting worker with pid: 8
+web-1  | [2026-11-28 15:39:46 +0000] [9] [INFO] Booting worker with pid: 9
+web-1  | [2026-11-28 15:39:46 +0000] [10] [INFO] Booting worker with pid: 10
+web-1  | [2026-11-28 15:39:46 +0000] [1] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl

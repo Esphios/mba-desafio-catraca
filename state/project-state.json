@@ -31,13 +31,13 @@
     },
     {
       "id": "F03",
-      "status": "ready_for_review",
+      "status": "local_pass",
       "wave": 3,
       "branch": "feature/f03-events",
       "implementationCommit": "7c63e4e64f2e4c3d7732f308df52af5e0693ac41",
       "mergedCommit": null,
-      "pr": null,
-      "latestEvaluation": null,
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/3",
+      "latestEvaluation": "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local.json",
       "implementerSession": "/root/f03_implementer",
       "integratedRequired": false
     },
