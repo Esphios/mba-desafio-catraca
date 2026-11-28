@@ -15,6 +15,7 @@ from coredata.models import Event, PaymentJob, Ticket
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
+from django.db.models.functions import Now
 from psycopg.errors import UniqueViolation
 
 from ledger.transactions import LedgerStorageError, database_now, run_transaction
@@ -175,3 +176,76 @@ def reserve(event_id: UUID, buyer: Buyer, card_number: str) -> TicketView:
     decision = classify_card(card_number)
     del card_number
     return run_transaction(partial(_reserve, event_id, prepare_buyer(buyer), decision))
+
+
+class Resolution(StrEnum):
+    APPLIED = 'applied'
+    IGNORED = 'ignored'
+    NOT_DUE = 'not_due'
+
+
+_ALLOWED_TRANSITIONS = frozenset(
+    {
+        (Ticket.Status.PENDING, Ticket.Status.CONFIRMED),
+        (Ticket.Status.PENDING, Ticket.Status.DECLINED),
+        (Ticket.Status.PENDING, Ticket.Status.CANCELLED),
+        (Ticket.Status.CONFIRMED, Ticket.Status.REFUNDED),
+    }
+)
+
+
+def transition_ticket(ticket: Ticket, target: Ticket.Status) -> bool:
+    """Caller holds the event and ticket locks. True means a stored transition occurred."""
+    if not transaction.get_connection().in_atomic_block:
+        raise RuntimeError('A ticket transition requires the event transaction.')
+    if (ticket.status, target) not in _ALLOWED_TRANSITIONS:
+        return False
+    changed = Ticket.objects.filter(pk=ticket.pk, status=ticket.status).update(
+        status=target, changed_at=Now()
+    )
+    if changed:
+        ticket.status = target
+    return bool(changed)
+
+
+def due_job_ids() -> list[UUID]:
+    return list(
+        PaymentJob.objects.filter(state=PaymentJob.State.QUEUED, due_at__lte=Now())
+        .order_by('due_at', 'id')
+        .values_list('id', flat=True)[:32]
+    )
+
+
+def _resolve_due(job_id: UUID) -> Resolution:
+    # Discover only immutable routing IDs. Mutable fields are read under the locks below.
+    route = (
+        PaymentJob.objects.filter(pk=job_id).values_list('ticket__event_id', 'ticket_id').first()
+    )
+    if route is None:
+        return Resolution.IGNORED
+    event_id, ticket_id = route
+    with catalog.event_guard(event_id) as event:
+        ticket = Ticket.objects.select_for_update(of=('self',)).get(pk=ticket_id, event_id=event.pk)
+        job = PaymentJob.objects.select_for_update(of=('self',)).get(pk=job_id, ticket_id=ticket.pk)
+        if job.state != PaymentJob.State.QUEUED:
+            return Resolution.IGNORED
+        now = database_now()
+        if job.due_at > now:
+            return Resolution.NOT_DUE
+
+        applied = False
+        if event.status == Event.Status.PUBLISHED and ticket.status == Ticket.Status.PENDING:
+            target = (
+                Ticket.Status.CONFIRMED
+                if job.outcome == PaymentJob.Outcome.APPROVED
+                else Ticket.Status.DECLINED
+            )
+            applied = transition_ticket(ticket, target)
+        job.state = PaymentJob.State.DONE if applied else PaymentJob.State.IGNORED
+        job.processed_at = now
+        job.save(update_fields=('state', 'processed_at'))
+        return Resolution.APPLIED if applied else Resolution.IGNORED
+
+
+def resolve_due(job_id: UUID) -> Resolution:
+    return run_transaction(partial(_resolve_due, job_id))
