@@ -43,14 +43,14 @@
     },
     {
       "id": "F04",
-      "status": "planned",
+      "status": "implementing",
       "wave": 4,
-      "branch": null,
+      "branch": "feature/f04-ledger",
       "implementationCommit": null,
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
-      "implementerSession": null,
+      "implementerSession": "/root/f04_implementer",
       "integratedRequired": false
     },
     {
