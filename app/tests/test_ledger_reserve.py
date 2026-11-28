@@ -15,7 +15,6 @@ from ledger import services
 
 from tests.fixtures import fixture_factory
 
-
 CARD = '0123456789010001'
 PARTNER = services.PartnerBuyer(' Straße@Example.Test ')
 
@@ -131,9 +130,11 @@ class ReservationTests(TransactionTestCase):
     def test_a32_exhausted_collisions_and_unrelated_constraint_have_distinct_retry_counts(self):
         existing = self.reserve()
         for code, expected_attempts in ((existing.code, 5), ('bad', 1)):
-            with patch.object(services, 'generate_code', return_value=code) as generator:
-                with self.assertRaises(services.LedgerStorageError):
-                    self.reserve()
+            with (
+                patch.object(services, 'generate_code', return_value=code) as generator,
+                self.assertRaises(services.LedgerStorageError),
+            ):
+                self.reserve()
             self.assertEqual(generator.call_count, expected_attempts)
             self.assert_totals(1)
 
@@ -156,9 +157,11 @@ class ReservationTests(TransactionTestCase):
         self.assertAlmostEqual((job.due_at - job.created_at).total_seconds(), 0.3, delta=0.1)
 
     def test_a32_job_failure_and_deferred_commit_failure_roll_back_both(self):
-        with patch.object(PaymentJob.objects, 'create', side_effect=OperationalError('synthetic')):
-            with self.assertRaises(services.LedgerStorageError):
-                self.reserve()
+        with (
+            patch.object(PaymentJob.objects, 'create', side_effect=OperationalError('synthetic')),
+            self.assertRaises(services.LedgerStorageError),
+        ):
+            self.reserve()
         self.assert_totals(0)
         # The participant FK is deferred. This error occurs at the actual COMMIT.
         with self.assertRaises(services.LedgerStorageError):
@@ -171,33 +174,37 @@ class ReservationTests(TransactionTestCase):
         self.assert_totals(0)
 
     def test_retries_only_fully_aborted_transactions_with_bounded_attempts(self):
-        insert_job = PaymentJob.objects.create
         for state, fail_count in (('40001', 1), ('40P01', 1), ('40001', 3)):
-            txids = []
+            with self.subTest(state=state, failures=fail_count):
+                self.check_aborted_attempts(state, fail_count)
 
-            def fail_in_database(**values):
-                with connection.cursor() as cursor:
-                    cursor.execute('SELECT txid_current()')
-                    txids.append(cursor.fetchone()[0])
-                    if len(txids) <= fail_count:
-                        if state == '40P01':
-                            cursor.execute('DO $$ BEGIN RAISE deadlock_detected; END $$')
-                        else:
-                            cursor.execute('DO $$ BEGIN RAISE serialization_failure; END $$')
-                return insert_job(**values)
+    def check_aborted_attempts(self, state, fail_count):
+        insert_job = PaymentJob.objects.create
+        txids = []
 
-            before = Ticket.objects.count()
-            with patch.object(PaymentJob.objects, 'create', side_effect=fail_in_database):
-                if fail_count == 3:
-                    with self.assertRaises(services.LedgerStorageError):
-                        self.reserve()
-                    self.assert_totals(before)
-                else:
+        def fail_in_database(**values):
+            with connection.cursor() as cursor:
+                cursor.execute('SELECT txid_current()')
+                txids.append(cursor.fetchone()[0])
+                if len(txids) <= fail_count:
+                    if state == '40P01':
+                        cursor.execute('DO $$ BEGIN RAISE deadlock_detected; END $$')
+                    else:
+                        cursor.execute('DO $$ BEGIN RAISE serialization_failure; END $$')
+            return insert_job(**values)
+
+        before = Ticket.objects.count()
+        with patch.object(PaymentJob.objects, 'create', side_effect=fail_in_database):
+            if fail_count == 3:
+                with self.assertRaises(services.LedgerStorageError):
                     self.reserve()
-                    self.assert_totals(before + 1)
-            expected = min(fail_count + 1, 3)
-            self.assertEqual(len(txids), expected)
-            self.assertEqual(len(set(txids)), expected)
+                self.assert_totals(before)
+            else:
+                self.reserve()
+                self.assert_totals(before + 1)
+        expected = min(fail_count + 1, 3)
+        self.assertEqual(len(txids), expected)
+        self.assertEqual(len(set(txids)), expected)
 
     def test_never_replays_unknown_commit_result(self):
         commit = connection._commit
@@ -206,9 +213,11 @@ class ReservationTests(TransactionTestCase):
             commit()
             raise OperationalError('lost acknowledgment')
 
-        with patch.object(connection, '_commit', side_effect=commit_then_disconnect):
-            with self.assertRaises(services.LedgerStorageError):
-                self.reserve()
+        with (
+            patch.object(connection, '_commit', side_effect=commit_then_disconnect),
+            self.assertRaises(services.LedgerStorageError),
+        ):
+            self.reserve()
         self.assert_totals(1)
 
     def test_never_replays_committed_reservation_if_callback_transaction_aborts(self):
@@ -223,9 +232,11 @@ class ReservationTests(TransactionTestCase):
             transaction.on_commit(abort_callback)
             return job
 
-        with patch.object(PaymentJob.objects, 'create', side_effect=insert_with_callback):
-            with self.assertRaises(services.LedgerStorageError):
-                self.reserve()
+        with (
+            patch.object(PaymentJob.objects, 'create', side_effect=insert_with_callback),
+            self.assertRaises(services.LedgerStorageError),
+        ):
+            self.reserve()
         self.assert_totals(1)
 
     def test_due_at_uses_database_wall_clock_after_wait_for_event_lock(self):
