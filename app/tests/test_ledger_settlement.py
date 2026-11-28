@@ -209,12 +209,12 @@ class SettlementTests(TransactionTestCase):
         stop = ThreadEvent()
         waits = []
         job = self.make_due()
-        discover = services.due_job_ids
+        discover = services.due_job_routes
 
-        def recover():
+        def recover(deferred_events):
             if len(waits) < 6:
                 raise OperationalError('synthetic-private-marker')
-            return discover()
+            return discover(deferred_events)
 
         def observe_wait(delay):
             waits.append(delay)
@@ -222,7 +222,7 @@ class SettlementTests(TransactionTestCase):
                 stop.set()
 
         with (
-            patch.object(services, 'due_job_ids', side_effect=recover),
+            patch.object(services, 'due_job_routes', side_effect=recover),
             patch.object(stop, 'wait', side_effect=observe_wait),
             self.assertLogs('worker.main', level='WARNING') as captured,
         ):

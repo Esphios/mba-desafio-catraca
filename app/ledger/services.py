@@ -1,6 +1,7 @@
 import re
 import secrets
 import string
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import timedelta
 from enum import StrEnum
@@ -14,9 +15,9 @@ from catalog import services as catalog
 from coredata.models import Event, PaymentJob, Ticket
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, OperationalError, connection, transaction
 from django.db.models.functions import Now
-from psycopg.errors import UniqueViolation
+from psycopg.errors import LockNotAvailable, UniqueViolation
 
 from ledger.transactions import LedgerStorageError, database_now, run_transaction
 
@@ -208,12 +209,15 @@ def transition_ticket(ticket: Ticket, target: Ticket.Status) -> bool:
     return bool(changed)
 
 
+def due_job_routes(deferred_events: Collection[UUID] = ()) -> list[tuple[UUID, UUID]]:
+    jobs = PaymentJob.objects.filter(state=PaymentJob.State.QUEUED, due_at__lte=Now())
+    if deferred_events:
+        jobs = jobs.exclude(ticket__event_id__in=deferred_events)
+    return list(jobs.order_by('due_at', 'id').values_list('id', 'ticket__event_id')[:32])
+
+
 def due_job_ids() -> list[UUID]:
-    return list(
-        PaymentJob.objects.filter(state=PaymentJob.State.QUEUED, due_at__lte=Now())
-        .order_by('due_at', 'id')
-        .values_list('id', flat=True)[:32]
-    )
+    return [job_id for job_id, _ in due_job_routes()]
 
 
 def _resolve_due(job_id: UUID) -> Resolution:
@@ -249,3 +253,21 @@ def _resolve_due(job_id: UUID) -> Resolution:
 
 def resolve_due(job_id: UUID) -> Resolution:
     return run_transaction(partial(_resolve_due, job_id))
+
+
+class EventBusy(Exception):
+    """A worker's short lock wait expired. The durable job remains queued."""
+
+
+def try_resolve_due(job_id: UUID) -> Resolution:
+    def attempt() -> Resolution:
+        with connection.cursor() as cursor:
+            cursor.execute("SET LOCAL lock_timeout = '25ms'")
+        try:
+            return _resolve_due(job_id)
+        except OperationalError as exc:
+            if isinstance(exc.__cause__, LockNotAvailable):
+                raise EventBusy from None
+            raise
+
+    return run_transaction(attempt)

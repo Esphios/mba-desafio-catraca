@@ -13,10 +13,11 @@ logger = logging.getLogger(__name__)
 
 def worker_command(worker_id: str, stop: Event) -> int:
     from coredata.models import WorkerHeartbeat
-    from ledger.services import LedgerStorageError, due_job_ids, resolve_due
+    from ledger.services import EventBusy, LedgerStorageError, due_job_routes, try_resolve_due
 
     next_heartbeat = 0.0
     backoff = 0.1
+    deferred_until = {}
     try:
         while not stop.is_set():
             failed = False
@@ -25,12 +26,21 @@ def worker_command(worker_id: str, stop: Event) -> int:
                     close_old_connections()
                     WorkerHeartbeat.objects.update_or_create(worker_id=worker_id)
                     next_heartbeat = monotonic() + 1
-                jobs = due_job_ids()
-                for job_id in jobs:
+                now = monotonic()
+                deferred_until = {
+                    event: until for event, until in deferred_until.items() if until > now
+                }
+                jobs = due_job_routes(deferred_until.keys())
+                for job_id, event_id in jobs:
                     if stop.is_set():
                         break
+                    if event_id in deferred_until:
+                        continue
                     try:
-                        resolve_due(job_id)
+                        try_resolve_due(job_id)
+                    except EventBusy:
+                        # Exclude the entire event on the next scan, even if it fills a batch.
+                        deferred_until[event_id] = monotonic() + 0.25
                     except (DatabaseError, LedgerStorageError):
                         failed = True
             except DatabaseError:
