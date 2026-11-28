@@ -1,0 +1,14 @@
+Clean candidate SHA: 8048f23234872ccd32f0ee5d0117a67310ae9667
+Git ancestry of provided base and persistence in cloned branch both verified
+d7715777091de3f9425b54945c3c673a4ce241d5
+Docker server: 29.9.2
+Docker Compose version v5.6.1
+Runtime web image: sha256:7389a6f67cf575a12903bb985b034238541b7f98d58eadd46ed25930e40f0e10
+Playwright image: sha256:8d265d4f3805d74d1b69ca546cc886081a895e40d7e6a1b718976127b87a26ae
+Isolated web network namespace: /catraca-f02-local-eval-web-1
+Host readiness HTTP 200
+NAME                                 IMAGE                                                                                             COMMAND                  SERVICE     CREATED         STATUS                     PORTS
+catraca-f02-local-eval-bootstrap-1   catraca-f02-local-eval-bootstrap                                                                  "sh -c 'python manag…"   bootstrap   3 minutes ago   Exited (0) 3 minutes ago   
+catraca-f02-local-eval-db-1          postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7   "docker-entrypoint.s…"   db          3 minutes ago   Up 3 minutes (healthy)     5432/tcp
+catraca-f02-local-eval-web-1         catraca-f02-local-eval-web                                                                        "gunicorn config.wsg…"   web         3 minutes ago   Up 3 minutes (healthy)     127.0.0.1:18089->8000/tcp
+catraca-f02-local-eval-worker-1      catraca-f02-local-eval-worker                                                                     "python -m worker.ma…"   worker      3 minutes ago   Up 3 minutes (healthy)     

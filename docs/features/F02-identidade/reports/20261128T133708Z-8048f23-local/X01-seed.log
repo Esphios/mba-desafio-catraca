@@ -1,0 +1,25 @@
+bootstrap-1  | Seed ready: 3 identities (3 created).
+Post-up snapshot:
+{"map": {"A": {"id": "030cf416-9da9-4122-bf78-8c9cb026dd09", "role": "organizer"}, "B": {"id": "c312b5c5-d873-4404-9861-250a1a160256", "role": "organizer"}, "P": {"id": "26121666-f430-43e5-8d22-a6ad4a4987b8", "role": "participant"}}, "postgres": "17.12 (Debian 17.12-1.pgdg12+1)", "users": 3}
+Chromium browser seed logins before reruns:
+Browser image Playwright Python 1.65.2; namespace origin http://127.0.0.1:8000
+Chromium 159.0.8154.6
+X01 Organizador A: Chromium login HTTP 302 to local route; subsequent account request authenticated.
+X01 Organizador B: Chromium login HTTP 302 to local route; subsequent account request authenticated.
+X01 Participante: Chromium login HTTP 302 to local route; subsequent account request authenticated.
+Explicit seed_demo rerun (second snapshot):
+ Container catraca-f02-local-eval-bootstrap-run-381966eb671c Creating 
+ Container catraca-f02-local-eval-bootstrap-run-381966eb671c Created 
+Seed ready: 3 identities (0 created).
+DB count, UUIDs and roles equal to first snapshot
+Explicit seed_demo rerun (third snapshot):
+ Container catraca-f02-local-eval-bootstrap-run-dfdf9c7e4572 Creating 
+ Container catraca-f02-local-eval-bootstrap-run-dfdf9c7e4572 Created 
+Seed ready: 3 identities (0 created).
+DB count, UUIDs and roles equal to first snapshot
+Chromium browser seed logins after reruns:
+Browser image Playwright Python 1.65.2; namespace origin http://127.0.0.1:8000
+Chromium 159.0.8154.6
+X01 Organizador A: Chromium login HTTP 302 to local route; subsequent account request authenticated.
+X01 Organizador B: Chromium login HTTP 302 to local route; subsequent account request authenticated.
+X01 Participante: Chromium login HTTP 302 to local route; subsequent account request authenticated.
