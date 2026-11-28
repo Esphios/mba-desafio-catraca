@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Criar evento | Catraca{% endblock %}
+
+{% block content %}
+<h1>Criar evento</h1>
+{% for message in messages %}
+    <p role="status">{{ message }}</p>
+{% endfor %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Criar evento</button>
+</form>
+{% endblock %}
