@@ -1,0 +1,68 @@
+{
+  "feature": "F03",
+  "phase": "local",
+  "date": "2026-11-28T15:48:23Z",
+  "commit": "7c63e4e64f2e4c3d7732f308df52af5e0693ac41",
+  "tool": "Codex",
+  "model": "gpt-6.2-sol",
+  "evaluatorSession": "/root/f03_local_evaluator",
+  "implementerSession": "/root/f03_implementer",
+  "clean": true,
+  "verdict": "PASS",
+  "items": [
+    {
+      "id": "C-F03-A09",
+      "verdict": "PASS",
+      "evidence": "Os 11 POSTs inválidos retornaram 422 com erros e total de eventos inalterado. A entrada futura criou o draft e1dfe4c4-6dbb-4a13-a652-e1e95c4f2bb9 com nome/local normalizados, lotação 1, 1 centavo e dono da sessão. A edição direta com data vencida retornou 422 sem mutação. docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl"
+    },
+    {
+      "id": "C-F03-A10",
+      "verdict": "PASS",
+      "evidence": "A criou E1 488a421b-3756-477e-b08e-353ff35a804d. B criou E2 8122374c-482c-4099-9f21-80a6e7c7a8aa. Gestão 200 e lista de A com E1 apenas. E1 começou draft e ausente dos ports de lista/detalhe públicos. Publicação 302 e recarga 200 na mesma URL. Os ports passaram a incluir E1 com 5 vagas. Repetir a publicação preservou a linha e published_at. Cada leitura pública e snapshot básico executou um SQL. docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-independent.jsonl; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/a10-owner-draft.png; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/a10-owner-published.png"
+    },
+    {
+      "id": "C-F03-A11",
+      "verdict": "PASS",
+      "evidence": "Pending e confirmed ocuparam 2 vagas. Declined ficou fora da contagem. Capacidade 1 retornou 422 e manteve lotação 4 e preço 10000. Capacidades 2/3 retornaram 302, com 0/1 vagas e preço 15000. Os ingressos seguiram com todos os campos iguais e preço 10000. Sob espera real no PostgreSQL (PIDs 1137 e 1231, Lock/transactionid), uma segunda vaga foi ocupada por fixture e a edição rejeitou lotação 1 após recontar. docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl"
+    },
+    {
+      "id": "C-F03-A12",
+      "verdict": "PASS",
+      "evidence": "O fixture cancelled 57830e86-e0f9-4de2-98ba-dd122993a962 abriu com HTTP 200, texto Evento cancelado e ações de editar/publicar ocultas. Ambos os POSTs diretos retornaram 409 e preservaram a linha. A lista e o detalhe públicos excluíram cancelled/draft e incluíram o evento publicado. docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-independent.jsonl; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/a12-cancelled-no-controls.png"
+    },
+    {
+      "id": "C-F03-A31",
+      "verdict": "PASS",
+      "evidence": "POSTs com lotação fracionária, precisão monetária excessiva ou limites excedidos retornaram 422 sem escrita parcial. Gravações de 1 e 9007199254740991 centavos foram exatas. Hora injetada igual rejeitada e +1 µs aceito na criação e edição. Em outra prova, o FOR UPDATE foi bloqueado, o início venceu durante a espera e o POST retornou 422 em 4.431 s, com a linha íntegra. docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl"
+    },
+    {
+      "id": "C-F03-X02",
+      "verdict": "PASS",
+      "evidence": "PostgreSQL 17.12 com volume novo e bootstrap 0, 19 migrações, readiness 200. Chromium rejeitou ontem com 422 e criou draft futuro. SQL confirmou 2026-11-30T12:42:37 em São Paulo gravado como 2026-11-30 15:42:37 UTC em timestamptz. A gestão voltou a exibir o horário de São Paulo com offset −03:00. docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/startup.log; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/provenance.log; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-candidate.log; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x02-past-rejected.png; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x02-future-draft-a.png"
+    },
+    {
+      "id": "C-F03-X03",
+      "verdict": "PASS",
+      "evidence": "Em duas sessões Chromium, B viu somente eventos próprios. GET, POST editar e POST publicar de B contra A retornaram 404 genérico igual ao UUID ausente. A permaneceu draft. A prova HTTP confirmou a mesma linha persistida, edição inválida de evento alheio também 404, participante 403, anônimo GET 302 e POST 403, e POST sem CSRF 403. docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-candidate.log; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-independent.jsonl; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x03-own-list-b.png; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x03-foreign-404-b.png; docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x03-owner-unchanged-a.png"
+    }
+  ],
+  "artifacts": {
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/a10-owner-draft.png": "edd076f2c2c2e84d8d367658dd6be94e3ffce26160094b26a650e25b0edb3815",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/a10-owner-published.png": "86746dc854b4893c4a21493143a7d11372a4d6d58c5f98a921ca9fe5144d3b1c",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/a12-cancelled-no-controls.png": "a6517fdeb7d4fa94127bcf6e422e6285d53065bd7814714b8da7daf3e8996d36",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-candidate.log": "e2b82e558ad2f2dd31d8c89966888bcb049d06d488278857eafdaef118747956",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-first-attempt.log": "28c5088738584dbf4ae91246557dcc0745af172f63bfa7de8402f2c858159f02",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/chromium-independent.jsonl": "baad5ad391f68dd62b2e33202a0972f7df68326563f14694743e17b4599c9ce4",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/cleanup.log": "eddd87942ee20a13bf0b25c39eefad792be79475742599db90144120f28ceef8",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/gate-f03.log": "fd3f19b6ba046445fb95d9c7ef1143e03b487d6bdd2fe0833248a8ff21f2b9ba",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/http-postgresql.jsonl": "0803e4461e71a9c77ec0a2ab53b2427c1a80b2073b723b55947609ee5bdfd420",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/provenance.log": "18a3c9d77a820198eb9e6dd581f402188bda491debae56675e7598a8b5f9919c",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/runtime.log": "d7cd9647462df1654bd831b5e980787870b074e09a42ad9384637e2f3ae5892a",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/startup.log": "d3d764dc556fb2330fa182c405db5f2fdead62a596bb0b7ea51baa849a016f77",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x02-future-draft-a.png": "898d908d285f3885928cc0368cb9903d37159fd7b012533a2dadc1005c298835",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x02-past-rejected.png": "51135957b5d8910a14c40b056ed92ca0fba43c452646aef512a52882f225406d",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x03-foreign-404-b.png": "516f1f5ccdc1b6c9887806a7df8c5df304d5430087252e203578ce213c1eb6ff",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x03-own-list-b.png": "040419dc61524e3a55b177c7adf1d2b229d6ee9657abc52498d056ccd0ded24e",
+    "docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local-artifacts/x03-owner-unchanged-a.png": "90b406b4240edf213c55955cdee53564004eccad274e09cad2abe57f2c07852e"
+  }
+}

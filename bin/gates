@@ -7,10 +7,10 @@ cd "$root"
 mode=candidate
 case $#:${1:-}:${2:-} in
   0::) ;;
-  2:--feature:F01|2:--feature:F02) mode=feature ;;
+  2:--feature:F01|2:--feature:F02|2:--feature:F03) mode=feature ;;
   1:--release:) mode=release ;;
   *)
-    echo 'Usage: bash bin/gates [--feature F01|F02|--release]' >&2
+    echo 'Usage: bash bin/gates [--feature F01|F02|F03|--release]' >&2
     exit 2
     ;;
 esac

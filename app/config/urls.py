@@ -38,4 +38,5 @@ urlpatterns = [
     path('health/live', live),
     path('health/ready', ready),
     path('conta/', include('accounts.urls')),
+    path('', include('catalog.urls')),
 ]

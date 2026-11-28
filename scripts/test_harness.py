@@ -94,6 +94,14 @@ class ShellHarnessTests(unittest.TestCase):
         self.assertIn('run --rm test', calls)
         self.assertIn('scripts/validate_evidence.py', calls)
 
+    def test_TEST_A03_f03_feature_gate_validates_evidence(self):
+        result = self.run_script('gates', '--feature', 'F03')
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = '\n'.join(self.docker_calls())
+        self.assertIn('run --rm test', calls)
+        self.assertIn('scripts/validate_evidence.py', calls)
+
     def test_TEST_A29_gate_uses_unique_project_and_never_targets_demo(self):
         first = self.run_script('gates')
         first_calls = self.docker_calls()

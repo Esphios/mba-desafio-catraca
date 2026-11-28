@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Meus eventos | Catraca{% endblock %}
+
+{% block content %}
+<h1>Meus eventos</h1>
+<p><a href="{% url 'catalog:event_create' %}">Criar evento</a></p>
+{% if events %}
+<ul>
+    {% for event in events %}
+        <li><a href="{% url 'catalog:event_management' event.id %}">{{ event.name }}</a></li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Você ainda não tem eventos.</p>
+{% endif %}
+{% endblock %}
