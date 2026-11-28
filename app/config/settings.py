@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     'accounts',
     'coredata',
     'catraca_platform',
+    'catalog',
 ]
 MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
