@@ -7,7 +7,7 @@ from django.db import DatabaseError, connection
 from django.db.migrations.exceptions import InconsistentMigrationHistory
 from django.db.migrations.executor import MigrationExecutor
 from django.http import HttpResponse
-from django.urls import path
+from django.urls import include, path
 
 
 def live(request):
@@ -34,4 +34,8 @@ def ready(request):
     return HttpResponse('ready', content_type='text/plain')
 
 
-urlpatterns = [path('health/live', live), path('health/ready', ready)]
+urlpatterns = [
+    path('health/live', live),
+    path('health/ready', ready),
+    path('conta/', include('accounts.urls')),
+]

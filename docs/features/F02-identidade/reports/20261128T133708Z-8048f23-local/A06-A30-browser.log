@@ -1,0 +1,5 @@
+Browser image Playwright Python 1.65.2; namespace origin http://127.0.0.1:8000
+Chromium 159.0.8154.6
+A06/A30 signup: real labelled form 302 to login; role/staff/owner fields submitted; anonymous remained; ß/SS duplicate HTTP 200 with validation error; reflected markup escaped; invalid email and short password rejected; POST without CSRF HTTP 403.
+A06/A30 login/logout: bad, unknown and malformed account credentials share HTTP 200 error and no session; valid canonical login HTTP 302 and HttpOnly/SameSite=Lax under local HTTP; CSRF changed at login; login/logout without CSRF HTTP 403; GET logout 405; valid POST logout 302, cookie removed; independent browser replay redirected to no session (HTTP 200 login form).
+A30 return: six non-path/external next variants rejected on both GET and POST; local path plus query preserved; each real POST established a session.

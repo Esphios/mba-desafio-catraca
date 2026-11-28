@@ -1,0 +1,6 @@
+ Container catraca-f02-local-eval-web-run-97a8308a2599 Creating 
+ Container catraca-f02-local-eval-web-run-97a8308a2599 Created 
+A06/A30 database: id=0f02b56d-0c4c-417c-9d5d-0805de64b6d7; canonical email recorded once; participant; active=True staff=False superuser=False; 4 users total; blocked requests generated no rows; Django pbkdf2_sha256 validates without plaintext.
+A07/A30 PostgreSQL fixtures A=847ccf91-e149-4b48-bddd-57141ec16540 B=7b01a216-5e5b-42b4-9cb4-85812b086488: anonymous GET 302 to account login, POST with token 403; P GET/POST 403; owners GET 200; A/B each cross-owner GET and forged POST 404 identical to absent with no name or venue; owner POST without CSRF 403; all event fields unchanged.
+A08 PostgreSQL/session fixtures P=26121666-f430-43e5-8d22-a6ad4a4987b8 Q=0f02b56d-0c4c-417c-9d5d-0805de64b6d7: independent e-mail logins, forged body/query IDs/e-mail/role select only session PK; configured partner key without web session GET 302, POST with valid CSRF 403; no partner cookie.
+A30 persisted session: anonymous session row existed; login replaced ID and removed that row; former anonymous cookie remained anonymous; old CSRF failed with 403; valid logout removed authenticated row; former authenticated cookie yielded 302 on guarded GET and 403 on protected POST with valid CSRF.

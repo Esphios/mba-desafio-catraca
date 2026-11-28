@@ -1,0 +1,1 @@
+A06 default browser navigation: login POST 302 Location /; Chromium followed to GET / HTTP 404 with authenticated cookie. Authenticated GET signup/login each HTTP 302; no rendered Sair on landing. The live POST /conta/sair/ was sent by the same Playwright BrowserContext with its cookie and CSRF (302 and cleared session).

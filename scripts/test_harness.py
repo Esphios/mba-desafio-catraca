@@ -86,6 +86,14 @@ class ShellHarnessTests(unittest.TestCase):
         self.assertIn(f'-v {git_common}:{git_common}:ro', calls)
         self.assertIn('GIT_CONFIG_KEY_0=safe.directory', calls)
 
+    def test_TEST_A03_f02_feature_gate_validates_evidence(self):
+        result = self.run_script('gates', '--feature', 'F02')
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = '\n'.join(self.docker_calls())
+        self.assertIn('run --rm test', calls)
+        self.assertIn('scripts/validate_evidence.py', calls)
+
     def test_TEST_A29_gate_uses_unique_project_and_never_targets_demo(self):
         first = self.run_script('gates')
         first_calls = self.docker_calls()

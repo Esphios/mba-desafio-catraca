@@ -1,0 +1,54 @@
+{
+  "feature": "F02",
+  "phase": "local",
+  "date": "2026-11-28T13:37:08Z",
+  "commit": "8048f23234872ccd32f0ee5d0117a67310ae9667",
+  "baseCommit": "3bc3727ac2951435acd666c85a2771db1869a514",
+  "branch": "feature/f02-identity",
+  "tool": "Codex (functions.exec, PowerShell/WSL, Docker Compose, Playwright)",
+  "model": "gpt-6.2-sol",
+  "evaluatorSession": "/root/f02_local_evaluator",
+  "implementerSession": "/root/f02_implementer",
+  "clean": true,
+  "verdict": "PASS",
+  "items": [
+    {
+      "id": "C-F02-A06",
+      "verdict": "PASS",
+      "evidence": "O Chromium cadastrou uma conta sem iniciar sessão. A variante Unicode ß/SS foi rejeitada como duplicata. O PostgreSQL registrou um participante ativo, sem privilégios, e o hash Django conferiu a senha. Conta desconhecida, e-mail inválido e senha incorreta exibiram o mesmo erro sem criar sessão. Login válido retornou 302 para /health/live. O logout via POST no BrowserContext invalidou a sessão e o cookie antigo abriu o formulário de login anônimo. No fluxo padrão, o login criou a sessão e retornou 302 para /, seguido de 404 na vitrine que será entregue por F05. O botão Sair não foi acionado em uma página renderizada deste SHA. docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A30-browser.log docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-navigation.log docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A07-A08-A30-fixtures.log docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/signup-empty.png docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/login-generic-error.png docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/signed-out.png"
+    },
+    {
+      "id": "C-F02-A07",
+      "verdict": "PASS",
+      "evidence": "Guardas reais com fixtures persistidas no PostgreSQL. Anônimo GET 302 e POST com CSRF 403. Participante GET/POST 403. A/B acessaram o próprio evento com 200. Ambos receberam 404 genérico, idêntico ao evento ausente, ao acessar o evento alheio ou tentar POST com owner_id forjado. Todos os campos dos eventos permaneceram iguais. docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A07-A08-A30-fixtures.log"
+    },
+    {
+      "id": "C-F02-A08",
+      "verdict": "PASS",
+      "evidence": "Duas identidades distintas autenticadas por e-mail tiveram seus UUIDs de sessão preservados mesmo com ID, e-mail e papel forjados em POST e ID em query. Chave de parceiro sem sessão recebeu 302 no GET e 403 em POST com CSRF válido. A chave não criou cookie de sessão. docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A07-A08-A30-fixtures.log"
+    },
+    {
+      "id": "C-F02-A30",
+      "verdict": "PASS",
+      "evidence": "Cadastro com role/owner_id/is_staff/is_superuser forjados gerou apenas participante, sem privilégios. POST sem CSRF em cadastro, login, logout e fixture protegida deu 403. GET logout deu 405. Seis variações de next externo ou fora do formato foram rejeitadas. Caminho interno com query foi preservado. O login rotacionou o ID da sessão anônima existente e o CSRF. O logout apagou a sessão do PostgreSQL e o replay falhou. O nome refletido permaneceu escapado e as respostas de erro não continham as senhas testadas. docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A30-browser.log docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A07-A08-A30-fixtures.log"
+    },
+    {
+      "id": "C-F02-X01",
+      "verdict": "PASS",
+      "evidence": "No Docker com volume novo, readiness retornou 200 e a seed criou três identidades. A/B/P autenticaram no Chromium antes e depois de duas novas execuções de seed_demo. Cada reexecução criou zero contas e preservou os três UUIDs e papéis no PostgreSQL. docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/environment.log docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/up.log docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/X01-seed.log docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/down.log"
+    }
+  ],
+  "artifacts": {
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A07-A08-A30-fixtures.log": "b9cbcd273ae371c1abd84b6fae5e6740f4f65dd98d9c1f8b84ff895774ab3543",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-A30-browser.log": "71c7f94ea46aa389772e0128840911f87aa0e9b46bca702be8fdbcedd6aa2bde",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/A06-navigation.log": "3cc93a4e80b35406a5808f4b2542772a2c319f11eadf9ac6f6db00a7f2fbc769",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/X01-seed.log": "a8bcc62d4342dd5b7d7a7331753a3abf7f80d4662e533a1dfb3b15487f9a040e",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/down.log": "fadf278864a2d23e47746daa82435e4713cacba309bbc6a185bbe9c89aaf5c0f",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/environment.log": "7e6cad4c78a539ec442ef8864acd76a59a61c7ea995150ed71972deba9577b4d",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/gates.log": "c9a4c2c4f314214e48b6e51bcc516f246f91460ce7457eb072bfd9de7db54ade",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/login-generic-error.png": "54f709a9a8f34d4978b15a5fbf9bb28dd66d5a1bd1c1ae6f5d7fdcda11e68a83",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/signed-out.png": "69eda9d2fac47cc0d93aafadaa29a3c3a71790e69d8a7bb5d288e7743ba94edf",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/signup-empty.png": "fd6f154928af22b79316917cea0b00e154a4365693c59df7cac2a1eacf665b8d",
+    "docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local/up.log": "f1aabb88e04fbb7e8516e21fc8d3bf771fa9b126bf528ee117274e7e63db1804"
+  }
+}

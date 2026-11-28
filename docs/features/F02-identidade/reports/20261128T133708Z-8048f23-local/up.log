@@ -1,0 +1,188 @@
+ Network catraca-f02-local-eval_default Creating 
+ Network catraca-f02-local-eval_default Creating 
+ Volume catraca-f02-local-eval_db_data Creating 
+ Volume catraca-f02-local-eval_db_data Creating 
+ Volume catraca-f02-local-eval_db_data Created 
+ Volume catraca-f02-local-eval_db_data Created 
+ Network catraca-f02-local-eval_default Created 
+ Network catraca-f02-local-eval_default Created 
+ Container catraca-f02-local-eval-db-1 Creating 
+ Container catraca-f02-local-eval-db-1 Created 
+ Container catraca-f02-local-eval-db-1 Starting 
+ Container catraca-f02-local-eval-db-1 Started 
+ Container catraca-f02-local-eval-db-1 Waiting 
+ Container catraca-f02-local-eval-db-1 Healthy 
+ Image catraca-f02-local-eval-bootstrap Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 572B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.18kB done
+#6 DONE 0.0s
+
+#7 [base 2/7] WORKDIR /srv/catraca
+#7 CACHED
+
+#8 [base 3/7] COPY requirements.lock ./
+#8 CACHED
+
+#9 [base 6/7] COPY pyproject.toml ./
+#9 CACHED
+
+#10 [base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#10 CACHED
+
+#11 [base 5/7] COPY app/ ./app/
+#11 CACHED
+
+#12 [base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:2f99c247a73691b537d20fc82d372582cdf4e20764daca0ad0b735feb35afaab 0.0s done
+#13 exporting config sha256:f1aacc277012f0fde964bfa6dfd1ae475c47b3582a1d8a9b8fe0f9b49456fda7 0.0s done
+#13 exporting attestation manifest sha256:5aea56b21c74199bb1a3fb836921e0afd35519466c8986259332ce18e995025b 0.0s done
+#13 exporting manifest list sha256:29186707f7c97c41b8d7036fae9e0dafdf029f0b78d47e9938dfdd86ad152ae3 0.0s done
+#13 naming to docker.io/library/catraca-f02-local-eval-bootstrap:latest done
+#13 unpacking to docker.io/library/catraca-f02-local-eval-bootstrap:latest done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-f02-local-eval-bootstrap Built 
+ Container catraca-f02-local-eval-bootstrap-1 Creating 
+ Container catraca-f02-local-eval-bootstrap-1 Created 
+Attaching to bootstrap-1
+ Container catraca-f02-local-eval-bootstrap-1 Starting 
+ Container catraca-f02-local-eval-bootstrap-1 Started 
+bootstrap-1  | Operations to perform:
+bootstrap-1  |   Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+bootstrap-1  | Running migrations:
+bootstrap-1  |   Applying contenttypes.0001_initial... OK
+bootstrap-1  |   Applying contenttypes.0002_remove_content_type_name... OK
+bootstrap-1  |   Applying auth.0001_initial... OK
+bootstrap-1  |   Applying auth.0002_alter_permission_name_max_length... OK
+bootstrap-1  |   Applying auth.0003_alter_user_email_max_length... OK
+bootstrap-1  |   Applying auth.0004_alter_user_username_opts... OK
+bootstrap-1  |   Applying auth.0005_alter_user_last_login_null... OK
+bootstrap-1  |   Applying auth.0006_require_contenttypes_0002... OK
+bootstrap-1  |   Applying auth.0007_alter_validators_add_error_messages... OK
+bootstrap-1  |   Applying auth.0008_alter_user_username_max_length... OK
+bootstrap-1  |   Applying auth.0009_alter_user_last_name_max_length... OK
+bootstrap-1  |   Applying auth.0010_alter_group_name_max_length... OK
+bootstrap-1  |   Applying auth.0011_update_proxy_permissions... OK
+bootstrap-1  |   Applying auth.0012_alter_user_first_name_max_length... OK
+bootstrap-1  |   Applying accounts.0001_initial... OK
+bootstrap-1  |   Applying accounts.0002_enforce_canonical_email... OK
+bootstrap-1  |   Applying accounts.0003_normalize_legacy_emails... OK
+bootstrap-1  |   Applying coredata.0001_initial... OK
+bootstrap-1  |   Applying sessions.0001_initial... OK
+bootstrap-1  | Seed ready: 3 identities (3 created).
+bootstrap-1  | Runtime database role ready with DML-only grants.
+
+[Kbootstrap-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container catraca-f02-local-eval-bootstrap-1 Stopping 
+ Container catraca-f02-local-eval-bootstrap-1 Stopped 
+ Image catraca-f02-local-eval-web Building 
+ Image catraca-f02-local-eval-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.02kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [web internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [web base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#6 [web internal] load build context
+#6 transferring context: 3.18kB done
+#6 DONE 0.0s
+
+#7 [worker base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#7 CACHED
+
+#8 [worker base 6/7] COPY pyproject.toml ./
+#8 CACHED
+
+#9 [worker base 2/7] WORKDIR /srv/catraca
+#9 CACHED
+
+#10 [worker base 3/7] COPY requirements.lock ./
+#10 CACHED
+
+#11 [worker base 5/7] COPY app/ ./app/
+#11 CACHED
+
+#12 [worker base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 [worker] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:1e0f74286f775eb7b75156353f818d92c251a181ac3b51cf33796e9397653f4c 0.0s done
+#13 exporting config sha256:02b684527550b396b9c6e9d92054345ccfc1acfae51201391efed5b75d597639 0.0s done
+#13 exporting attestation manifest sha256:784af2ef147ac88a55221e1fcce73eb5a6ff62413f8e124536ee79487b2ca8ca 0.0s done
+#13 exporting manifest list sha256:b98d910a8450fef33acb8918098903b2a8575c364778603437412a122ee1a80a
+#13 exporting manifest list sha256:b98d910a8450fef33acb8918098903b2a8575c364778603437412a122ee1a80a 0.0s done
+#13 naming to docker.io/library/catraca-f02-local-eval-worker:latest done
+#13 unpacking to docker.io/library/catraca-f02-local-eval-worker:latest done
+#13 DONE 0.2s
+
+#14 [web] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:1741e7241362a5d3b145fd9eed6d5a30799661967e0ed111054fba82dff70154 0.0s done
+#14 exporting config sha256:20eaeb7c040be79ff3589369e149061bc21586da21a7e7b5b646ff074ccee392 0.0s done
+#14 exporting attestation manifest sha256:42e297a7b1e7c254c413cb39ecca41556a55741c6ace010e37c631601a28b5aa 0.0s done
+#14 exporting manifest list sha256:7389a6f67cf575a12903bb985b034238541b7f98d58eadd46ed25930e40f0e10 0.0s done
+#14 naming to docker.io/library/catraca-f02-local-eval-web:latest done
+#14 unpacking to docker.io/library/catraca-f02-local-eval-web:latest 0.0s done
+#14 DONE 0.2s
+
+#15 [worker] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [web] resolving provenance for metadata file
+#16 DONE 0.0s
+ Image catraca-f02-local-eval-web Built 
+ Image catraca-f02-local-eval-worker Built 
+ Container catraca-f02-local-eval-worker-1 Creating 
+ Container catraca-f02-local-eval-web-1 Creating 
+ Container catraca-f02-local-eval-web-1 Created 
+ Container catraca-f02-local-eval-worker-1 Created 
+ Container catraca-f02-local-eval-web-1 Starting 
+ Container catraca-f02-local-eval-worker-1 Starting 
+ Container catraca-f02-local-eval-web-1 Started 
+ Container catraca-f02-local-eval-worker-1 Started 
+ Container catraca-f02-local-eval-web-1 Waiting 
+ Container catraca-f02-local-eval-worker-1 Waiting 
+ Container catraca-f02-local-eval-web-1 Healthy 
+ Container catraca-f02-local-eval-worker-1 Healthy 
+Catraca ready at http://127.0.0.1:18089 (project catraca-f02-local-eval).
