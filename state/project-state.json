@@ -19,14 +19,14 @@
     },
     {
       "id": "F02",
-      "status": "planned",
+      "status": "implementing",
       "wave": 2,
-      "branch": null,
+      "branch": "feature/f02-identity",
       "implementationCommit": null,
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
-      "implementerSession": null,
+      "implementerSession": "/root/f02_implementer",
       "integratedRequired": false
     },
     {
