@@ -19,10 +19,10 @@
     },
     {
       "id": "F02",
-      "status": "implementing",
+      "status": "ready_for_review",
       "wave": 2,
       "branch": "feature/f02-identity",
-      "implementationCommit": null,
+      "implementationCommit": "8048f23234872ccd32f0ee5d0117a67310ae9667",
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
