@@ -1,0 +1,6 @@
+9 objects imported automatically (use -v 2 for details).
+
+A27 event=b929fccf-e623-4dd1-b091-1574715b610c route=/gestao/eventos/b929fccf-e623-4dd1-b091-1574715b610c/ phase=published capacity=3 HTTP=200 coredata_queries=1 metrics=('3', '0', '1', '0', 'R$ 350,00', '0') provider_catalog=True
+A27 event=b929fccf-e623-4dd1-b091-1574715b610c route=/gestao/eventos/b929fccf-e623-4dd1-b091-1574715b610c/ phase=cancelled capacity=3 HTTP=200 coredata_queries=1 metrics=('0', '0', '0', '0', 'R$ 0,00', '3') provider_catalog=False
+A27 event=b929fccf-e623-4dd1-b091-1574715b610c prices_cents=10000+10000+15000 event_price_cents=27000 checkin_timestamp_preserved=True declined_preserved=True
+exit=0

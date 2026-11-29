@@ -15,3 +15,5 @@
 *.txt text eol=lf
 
 *.png binary
+
+docs/features/**/reports/**/*.log -text

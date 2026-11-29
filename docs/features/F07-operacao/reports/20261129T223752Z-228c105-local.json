@@ -1,0 +1,87 @@
+{
+  "feature": "F07",
+  "phase": "local",
+  "date": "2026-11-29T22:37:52Z",
+  "commit": "228c10567289f2cb27660bf056817a04d84e48aa",
+  "baseCommit": "1b78d6117d4858153c858d2eafeb7bf622846ce9",
+  "branch": "feature/f07-operations",
+  "tool": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "evaluatorSession": "/root/f07_local_evaluator",
+  "implementerSession": "/root/f07_implementer",
+  "clean": true,
+  "verdict": "PASS",
+  "items": [
+    {
+      "id": "C-F07-A25",
+      "verdict": "PASS",
+      "evidence": "A tabela cobriu código vazio, malformado, inexistente e de outro evento, tickets pending/declined/cancelled/refunded e confirmado livre/usado. Em evento cancelado, código estranho/inexistente recebeu inválido e código próprio recebeu Evento cancelado. Cada uma das duas rodadas de 10 POSTs por duas sessões do dono produziu 1 Entrada liberada e 9 Ingresso já utilizado. O timestamp original foi preservado e os demais ingressos ficaram intactos. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log"
+    },
+    {
+      "id": "C-F07-A26",
+      "verdict": "PASS",
+      "evidence": "O teste rastreado confirmou transições em 0,069 s e releu aos 45,031 s. Com worker real e escala 1, o slow 0003 tinha 0,051 s ao completar o cancelamento e os estados ficaram visíveis em 0,018 s. Fast 0001 passou a refunded, 0002 permaneceu declined e slow virou cancelled. Aos 45,056 s, job ignored após vencimento e todas as linhas de ingresso idênticas. Editar, republicar, cancelar de novo e cancelar draft retornaram 409. Falha no segundo ticket reverteu evento e ingressos. Corridas com reserva e finalização passaram nas duas ordens. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/runtime-timing.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/a36-cap1.log"
+    },
+    {
+      "id": "C-F07-A27",
+      "verdict": "PASS",
+      "evidence": "Com ingressos de 10000+10000+15000 centavos, um check-in e um declined, a gestão HTTP 200 mostrou 3/0/1/0/35000/0. Depois do cancelamento mostrou 0/0/0/0/0/3 e preservou o check-in histórico. Cada carregamento usou uma consulta do evento e ingressos. O preço vigente de 27000 centavos na fixture independente não afetou a soma. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/a27-metrics.log"
+    },
+    {
+      "id": "C-F07-A28",
+      "verdict": "PASS",
+      "evidence": "No Chromium, A recebeu 200, fez check-in e cancelou na gestão. B recebeu 404 no GET e nos dois POSTs, e P recebeu 403 nos três. Visitante foi redirecionado para login e recebeu 403 nos dois POSTs. Os POSTs forjados tinham CSRF e os corpos negados omitiram nome, código e métricas. O teste conferiu o banco e o gate exigiu CSRF do dono. Os três hooks apontaram aos componentes F07 com diff vazio no wiring compartilhado. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/chromium.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/provenance.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/owner-admitted.png, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/owner-cancelled.png, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/organizer-b.png, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/participant.png, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/anonymous.png"
+    },
+    {
+      "id": "C-F07-A35",
+      "verdict": "PASS",
+      "evidence": "O PostgreSQL concluiu o primeiro SELECT antes de cada commit controlado por barreira. Os leitores atravessando a edição e o cancelamento preservaram seu estado anterior completo. As leituras seguintes viram publicado cap 3, publicado cap 5 e preço 2000 com check-in e receita histórica 1000, e cancelado cap 5 com um estorno. A consulta única combinou evento, predicado de dono e agregados. Ocupação acima da capacidade ou em evento cancelado gerou InventoryInvariantError. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/a27-metrics.log"
+    },
+    {
+      "id": "C-F07-A36",
+      "verdict": "PASS",
+      "evidence": "Dez rodadas HTTP de check-in × cancelamento observaram a cadeia de espera no PostgreSQL. Cinco admitiram antes do cancelamento e cinco receberam Evento cancelado, com POST 302, GET 200 e um refunded por rodada. A sondagem de capacidade 1 exercitou ambas as ordens de reserva, finalização aprovada/recusada e check-in. Em oito execuções pg_blocking_pids confirmou espera, nenhum evento terminou com pending/confirmed e só houve timestamp de entrada quando o check-in venceu. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/a36-cap1.log"
+    },
+    {
+      "id": "C-F07-X11",
+      "verdict": "PASS",
+      "evidence": "B recebeu 404 para gestão, check-in e cancelamento com CSRF válido. Os POSTs não revelaram evento nem ingresso. Os testes conferiram a mesma resposta genérica de recurso inexistente e nenhum efeito no banco. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/chromium.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/organizer-b.png"
+    },
+    {
+      "id": "C-F07-X12",
+      "verdict": "PASS",
+      "evidence": "A cancelou pela gestão existente. Edição e republicação forjadas retornaram 409 no Chromium com valores de edição e CSRF. O evento recarregou cancelado sem formulário de check-in. A consulta ao provider F03 deixou de encontrar o evento na lista e no detalhe. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/chromium.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/a27-metrics.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/runtime-timing.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/owner-cancelled.png"
+    },
+    {
+      "id": "C-F07-X13",
+      "verdict": "PASS",
+      "evidence": "Fast 0001 e slow 0003 foram reservados no ledger. O fast aprovado recebeu check-in e receita histórica de 1000 centavos. Após cancelamento, fast refunded preservou check-in, slow de 2500 centavos ficou cancelled e o worker registrou job ignored no vencimento. Aos 45,056 s, as linhas estavam idênticas. O painel passou a receita zero com um estorno. docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log, docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/runtime-timing.log"
+    },
+    {
+      "id": "C-F07-X14",
+      "verdict": "PENDING_INTEGRATION",
+      "evidence": "Fase integrada definida pelo contrato."
+    },
+    {
+      "id": "C-F07-X15",
+      "verdict": "PENDING_INTEGRATION",
+      "evidence": "Fase integrada definida pelo contrato."
+    }
+  ],
+  "artifacts": {
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/provenance.log": "9fd4cafd8d8134fff1d1aa053a9ac84c3241a9d656aebe0591658a2a92e3fced",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/up.log": "47710a4ad181e906ef712c6197541f45a3acb4fa9b49d0e4f10296ff49beacb5",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/gate.log": "9c12b62b5307fa049139827c31455c95f84b89112d6d4b21471301e8d6a7509a",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/browser-build.log": "e39c8fb7c90ea219e4c8191c9550bdf5b65b8f9dc2acfa094a8aff9eca1398c9",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/chromium.log": "07754136424bb3d312ec9bd228120b64d5e25497f67a44aeaf1521c345e91f15",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/a27-metrics.log": "5d6af85694c763b2f7810374ce2c5c285bd0a2d1766170bf37ba6e0d3ef61a47",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/a36-cap1.log": "35f27a1664b76e75fa4470cfe52929d1b6ae5144fd2e3a35a38b934a347a7f27",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/runtime-timing.log": "343b7b9d4880b5d3bfcabbf1b38108245cdceed3efe81b23d72647920b56cff9",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/cleanup.log": "1a7f76f6a3515eeb0458b4fae319e1c25c4c89ebb56a269a7434bafdfbbb8864",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/anonymous.png": "69eda9d2fac47cc0d93aafadaa29a3c3a71790e69d8a7bb5d288e7743ba94edf",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/organizer-b.png": "516f1f5ccdc1b6c9887806a7df8c5df304d5430087252e203578ce213c1eb6ff",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/owner-admitted.png": "a5037f0326b8d77c695e3605835e807a61e8fe13092fa15766a0da765653cef3",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/owner-cancelled.png": "3846737eef15ad491c5971f344ca3affad27b6f9f73c4c473cb1fa15704c3ae1",
+    "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local-artifacts/participant.png": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+  }
+}
