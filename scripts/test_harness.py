@@ -110,6 +110,26 @@ class ShellHarnessTests(unittest.TestCase):
         self.assertIn('run --rm test', calls)
         self.assertIn('scripts/validate_evidence.py', calls)
 
+    def test_wave5_feature_gate_requires_the_local_adapter_and_its_tests(self):
+        copy = self.temp / 'candidate'
+        bin_dir = copy / 'bin'
+        bin_dir.mkdir(parents=True)
+        gate = bin_dir / 'gates'
+        gate.write_bytes((ROOT / 'bin' / 'gates').read_bytes())
+        for feature in ('F05', 'F06', 'F07'):
+            with self.subTest(feature=feature):
+                result = subprocess.run(
+                    ['bash', str(gate), '--feature', feature],
+                    env=self.env,
+                    text=True,
+                    capture_output=True,
+                    timeout=5,
+                )
+
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(f'{feature} requires its adapter and local tests.', result.stderr)
+        self.assertEqual(self.docker_calls(), [])
+
     def test_TEST_A29_gate_uses_unique_project_and_never_targets_demo(self):
         first = self.run_script('gates')
         first_calls = self.docker_calls()

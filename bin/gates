@@ -5,15 +5,27 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
 
 mode=candidate
+feature_package=
 case $#:${1:-}:${2:-} in
   0::) ;;
   2:--feature:F0[1-4]) mode=feature ;;
+  2:--feature:F05) mode=feature; feature_package=participant ;;
+  2:--feature:F06) mode=feature; feature_package=partner ;;
+  2:--feature:F07) mode=feature; feature_package=operations ;;
   1:--release:) mode=release ;;
   *)
-    echo 'Usage: bash bin/gates [--feature F01|F02|F03|F04|--release]' >&2
+    echo 'Usage: bash bin/gates [--feature F01..F07|--release]' >&2
     exit 2
     ;;
 esac
+
+if [[ -n $feature_package ]] && {
+  [[ ! -f app/$feature_package/__init__.py ]] ||
+    ! compgen -G "app/tests/test_${feature_package}*.py" >/dev/null
+}; then
+  echo "$2 requires its adapter and local tests." >&2
+  exit 2
+fi
 
 command -v docker >/dev/null
 command -v git >/dev/null

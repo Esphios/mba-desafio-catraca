@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from catraca_platform.clock import clock_now
 from coredata.models import WorkerHeartbeat
+from django.apps import apps
 from django.conf import settings
 from django.db import DatabaseError, connection
 from django.db.migrations.exceptions import InconsistentMigrationHistory
@@ -40,3 +41,8 @@ urlpatterns = [
     path('conta/', include('accounts.urls')),
     path('', include('catalog.urls')),
 ]
+
+if apps.is_installed('participant'):
+    urlpatterns.append(path('', include('participant.urls')))
+if apps.is_installed('partner'):
+    urlpatterns.append(path('api/partner/', include('partner.urls')))

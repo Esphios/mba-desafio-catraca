@@ -13,5 +13,9 @@ RUN apt-get update \
     && apt-get install --yes --no-install-recommends git=1:2.39.5-0+deb12u3 \
     && rm -rf /var/lib/apt/lists/*
 
+FROM mcr.microsoft.com/playwright/python:v1.65.2-noble@sha256:38dd67fc654b56b3cba611e4c8eb71cd33750e1cd29eea2a5dc00b484817a75f AS browser
+COPY --from=base /usr/local/lib/python3.12/site-packages /opt/catraca-browser
+ENV PYTHONPATH=/opt/catraca-browser
+
 FROM base AS runtime
 CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--worker-class", "gthread", "--workers", "4", "--threads", "8"]

@@ -27,6 +27,11 @@ INSTALLED_APPS = [
     'catraca_platform',
     'catalog',
 ]
+INSTALLED_APPS += [
+    package
+    for package in ('participant', 'partner', 'operations')
+    if (BASE_DIR / package / '__init__.py').is_file()
+]
 MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
