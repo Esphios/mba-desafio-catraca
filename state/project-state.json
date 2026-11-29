@@ -55,14 +55,14 @@
     },
     {
       "id": "F05",
-      "status": "planned",
+      "status": "implementing",
       "wave": 5,
-      "branch": null,
+      "branch": "feature/f05-participant",
       "implementationCommit": null,
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
-      "implementerSession": null,
+      "implementerSession": "/root/f05_implementer",
       "integratedRequired": false
     },
     {
