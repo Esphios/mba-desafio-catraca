@@ -16,6 +16,7 @@ from django.urls import include, path
 @contextmanager
 def operation_hooks():
     with override_settings(
+        MANAGEMENT_PROVIDER='operations.management.management_snapshot',
         MANAGEMENT_PARTIAL='operations.views.MANAGEMENT_PARTIAL',
         MANAGEMENT_OPERATIONS_URLCONF='operations.urls',
     ):

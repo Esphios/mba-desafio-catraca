@@ -1,3 +1,12 @@
+<h2>Painel do evento</h2>
+<dl>
+    <dt>Confirmados</dt><dd data-testid="metric-confirmed">{{ event.metrics.confirmed }}</dd>
+    <dt>Pendentes</dt><dd data-testid="metric-pending">{{ event.metrics.pending }}</dd>
+    <dt>Check-ins</dt><dd data-testid="metric-checkins">{{ event.metrics.checkins }}</dd>
+    <dt>Vagas disponíveis</dt><dd data-testid="metric-available">{{ event.metrics.available }}</dd>
+    <dt>Receita</dt><dd data-testid="metric-revenue">{{ event.metrics.revenue_display }}</dd>
+    <dt>Estornados</dt><dd data-testid="metric-refunded">{{ event.metrics.refunded }}</dd>
+</dl>
 {% if event.status == 'published' %}
 <form method="post" action="{% url 'catalog:operations:admit' event.id %}">
     {% csrf_token %}
