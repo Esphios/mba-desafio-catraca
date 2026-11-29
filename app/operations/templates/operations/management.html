@@ -1,0 +1,8 @@
+{% if event.status == 'published' %}
+<form method="post" action="{% url 'catalog:operations:admit' event.id %}">
+    {% csrf_token %}
+    <label for="admission-code">Código do ingresso</label>
+    <input id="admission-code" name="code" type="text" maxlength="12" required>
+    <button type="submit">Validar entrada</button>
+</form>
+{% endif %}
