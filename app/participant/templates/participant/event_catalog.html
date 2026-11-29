@@ -4,6 +4,9 @@
 
 {% block content %}
 <h1>Eventos</h1>
+{% if user.is_authenticated and user.role == 'participant' %}
+    <p><a href="{% url 'participant:tickets' %}">Meus ingressos</a></p>
+{% endif %}
 {% for event, price in events %}
     <article data-testid="event-card">
         <h2><a href="{% url 'participant:event_detail' event.id %}">{{ event.name }}</a></h2>

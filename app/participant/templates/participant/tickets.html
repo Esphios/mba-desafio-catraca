@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Meus ingressos | Catraca{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'participant:catalog' %}">Ver eventos</a></p>
+<h1>Meus ingressos</h1>
+{% for message in messages %}
+    <p role="status">{{ message }}</p>
+{% endfor %}
+{% if tickets %}
+    <ul data-testid="ticket-list">
+        {% for ticket, status_label in tickets %}
+            <li>
+                <h2>{{ ticket.event_name }}</h2>
+                <dl>
+                    <dt>Status</dt>
+                    <dd data-testid="ticket-status">{{ status_label }}</dd>
+                    <dt>Código</dt>
+                    <dd data-testid="ticket-code">{{ ticket.code }}</dd>
+                </dl>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Você ainda não tem ingressos.</p>
+{% endif %}
+{% endblock %}
