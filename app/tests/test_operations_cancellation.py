@@ -4,12 +4,12 @@ from time import monotonic, sleep
 from uuid import uuid4
 
 from accounts.access import Unauthenticated, WrongRole, require_organizer, require_participant
-from catalog.services import public_detail
+from catalog.services import EventEdit, edit_event, public_detail
 from coredata.models import Event, PaymentJob, Ticket
 from django.db import IntegrityError, connection, connections, transaction
 from django.db.models.functions import Now
 from django.test import Client, TestCase, TransactionTestCase, override_settings
-from ledger.services import LedgerError, PartnerBuyer, reserve, resolve_due
+from ledger.services import LedgerError, PartnerBuyer, read_ticket, reserve, resolve_due
 from operations.services import cancel_event
 from worker.main import main as worker_main
 
@@ -107,7 +107,7 @@ class CancellationTransactionTests(TransactionTestCase):
         self.assertEqual((event.status, event.cancelled_at), ('published', None))
 
     @override_settings(CAT_PROFILE='demo', CAT_GATEWAY_SCALE='1', CAT_WORKER_ID='a26-worker')
-    def test_a26_worker_at_default_deadline_cannot_revive_cancelled_ticket(self):
+    def test_a26_x13_worker_at_default_deadline_cannot_revive_cancelled_ticket(self):
         self.enterContext(operation_hooks())
         owner = fixture_factory('organizer')
         event = fixture_factory('event', owner=owner, status=Event.Status.PUBLISHED)
@@ -133,9 +133,25 @@ class CancellationTransactionTests(TransactionTestCase):
             original = Ticket.objects.get(pk=approved.id)
             self.assertIsNotNone(original.checked_in_at)
 
+            edit_event(
+                require_organizer(owner),
+                event.pk,
+                EventEdit(event.name, event.venue, event.starts_at, event.capacity, 2500),
+            )
             slow_start = monotonic()
             slow = reserve(event.pk, buyer, '0123456789010003')
             self.assertEqual(PaymentJob.objects.get(ticket_id=slow.id).state, 'queued')
+            before = self.client.get(url)
+            for metric, value in (
+                ('confirmed', 1),
+                ('checkins', 1),
+                ('pending', 1),
+                ('revenue', 'R$ 10,00'),
+            ):
+                self.assertContains(
+                    before, f'<dd data-testid="metric-{metric}">{value}</dd>', html=True
+                )
+            self.assertEqual((approved.price_cents, slow.price_cents), (1000, 2500))
             start = monotonic()
             self.assertRedirects(self.client.post(url + 'cancelar/'), url)
 
@@ -161,6 +177,25 @@ class CancellationTransactionTests(TransactionTestCase):
             terminal_job = PaymentJob.objects.get(ticket_id=slow.id)
             self.assertEqual(terminal_job.state, 'ignored')
             self.assertGreaterEqual(terminal_job.processed_at, terminal_job.due_at)
+            after = self.client.get(url)
+            for metric, value in (
+                ('confirmed', 0),
+                ('checkins', 0),
+                ('pending', 0),
+                ('available', 0),
+                ('revenue', 'R$ 0,00'),
+                ('refunded', 1),
+            ):
+                self.assertContains(
+                    after, f'<dd data-testid="metric-{metric}">{value}</dd>', html=True
+                )
+            history = read_ticket(approved.id)
+            self.assertEqual(
+                (history.status, history.checked_in, history.price_cents), ('refunded', True, 1000)
+            )
+            self.assertEqual(
+                (read_ticket(slow.id).status, read_ticket(slow.id).price_cents), ('cancelled', 2500)
+            )
             untouched.refresh_from_db()
             self.assertEqual(untouched.status, 'confirmed')
             print(

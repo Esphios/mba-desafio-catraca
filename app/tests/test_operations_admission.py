@@ -4,10 +4,12 @@ from functools import partial
 from http.client import HTTPConnection
 from http.cookies import SimpleCookie
 from threading import Barrier
+from time import monotonic, sleep
 from urllib.parse import urlencode, urlsplit
 from uuid import uuid4
 
 from accounts.access import Unauthenticated, WrongRole, require_organizer, require_participant
+from catalog.services import event_guard
 from catraca_platform.clock import clock_now
 from coredata.models import Event, Ticket
 from django.db import connection
@@ -129,19 +131,20 @@ class AdmissionWebTests(TestCase):
 
 @override_settings(STATIC_URL='/static/')
 class AdmissionRaceTests(LiveServerTestCase):
-    def post(self, session, *, start, url, ticket):
+    def post_operation(self, session, *, url, action, fields, start=None):
         cookies = SimpleCookie()
         for key, morsel in session.cookies.items():
             cookies[key] = morsel.value
-        fields = urlencode({'code': ticket.code, 'csrfmiddlewaretoken': cookies['csrftoken'].value})
+        body = urlencode(fields | {'csrfmiddlewaretoken': cookies['csrftoken'].value})
         host = urlsplit(self.live_server_url)
         http = HTTPConnection(host.hostname, host.port, timeout=15)
         try:
-            start.wait(10)
+            if start is not None:
+                start.wait(10)
             http.request(
                 'POST',
-                url + 'entrada/',
-                fields,
+                url + action,
+                body,
                 {
                     'Cookie': '; '.join(c.OutputString(attrs=[]) for c in cookies.values()),
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -160,13 +163,15 @@ class AdmissionRaceTests(LiveServerTestCase):
             )
             page = http.getresponse()
             self.assertEqual(page.status, 200)
-            html = page.read().decode()
-            for result in (ALLOWED, USED):
-                if f'<span data-testid="admission-result">{result}</span>' in html:
-                    return result
-            self.fail('Missing admission result')
+            return page.read().decode()
         finally:
             http.close()
+
+    def admission_result(self, html):
+        for result in (ALLOWED, USED, CANCELLED):
+            if f'<span data-testid="admission-result">{result}</span>' in html:
+                return result
+        self.fail('Missing admission result')
 
     def test_a25_ten_simultaneous_http_posts_two_owner_sessions(self):
         self.enterContext(operation_hooks())
@@ -186,8 +191,16 @@ class AdmissionRaceTests(LiveServerTestCase):
             start = Barrier(10)
 
             with ThreadPoolExecutor(max_workers=10) as pool:
-                post = partial(self.post, start=start, url=url, ticket=ticket)
-                results = Counter(pool.map(post, sessions * 5))
+                post = partial(
+                    self.post_operation,
+                    start=start,
+                    url=url,
+                    action='entrada/',
+                    fields={'code': ticket.code},
+                )
+                results = Counter(
+                    self.admission_result(html) for html in pool.map(post, sessions * 5)
+                )
             self.assertEqual(results, {ALLOWED: 1, USED: 9})
             ticket.refresh_from_db()
             self.assertIsNotNone(ticket.checked_in_at)
@@ -203,4 +216,68 @@ class AdmissionRaceTests(LiveServerTestCase):
             self.assertEqual((ticket.status, ticket.checked_in_at), ('confirmed', original))
             print(
                 f'A25 round={round_number + 1} event={event.pk} allowed=1 used=9 checked_in_at={original.isoformat()}'
+            )
+
+    def waiting_backend(self, blocker, request):
+        deadline = monotonic() + 5
+        with connection.cursor() as cursor:
+            while monotonic() < deadline:
+                self.assertFalse(request.done(), 'Request returned before obtaining its event lock')
+                cursor.execute('SELECT pg_stat_clear_snapshot()')
+                cursor.execute(
+                    'SELECT pid, query FROM pg_stat_activity WHERE %s = ANY(pg_blocking_pids(pid))',
+                    [blocker],
+                )
+                for pid, query in cursor.fetchall():
+                    if 'FROM "coredata_event"' in query and 'FOR UPDATE' in query:
+                        return pid
+                sleep(0.01)
+        self.fail('PostgreSQL did not observe the expected event lock wait')
+
+    def test_a36_admit_cancel_http_in_both_observed_lock_orders(self):
+        self.enterContext(operation_hooks())
+        owner = fixture_factory('organizer')
+        actor = require_organizer(owner)
+        sessions = [Client(enforce_csrf_checks=True) for _ in range(2)]
+        for client in sessions:
+            client.force_login(owner)
+        for round_number in range(10):
+            cancel_first = round_number % 2 == 0
+            event = fixture_factory('event', owner=owner, status=Event.Status.PUBLISHED)
+            ticket = make_ticket(event, Ticket.Status.CONFIRMED)
+            url = f'/gestao/eventos/{event.pk}/'
+            for client in sessions:
+                client.get(url)
+            cancel = partial(
+                self.post_operation, sessions[0], url=url, action='cancelar/', fields={}
+            )
+            admit = partial(
+                self.post_operation,
+                sessions[1],
+                url=url,
+                action='entrada/',
+                fields={'code': ticket.code},
+            )
+            first, second = (cancel, admit) if cancel_first else (admit, cancel)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                with event_guard(event.pk, actor):
+                    first_response = pool.submit(first)
+                    first_pid = self.waiting_backend(
+                        connection.connection.info.backend_pid, first_response
+                    )
+                    second_response = pool.submit(second)
+                    second_pid = self.waiting_backend(first_pid, second_response)
+                first_page, second_page = first_response.result(), second_response.result()
+            admission_page = second_page if cancel_first else first_page
+            outcome = self.admission_result(admission_page)
+            self.assertEqual(outcome, CANCELLED if cancel_first else ALLOWED)
+            ticket.refresh_from_db()
+            event.refresh_from_db()
+            self.assertEqual((event.status, ticket.status), ('cancelled', 'refunded'))
+            self.assertEqual(ticket.checked_in_at is None, cancel_first)
+            if not cancel_first:
+                self.assertLessEqual(ticket.checked_in_at, event.cancelled_at)
+            self.assertFalse(event.tickets.filter(status__in=['pending', 'confirmed']).exists())
+            print(
+                f'A36 event={event.pk} cancel_first={cancel_first} wait_chain={first_pid}->{second_pid} POST=302/302 GET=200/200 outcome={outcome} refunded=1 checked_in={not cancel_first}'
             )
