@@ -43,14 +43,14 @@
     },
     {
       "id": "F04",
-      "status": "planned",
+      "status": "local_pass",
       "wave": 4,
-      "branch": null,
-      "implementationCommit": null,
+      "branch": "feature/f04-ledger",
+      "implementationCommit": "421626f6ae8f3a569a2bb67cd96ea372897ea4ec",
       "mergedCommit": null,
-      "pr": null,
-      "latestEvaluation": null,
-      "implementerSession": null,
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/4",
+      "latestEvaluation": "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local.json",
+      "implementerSession": "/root/f04_implementer",
       "integratedRequired": false
     },
     {

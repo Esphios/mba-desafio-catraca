@@ -1,0 +1,20 @@
+command: docker compose exec -T web python -c <Django runtime reservation, validation and documented concurrency probe>
+ Container catraca-f04-local-eval-worker-1 Paused 
+PostgreSQL=17.12 (Debian 17.12-1.pgdg12+1); isolation=read committed; DB runtime role, worker Compose paused
+A13 web: ticket=644febf3-aae8-4750-9cdc-d436f8a67204 job=59819ce6-1af9-43fd-abf5-17ad88152901 pending/queued, price=3579, elapsed_ms=6.734
+A13 partner: ticket=dec2c8d0-4b8f-4a42-9613-c4a5bdd03659 job=5dec0bf0-ce9c-4439-b60d-326aa073ad44 pending/queued, price=3579, elapsed_ms=37.396
+A13 event=6c9aaa52-da7f-47d4-8957-aec53343ae6d UUID and code format/uniqueness verified; tickets/jobs=2/2; free=0
+A17 event=9ab44e96-11d0-44fe-95b9-378bbf65e71d: 6 invalid card representations, invalid email, and 255+ canonical email => invalid_request, tickets/jobs=0/0. Persisted canonical partner email matched expectations (suppressed).
+A14 round=01 event=52a00794-c6b8-4e59-a4b2-c326f1b53402 distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=02 event=09518d3a-3e15-4366-8515-dfa850bf94eb distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=03 event=dbcb634e-dc17-4ad8-afd4-3e0bee4207ac distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=04 event=5bda037f-b929-4c6c-b6be-4e6e1541a3ed distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=05 event=19679150-5b97-43a5-9959-e4982e114d34 distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=06 event=2dd80c55-3d40-4789-92ed-fa91af9aa8d9 distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=07 event=d752327e-4b36-4aa1-89c6-e320a91bd09f distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=08 event=5e30cbb9-4038-4a93-9d49-64329a2a1be2 distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=09 event=a717cc4f-068c-4985-ae28-59df57e9ee49 distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=10 event=4e7dd3ee-2869-4827-b7d7-b336e405b382 distinct_pg_connections=30 pending=5 sold_out=25 occupancy=5 tickets=5 queued_jobs=5 unmatched=0 unexpected=0
+A14 round=capacity1 event=9c436cc7-29af-4224-a1c8-2fc4c3fdd6db distinct_pg_connections=2 pending=1 sold_out=1 occupancy=1 tickets=1 queued_jobs=1 unmatched=0 unexpected=0
+runtime reservation, validation and stress exit=0
+ Container catraca-f04-local-eval-worker-1 Unpaused 

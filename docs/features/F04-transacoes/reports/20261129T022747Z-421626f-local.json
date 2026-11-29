@@ -1,0 +1,70 @@
+{
+  "feature": "F04",
+  "phase": "local",
+  "date": "2026-11-29T02:27:47Z",
+  "commit": "421626f6ae8f3a569a2bb67cd96ea372897ea4ec",
+  "tool": "OpenAI Codex",
+  "model": "gpt-6.2-sol",
+  "evaluatorSession": "/root/f04_local_evaluator",
+  "implementerSession": "/root/f04_implementer",
+  "clean": true,
+  "verdict": "PASS",
+  "items": [
+    {
+      "id": "C-F04-A13",
+      "verdict": "PASS",
+      "evidence": "Web em 6,734 ms e parceiro em 37,396 ms. Dois UUIDs e dois códigos distintos no formato exigido. Ambos pending a 3579 centavos, cada um com job queued. Catálogo com zero vagas. Os testes de colisão e falha entre inserts confirmaram recuperação e ausência de registros parciais. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/runtime.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/a32-http.log."
+    },
+    {
+      "id": "C-F04-A14",
+      "verdict": "PASS",
+      "evidence": "As dez rodadas deram 5 pending e 25 sold_out. A rodada cap. 1 deu 1 pending e 1 sold_out. Ocupação, ingressos e jobs coincidiram em todas as rodadas, com zero jobs órfãos e zero erros inesperados. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/runtime.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log."
+    },
+    {
+      "id": "C-F04-A15",
+      "verdict": "PASS",
+      "evidence": "Finais 0001/0002/9999 em 3,061/3,056/3,032 s no DB. Finais 0003/0004 em 34,097/34,094 s. Confirmações em 0001 e 0003 mantiveram zero vagas. As três recusas devolveram uma vaga cada. Houve 445 polls com intervalo máximo de 94,435 ms e nenhuma conclusão anterior ao due_at. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/timing.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log."
+    },
+    {
+      "id": "C-F04-A16",
+      "verdict": "PASS",
+      "evidence": "Liquidação preservou os preços de 1000 e 2500 centavos em compras sucessivas. Fixtures confirmed, declined, cancelled e refunded preservaram o estado. Eventos draft e cancelled tiveram jobs ignorados. O reinício recuperou o job pendente. O replay preservou o processed_at. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/x04.log."
+    },
+    {
+      "id": "C-F04-A17",
+      "verdict": "PASS",
+      "evidence": "Cartões de 15/17 dígitos, letras, Unicode, espaço e tipo numérico, e-mail inválido e comprimento canônico acima de 254 retornaram invalid_request. Foram zero ingressos e jobs no evento de entradas inválidas. O teste de fronteira aceitou 254 caracteres. O endereço canônico foi conferido no DB e o dump e os logs registraram zero ocorrências dos marcadores sensíveis. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/runtime.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/privacy.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log."
+    },
+    {
+      "id": "C-F04-A32",
+      "verdict": "PASS",
+      "evidence": "A colisão transitória recuperou com novo código na segunda tentativa, resposta 201 e 2/2 ingressos/jobs. A permanente encerrou após cinco tentativas e a falha do job reverteu a escrita. Ambas retornaram 500 na fixture com os mesmos 2/2 registros preservados. O controle de lotação retornou 409 e manteve 1/1. O gate também verificou falha no COMMIT e colisões de outras constraints. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/a32-http.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log."
+    },
+    {
+      "id": "C-F04-A33",
+      "verdict": "PASS",
+      "evidence": "Os dois backends descobriram o mesmo ID. O primeiro abortou, o segundo aplicou e o replay preservou o timestamp. O gate confirmou a ordem dos locks, a rechecagem de prazo e o retry de transação abortada. Com 35 jobs represados, o evento independente confirmou em 3,069 s durante o lock. Os 35 jobs finalizaram após a liberação. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/a33-rollback.log, docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log."
+    },
+    {
+      "id": "C-F04-X04",
+      "verdict": "PASS",
+      "evidence": "Job queued e ingresso pending sobreviveram à parada. O worker reiniciou às 02:21:25,206638 UTC, antes do due às 02:21:53,473063 UTC. Confirmou em 34,014 s desde a criação e o replay preservou o resultado. O worker operou com zero variáveis de credencial de provedor. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/x04.log."
+    },
+    {
+      "id": "C-F04-X05",
+      "verdict": "PASS",
+      "evidence": "Se a redução com ocupação 1 venceu, a reserva retornou sold_out com capacidade/ocupação 1/1. Se a reserva venceu, a redução foi recusada com 2/2. Preço da compra concorrente ficou em 1000 ou 2000 centavos conforme a ordem, com o histórico preservado e compra posterior a 2000. Draft e cancelled retornaram event_not_available e deixaram zero ingressos e jobs. Evidências em docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log."
+    }
+  ],
+  "artifacts": {
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/a32-http.log": "00421c25a939391c0c069b75ba788ab8da91d87d93f2272a59e3514f5899525c",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/a33-rollback.log": "8f02424be6a769cf579712595529780b783a5c783d188df139119185c050fc21",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/cleanup.log": "81d1be86a767c4ccfb33a7ea878172a4490d8d3a23a2c854bd126cf55cc86db3",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/gate.log": "905d57cefed3d3943976f99b786efb926790c26d85c7dc617f79e0bca0b81f02",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/privacy.log": "0d5432613760557ee8a2450ab4af7d1a8c16eda358b11fa4efdd21a1d0f32687",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/runtime.log": "0ddbf877c47d5c5e7e4f61765e85739ef750ffbf222b8b74fce25a2df9fe9fd2",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/timing.log": "15a1b6f1b9870a383d460e976322b8c123bf4f01c5f71e00eaccae0d0d096a48",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/up.log": "9fa798ee637b34105bde37aad6ba1cb09bf0b1e65f9b23768ea0e2e1330d2d3e",
+    "docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local/x04.log": "d79bb1c09ea6c02e87e7d7be1fe2b66ffbfc682fc2cfea323ddf8d33a835fa0b"
+  }
+}
