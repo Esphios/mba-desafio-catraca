@@ -1,0 +1,24 @@
+command: bash app/tests/probe_ledger_restart.sh
+context: project=catraca-f04-local-eval port=18093 profile=demo scale=1
+worker credential variable check (values suppressed)
+worker provider credentials/gateway override present: False
+Worker heartbeat is fresh.
+ Container catraca-f04-local-eval-worker-1 Killing 
+ Container catraca-f04-local-eval-worker-1 Killed 
+X04 persisted pending ticket and queued job with worker stopped
+ Container catraca-f04-local-eval-db-1 Waiting 
+ Container catraca-f04-local-eval-db-1 Healthy 
+ Container catraca-f04-local-eval-bootstrap-1 Starting 
+ Container catraca-f04-local-eval-bootstrap-1 Started 
+ Container catraca-f04-local-eval-bootstrap-1 Waiting 
+ Container catraca-f04-local-eval-bootstrap-1 Exited 
+ Container catraca-f04-local-eval-worker-1 Starting 
+ Container catraca-f04-local-eval-worker-1 Started 
+X04 confirmed after restart in 34.014s; replay preserved processed_at
+Worker heartbeat is fresh.
+TEST-X04 exit=0
+command: docker inspect worker StartedAt; docker compose exec -T web python -c <persisted X04 timestamp verification>
+X04 Compose worker started=2026-11-29T02:21:25.206638+00:00
+X04 ticket=c412384d-2398-41a2-86d1-01d09cfd15af job=cc988d7f-f3e2-48e1-82b0-5164efab43cb; created=2026-11-29T02:21:19.471084+00:00 due=2026-11-29T02:21:53.473063+00:00 processed=2026-11-29T02:21:53.485179+00:00
+X04 confirmed/done with durable replay no-op; verified created < restart < due <= processed
+X04 timestamp verification exit=0

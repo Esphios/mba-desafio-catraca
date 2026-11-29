@@ -1,0 +1,7 @@
+command: docker compose exec -T web python -c <temporary HTTP fixture against real F04 service and PostgreSQL>
+A32 event=9ea20e2d-99ed-4905-b993-68a86355d529: one injected collision then new code; fixture HTTP=201; attempts=2; tickets/jobs=2/2
+A32 persistent collision: fixture HTTP=500; attempts=5; original tickets/jobs=2/2 preserved
+A32 failure between INSERTs: fixture HTTP=500; original tickets/jobs=2/2 preserved; no added row
+A32 control event=96aeda57-3bcf-42b3-a408-c04856f1e2dc: actual sold_out domain error mapped by fixture to HTTP=409; tickets/jobs=1/1
+A32 temporary Django transport fixture, real F04 service/PostgreSQL; fixture ran in process and added no production route
+A32 transport fixture exit=0

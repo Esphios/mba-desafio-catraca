@@ -1,0 +1,5 @@
+command: inspect values in memory from docker compose exec db pg_dump --data-only and docker compose logs db web worker
+A17 PostgreSQL data-only: sensitive input marker occurrences=0; no content emitted
+A17 Compose db/web/worker + probe logs: sensitive input marker occurrences=0; no content emitted
+A17 canonical partner address present in DB only; no credential hashes in inspected logs
+A17 sanitized log and database inspection exit=0

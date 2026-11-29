@@ -1,0 +1,7 @@
+command: docker compose exec -T web python -c <same-job two PostgreSQL backends and rollback probe>
+ Container catraca-f04-local-eval-worker-1 Paused 
+A33 event=6fe26a6e-902b-407e-bb9f-8b13ba79b26e ticket=59ff0553-7fc1-4c14-ad98-e3b3452aabc2 job=c9eabb89-5a40-4f30-87e9-ab06704a1fcc; two PG backends 1824/1825 both discovered job
+A33 pg_blocking_pids confirmed the second waited; external reads saw queued/pending before abort
+A33 first aborted; second applied; repeat ignored; unchanged processed=2026-11-29T02:25:02.368244+00:00; no deadlock
+ Container catraca-f04-local-eval-worker-1 Unpaused 
+A33 same-job PostgreSQL probe exit=0

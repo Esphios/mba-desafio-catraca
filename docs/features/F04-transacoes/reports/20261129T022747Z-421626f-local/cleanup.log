@@ -1,0 +1,38 @@
+tested_head=421626f6ae8f3a569a2bb67cd96ea372897ea4ec
+base=d6d4522fa6e61780f89f6810a16e8e89cd317b61
+checkout=detached, shallow=false, candidate ancestral to origin/feature/f04-ledger=163088249f0191223c7b99a24c32088af871d376
+clean checkout verified, tracked product/state untouched
+Docker server=29.9.2
+Docker Compose version v5.6.1
+command: bash bin/down
+ Container catraca-f04-local-eval-web-1 Stopping 
+ Container catraca-f04-local-eval-worker-1 Stopping 
+ Container catraca-f04-local-eval-worker-1 Stopped 
+ Container catraca-f04-local-eval-worker-1 Removing 
+ Container catraca-f04-local-eval-worker-1 Removed 
+ Container catraca-f04-local-eval-web-1 Stopped 
+ Container catraca-f04-local-eval-web-1 Removing 
+ Container catraca-f04-local-eval-web-1 Removed 
+ Container catraca-f04-local-eval-bootstrap-1 Stopping 
+ Container catraca-f04-local-eval-bootstrap-1 Stopped 
+ Container catraca-f04-local-eval-bootstrap-1 Removing 
+ Container catraca-f04-local-eval-bootstrap-1 Removed 
+ Container catraca-f04-local-eval-db-1 Stopping 
+ Container catraca-f04-local-eval-db-1 Stopped 
+ Container catraca-f04-local-eval-db-1 Removing 
+ Container catraca-f04-local-eval-db-1 Removed 
+ Network catraca-f04-local-eval_default Removing 
+ Network catraca-f04-local-eval_default Removed 
+Catraca project catraca-f04-local-eval stopped; data volume preserved.
+bin/down exit=0
+command: docker compose --project-name catraca-f04-local-eval down --volumes --remove-orphans
+ Volume catraca-f04-local-eval_db_data Removing 
+ Volume catraca-f04-local-eval_db_data Removed 
+compose down --volumes exit=0
+Untagged: catraca-f04-local-eval-bootstrap:latest
+Untagged: catraca-f04-local-eval-worker:latest
+Untagged: catraca-f04-local-eval-web:latest
+Untagged: catraca-gate-1795918819-47320-19790-test:latest
+project=catraca-f04-local-eval no containers, volumes or networks remaining
+project=catraca-gate-1795918819-47320-19790 no containers, volumes or networks remaining
+evaluation HTTP port 18093 closed; cleanup exit=0
