@@ -67,14 +67,14 @@
     },
     {
       "id": "F06",
-      "status": "planned",
+      "status": "implementing",
       "wave": 5,
-      "branch": null,
+      "branch": "feature/f06-partner-api",
       "implementationCommit": null,
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
-      "implementerSession": null,
+      "implementerSession": "/root/f06_implementer",
       "integratedRequired": true
     },
     {
