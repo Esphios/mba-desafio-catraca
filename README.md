@@ -1,7 +1,8 @@
-# Catraca | desenvolvimento local
+# Catraca
 
-Fundação Django/PostgreSQL do MVP Catraca. O ambiente local usa somente o
-simulador de pagamento; nenhuma chave ou integração externa é necessária.
+MVP de venda de ingressos e gestão de eventos em Django e PostgreSQL. A
+vitrine web e a API de parceiros usam a mesma lotação, os mesmos ingressos
+e o simulador local de pagamento.
 
 ## Como rodar
 
@@ -13,6 +14,7 @@ repositório no filesystem Linux. Não é preciso copiar .env nem instalar Pytho
     bash bin/gates
     bash bin/gates --feature F01
     bash bin/gates --release
+    bash bin/flow
 
 bin/up constrói a imagem pinada, sobe o banco sem publicar sua porta, executa
 migrations e seed uma vez e espera web/worker prontos. bin/down remove os
@@ -22,7 +24,9 @@ executa lint, aplica migrações em PostgreSQL, verifica o schema, roda os teste
 reais e os validadores documentais e limpa seus recursos em sucesso, falha ou
 interrupção. `--feature F01` também valida as evidências do candidato.
 `--release` exige estado, relatórios e histórico completos para release.
-Use um clone com histórico Git completo.
+Execute bash bin/flow em um clone limpo da main pública com histórico Git
+completo. O comando usa um projeto descartável, executa os 18 passos com
+Chromium e HTTP, verifica X14–X16, e imprime o diretório das evidências.
 
 Para worktrees paralelos, escolha projeto e porta exclusivos:
 
@@ -41,7 +45,7 @@ Para worktrees paralelos, escolha projeto e porta exclusivos:
 - CAT_PARTNER_KEY=local-passgate-26
 
 CAT_PORT altera a porta. O perfil demo exige escala 1. CAT_SECRET tem um valor
-padrão de desenvolvimento local. A API futura começa em /api/partner.
+padrão de desenvolvimento local. A API começa em /api/partner.
 
 ## Credenciais de seed sintéticas
 
@@ -64,26 +68,36 @@ e-mail canônico e preserva contas que não pertencem a ela.
 - [Gates](docs/validation/harness.md), [catálogo de testes](docs/validation/test-catalog.md), [fluxo de avaliação](docs/validation/evaluator-flow.md) e [release contract](docs/validation/release-contract.md).
 - [AGENTS](AGENTS.md), [skills](.agents/skills/README.md), [workflow](docs/agents/workflow.md) e [state](state/project-state.json).
 
-## Estado e próximos contratos
+## Uso do produto
 
-F01 fornece ambiente, schema, seed, clock e worker de heartbeat. O worker desta
-etapa não consome jobs; F04 preservará o entrypoint e acrescentará liquidação
-durável. F02 implementará login das contas seed. Os probes partner/browser
-dependem das features posteriores e não substituem os gates por feature.
+- Participantes consultam eventos publicados na vitrine, criam conta, compram
+  e acompanham o pagamento em **Meus ingressos**.
+- Organizadores criam, editam e publicam seus eventos em **Meus eventos**.
+  A gestão do evento reúne lotação, receita, check-in e cancelamento.
+- Parceiros consultam eventos, solicitam compras e acompanham ingressos pelas
+  rotas do [OpenAPI](docs/interfaces/partner.openapi.json).
+- Cartões sintéticos com finais 0001 e 0002 liquidam rápido, respectivamente
+  com confirmação e recusa. Os finais 0003 e 0004 simulam os mesmos resultados
+  com atraso. Use os números completos do [fluxo de avaliação](docs/validation/evaluator-flow.md).
 
-- `accounts.email_policy.normalize_email(value)` retorna o e-mail canônico.
-- `catraca_platform.clock.clock_now()` devolve um datetime UTC com fuso. O
-  clock de prazos persistidos será obtido do PostgreSQL sob o lock do evento.
-- `tests.fixtures.fixture_factory(scenario, **overrides)` cria dados sintéticos
-  isolados para `organizer`, `participant` e `event`, exclusivamente em testes.
-- `worker.main.worker_command(worker_id, stop)` atualiza o heartbeat até receber
-  o sinal de parada. Compose executa `python -m worker.main`.
-- `config.management_provider` resolve os settings `MANAGEMENT_PROVIDER`,
-  `MANAGEMENT_PARTIAL` e `MANAGEMENT_OPERATIONS_URLCONF`. O provider padrão
-  referencia `catalog.management.basic_management_snapshot`, a ser entregue
-  na F03. O partial é um caminho de template exposto por atributo Python e o
-  URLconf é um módulo. F03 renderiza o partial quando configurado e monta os
-  padrões de operações na URL de gestão. Ambos começam vazios.
+## Pull requests
 
-W5 executa F05/F06/F07 em branches paralelas. Links, SHAs e sobreposição de PRs
-somente serão registrados pelo coordenador quando existirem de fato.
+| Feature | PR |
+| --- | --- |
+| F01 Fundação | [#1](https://github.com/Esphios/mba-desafio-catraca/pull/1) |
+| F02 Identidade | [#2](https://github.com/Esphios/mba-desafio-catraca/pull/2) |
+| F03 Eventos | [#3](https://github.com/Esphios/mba-desafio-catraca/pull/3) |
+| F04 Transações | [#4](https://github.com/Esphios/mba-desafio-catraca/pull/4) |
+| F05 Participante | [#5](https://github.com/Esphios/mba-desafio-catraca/pull/5) |
+| F06 Parceiros | [#6](https://github.com/Esphios/mba-desafio-catraca/pull/6) |
+| F07 Operação | [#7](https://github.com/Esphios/mba-desafio-catraca/pull/7) |
+
+A W5 teve desenvolvimento simultâneo em três worktrees com projetos Compose
+e portas separados. Estes intervalos usam a data de commit em UTC do primeiro
+e do último commit material de implementação ou testes de cada feature.
+
+| Feature | Primeiro commit material | Último commit material |
+| --- | --- | --- |
+| F05 | aad4f4c · 2026-11-29 02:39:58 UTC | d81c4db · 2026-11-29 22:27:48 UTC |
+| F06 | 2cbfbc6 · 2026-11-29 02:41:28 UTC | 2c6bced · 2026-11-29 13:00:57 UTC |
+| F07 | 2dce636 · 2026-11-29 02:39:03 UTC | 228c105 · 2026-11-29 22:24:54 UTC |
