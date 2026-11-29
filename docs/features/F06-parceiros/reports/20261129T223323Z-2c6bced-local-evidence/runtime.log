@@ -1,0 +1,184 @@
+ Container catraca-f06-local-eval-db-1 Running 
+ Container catraca-f06-local-eval-db-1 Waiting 
+ Container catraca-f06-local-eval-db-1 Healthy 
+ Image catraca-f06-local-eval-bootstrap Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 572B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 4.88kB 0.0s done
+#5 DONE 0.0s
+
+#7 [base 6/7] COPY pyproject.toml ./
+#7 CACHED
+
+#8 [base 2/7] WORKDIR /srv/catraca
+#8 CACHED
+
+#9 [base 3/7] COPY requirements.lock ./
+#9 CACHED
+
+#10 [base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#10 CACHED
+
+#11 [base 5/7] COPY app/ ./app/
+#11 CACHED
+
+#12 [base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:3be85713ce189eb1ced88db48765c479bdd4022a5fea506a381bdb2d39ead57f done
+#13 exporting config sha256:01f761856f9717381f1f2d89cc5c6f8c7b64879128593ea908eeb12a48657ff1
+#13 exporting config sha256:01f761856f9717381f1f2d89cc5c6f8c7b64879128593ea908eeb12a48657ff1 done
+#13 exporting attestation manifest sha256:30786fc9cecd11ed76ce0b756ba8c42add5d49b5679b31ec88c198fe16d532a8 0.0s done
+#13 exporting manifest list sha256:4fe7a8df74d2de4f76f68c4df5f6b3a424d5a1cc77c4766711744a5e47252c15 0.0s done
+#13 naming to docker.io/library/catraca-f06-local-eval-bootstrap:latest
+#13 naming to docker.io/library/catraca-f06-local-eval-bootstrap:latest done
+#13 unpacking to docker.io/library/catraca-f06-local-eval-bootstrap:latest 0.0s done
+#13 DONE 0.3s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-f06-local-eval-bootstrap Built 
+ Container catraca-f06-local-eval-bootstrap-1 Recreate 
+ Container catraca-f06-local-eval-bootstrap-1 Recreated 
+Attaching to bootstrap-1
+ Container catraca-f06-local-eval-bootstrap-1 Starting 
+ Container catraca-f06-local-eval-bootstrap-1 Started 
+bootstrap-1  | Operations to perform:
+bootstrap-1  |   Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+bootstrap-1  | Running migrations:
+bootstrap-1  |   No migrations to apply.
+bootstrap-1  | Seed ready: 3 identities (0 created).
+bootstrap-1  | Runtime database role ready with DML-only grants.
+[Kbootstrap-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container catraca-f06-local-eval-bootstrap-1 Stopping 
+ Container catraca-f06-local-eval-bootstrap-1 Stopped 
+ Image catraca-f06-local-eval-worker Building 
+ Image catraca-f06-local-eval-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.02kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [web internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 DONE 0.0s
+
+#6 [worker base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.1s done
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.1s done
+#6 DONE 0.1s
+
+#5 [web internal] load build context
+#5 transferring context: 4.88kB 0.0s done
+#5 DONE 0.1s
+
+#7 [worker base 6/7] COPY pyproject.toml ./
+#7 CACHED
+
+#8 [worker base 3/7] COPY requirements.lock ./
+#8 CACHED
+
+#9 [worker base 2/7] WORKDIR /srv/catraca
+#9 CACHED
+
+#10 [worker base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#10 CACHED
+
+#11 [worker base 5/7] COPY app/ ./app/
+#11 CACHED
+
+#12 [worker base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 [web] exporting to image
+#13 exporting layers
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:fd82150990b2c00e159ce343cf5610695e6748abb1830cf36542f3bb44adf1ef 0.0s done
+#13 exporting config sha256:177978048cc25ced97469a7e6ac50bbd4b333edbc436f9157e75d6f4766a7940 0.0s done
+#13 exporting attestation manifest sha256:f654375bcd767c3516bd4bbe99be36c64eba1d95d384f13a3b56ff68b6218e5f 0.1s done
+#13 exporting manifest list sha256:85ce9c65827b048c4b3bb9b9021343bc5ec5293320bd3d57a13dae2a82553801 0.0s done
+#13 naming to docker.io/library/catraca-f06-local-eval-web:latest
+#13 naming to docker.io/library/catraca-f06-local-eval-web:latest 0.0s done
+#13 unpacking to docker.io/library/catraca-f06-local-eval-web:latest 0.0s done
+#13 DONE 0.3s
+
+#14 [worker] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:c08281602733fa14d5f7a849d061495aefc7e29174e32a1a0c68c5c23f517d71 done
+#14 exporting config sha256:81dc46a0aebc4dcf04e78e62e2356eae666c0b8e10720e9e42c4b71148cbe8c4 0.0s done
+#14 exporting attestation manifest sha256:3c404c13dadae897668a3eb86a4ffa8deaa8ca084d99a836a91356986c0b289e 0.0s done
+#14 exporting manifest list sha256:72f542a66b51a645b3ad88b720f45c18657fa322691288d0e51ecd16c806ae86 0.0s done
+#14 naming to docker.io/library/catraca-f06-local-eval-worker:latest done
+#14 unpacking to docker.io/library/catraca-f06-local-eval-worker:latest 0.0s done
+#14 DONE 0.3s
+
+#15 [worker] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [web] resolving provenance for metadata file
+#16 DONE 0.0s
+ Image catraca-f06-local-eval-worker Built 
+ Image catraca-f06-local-eval-web Built 
+ Container catraca-f06-local-eval-web-1 Recreate 
+ Container catraca-f06-local-eval-worker-1 Recreate 
+ Container catraca-f06-local-eval-worker-1 Recreated 
+ Container catraca-f06-local-eval-web-1 Recreated 
+ Container catraca-f06-local-eval-web-1 Starting 
+ Container catraca-f06-local-eval-worker-1 Starting 
+ Container catraca-f06-local-eval-web-1 Started 
+ Container catraca-f06-local-eval-worker-1 Started 
+ Container catraca-f06-local-eval-web-1 Waiting 
+ Container catraca-f06-local-eval-worker-1 Waiting 
+ Container catraca-f06-local-eval-worker-1 Healthy 
+ Container catraca-f06-local-eval-web-1 Healthy 
+Catraca ready at http://127.0.0.1:18098 (project catraca-f06-local-eval).
+up_exit=0
+NAME                                 IMAGE                                                                                             COMMAND                  SERVICE     CREATED          STATUS                      PORTS
+catraca-f06-local-eval-bootstrap-1   catraca-f06-local-eval-bootstrap                                                                  "sh -c 'python manag…"   bootstrap   19 seconds ago   Exited (0) 11 seconds ago   
+catraca-f06-local-eval-db-1          postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7   "docker-entrypoint.s…"   db          3 minutes ago    Up 3 minutes (healthy)      5432/tcp
+catraca-f06-local-eval-web-1         catraca-f06-local-eval-web                                                                        "gunicorn config.wsg…"   web         8 seconds ago    Up 6 seconds (healthy)      127.0.0.1:18098->8000/tcp
+catraca-f06-local-eval-worker-1      catraca-f06-local-eval-worker                                                                     "python -m worker.ma…"   worker      8 seconds ago    Up 5 seconds (healthy)      
+gunicorn (version 27.0.1)
+postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg12+1)
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sun, 29 Nov 2026 22:29:05 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+Content-Type: text/plain
+
+ready

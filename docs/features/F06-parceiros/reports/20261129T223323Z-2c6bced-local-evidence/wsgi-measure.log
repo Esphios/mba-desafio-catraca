@@ -1,0 +1,9 @@
+9 objects imported automatically (use -v 2 for details).
+
+{"case": "absent", "headers_before_gunicorn_hook": 0, "headers_after_gunicorn_hook": 0, "declared_bytes": 9, "WSGI_read_lengths": [], "total_read": 0, "http": "401 Unauthorized", "json": {"error": "unauthorized"}}
+{"case": "wrong", "headers_before_gunicorn_hook": 1, "headers_after_gunicorn_hook": 1, "declared_bytes": 9, "WSGI_read_lengths": [], "total_read": 0, "http": "401 Unauthorized", "json": {"error": "unauthorized"}}
+{"case": "duplicate", "headers_before_gunicorn_hook": 2, "headers_after_gunicorn_hook": 0, "declared_bytes": 9, "WSGI_read_lengths": [], "total_read": 0, "http": "401 Unauthorized", "json": {"error": "unauthorized"}}
+{"case": "16384", "headers_before_gunicorn_hook": 1, "headers_after_gunicorn_hook": 1, "declared_bytes": 16384, "WSGI_read_lengths": [16384], "total_read": 16384, "http": "404 Not Found", "json": {"error": "event_not_available"}}
+{"case": "16385", "headers_before_gunicorn_hook": 1, "headers_after_gunicorn_hook": 1, "declared_bytes": 16385, "WSGI_read_lengths": [16385], "total_read": 16385, "http": "422 Unprocessable Entity", "json": {"error": "invalid_request"}}
+{"case": "40000", "headers_before_gunicorn_hook": 1, "headers_after_gunicorn_hook": 1, "declared_bytes": 40000, "WSGI_read_lengths": [16385], "total_read": 16385, "http": "422 Unprocessable Entity", "json": {"error": "invalid_request"}}
+measure_exit=0

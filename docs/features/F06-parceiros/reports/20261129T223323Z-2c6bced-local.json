@@ -1,0 +1,63 @@
+{
+  "feature": "F06",
+  "phase": "local",
+  "date": "2026-11-29T22:33:23Z",
+  "commit": "2c6bced228ce53694a2c93557056aa7fd2f0a6cb",
+  "baseCommit": "1b78d6117d4858153c858d2eafeb7bf622846ce9",
+  "branch": "feature/f06-partner-api",
+  "tool": "Codex CLI, Ubuntu WSL, Docker Compose, Python 3",
+  "model": "gpt-6.2-sol",
+  "evaluatorSession": "/root/f06_local_evaluator",
+  "implementerSession": "/root/f06_implementer",
+  "clean": true,
+  "verdict": "PASS",
+  "items": [
+    {
+      "id": "C-F06-A21",
+      "verdict": "PASS",
+      "evidence": "GET 200 com seis eventos publicados, incluindo o esgotado com zero vagas. Draft e cancelled ausentes. UUID, data/hora com offset, limites numéricos e campos validados pelo OpenAPI em todos os itens. Extremos de preço 1 e 9.007.199.254.740.991 centavos exercitados. docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log"
+    },
+    {
+      "id": "C-F06-A22",
+      "verdict": "PASS",
+      "evidence": "POST válido deu 202 pending. Chave ausente/errada com payload inválido deu 401. JSON inválido para evento ausente/esgotado e e-mail inválido com ID malformado deram 422. Payload válido com draft, cancelled, UUID inexistente e ID malformado deu 404. Evento esgotado deu 409. IDs de tickets e jobs em PostgreSQL permaneceram iguais após as recusas. docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log"
+    },
+    {
+      "id": "C-F06-A23",
+      "verdict": "PASS",
+      "evidence": "Tickets web (fixture via F04) e parceiro (POST HTTP) deram 200, válidos no OpenAPI e com IDs, códigos e evento esperados. UUID desconhecido e identificador malformado deram 404 ticket_not_found. Seis combinações de chave ausente/errada deram 401 unauthorized. docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log"
+    },
+    {
+      "id": "C-F06-A24",
+      "verdict": "PASS",
+      "evidence": "Cada rodada deu 5×202 pending e 25×409 sold_out, com cinco UUIDs e códigos únicos por rodada. GET events registrou zero vagas e GET ticket confirmou os cinco em até 3,26 s e 3,363 s, respectivamente. docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log"
+    },
+    {
+      "id": "C-F06-A34",
+      "verdict": "PASS",
+      "evidence": "HTTP bruto devolveu 401 para ausência, invalidez e três formas de duplicata, recebendo zero bytes do corpo anunciado. WSGI mediu zero bytes lidos nas recusas, com duas ocorrências da chave reduzidas a zero pelo hook. JSON de 16.384 bytes alcançou o domínio (404/409 em evento ausente/esgotado, 202 em disponível); 16.385 devolveram 422. Content-Length e chunked exercitados. Com 49.152 bytes anunciados, o HTTP respondeu após os primeiros 16.385. WSGI mediu 16.384/16.385 bytes lidos e parou em 16.385 de 40.000. JSON truncado, null, array, UTF-8 inválido, e-mail inválido ou canônico de 257 caracteres, cartão Unicode/numérico e mídia errada deram 422 em evento ausente e esgotado. Falhas sem redirects, 500 ou novas linhas de ticket/job. docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/wsgi-measure.log"
+    },
+    {
+      "id": "C-F06-X09",
+      "verdict": "PASS",
+      "evidence": "Draft ausente. Publicação real F03 mostrou 2 vagas a 1.000 centavos. Uma reserva ocupou uma vaga. Edição real F03 mudou título, horário, capacidade para 4 e preço para 2.500 centavos; a API mostrou 3 vagas e o ledger preservou o preço histórico de 1.000. Fixture cancelled removeu o evento do GET. docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log"
+    },
+    {
+      "id": "C-F06-X10",
+      "verdict": "PASS",
+      "evidence": "Reserva WebBuyer criada por F04 para capacidade 3 reduziu a disponibilidade a 2. Sete chamadas simultâneas deram 2×202 e 5×409. PostgreSQL e GET ticket corresponderam em UUID, código, evento, estado confirmed e checkedIn para os três tickets. Havia dois tickets partner sem participante, um web com participante, três jobs done/approved e zero vagas. docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log"
+    },
+    {
+      "id": "C-F06-X16",
+      "verdict": "PENDING_INTEGRATION",
+      "evidence": "Pendente de integração W6 com F05 e F06 mergeadas. O item exige corrida real via UI e API e verificação de titularidade por conta."
+    }
+  ],
+  "artifacts": {
+    "docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/gate.log": "dff19811c350786905ae4a9a0f50a592bbb5bd8fc4e70f4e6b851c7c9331a02c",
+    "docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/runtime.log": "74bde3303e96d2354027b0669afa49b358011ee90f00b60780782e53c2131931",
+    "docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/http.log": "e95522548c987b76518803b75c3bb4410b5a6ab6ddd854ac1274983c73f55bbb",
+    "docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/wsgi-measure.log": "3dc0157e275947581673e5d175f2ef31c69d198b5696e4d1415eccb404ea30a5",
+    "docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local-evidence/cleanup.log": "75c7a2c9094228edcaefd51f52b754b6401e718c22b2db4e3af00b9d1ae41ae5"
+  }
+}
