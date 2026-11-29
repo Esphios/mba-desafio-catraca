@@ -1,0 +1,87 @@
+set -e -o pipefail
+export CAT_PROJECT=catraca-f05-local-eval CAT_PORT=18097 CAT_PROFILE=demo CAT_GATEWAY_SCALE=1
+export F05_REVIEW_PASSWORD
+F05_REVIEW_PASSWORD=$(python3 -c 'import secrets; print(secrets.token_urlsafe(25))')
+evidence=$(cat /tmp/catraca-f05-review-evidence)
+grep -F 'isolated reset and bin/up exit=0' "$evidence/control-restart.log"
+compose=(docker compose -p "$CAT_PROJECT")
+web=$("${compose[@]}" ps -q web)
+"${compose[@]}" exec -T -e F05_REVIEW_PASSWORD web python manage.py shell --no-imports -c 'import sys; exec(sys.stdin.read())' > "$evidence/control-fixtures.json" <<'PY'
+import json, os
+from datetime import timedelta
+from django.db import transaction
+from catraca_platform.clock import clock_now
+from coredata.models import Event, Ticket
+from tests.fixtures import fixture_factory
+with transaction.atomic():
+    assert Event.objects.count() == 0
+    p = os.environ['F05_REVIEW_PASSWORD']
+    users = {key: fixture_factory(role, name='Conta ' + key, email=f'local-f05-{key}@example.test', password=p) for key, role in [('org','organizer'), ('a','participant'), ('b','participant')]}
+    now=clock_now()
+    events={}
+    for key, status, capacity in [('E1','draft',1), ('E2','published',8), ('E3','published',1), ('E4','cancelled',1)]:
+        event=fixture_factory('event', owner=users['org'], name='Local F05 ' + key, venue='Sala de teste', price_cents=10000, starts_at=now+timedelta(days=7), capacity=capacity, status=status, published_at=now if status!='draft' else None, cancelled_at=now if status=='cancelled' else None)
+        events[key]=event
+    tickets={}
+    statuses=('pending','confirmed','declined','cancelled','refunded')
+    for index, label in enumerate(statuses, 1):
+        event=events['E4'] if label in ('cancelled','refunded') else events['E2']
+        tickets[label]=Ticket.objects.create(event=event, status=label, participant=users['a'], buyer_email='f05-old-email@example.test', channel='web', code=f'A{index:011d}', price_cents=10000)
+    tickets['other']=Ticket.objects.create(event=events['E2'], status='confirmed', participant=users['b'], buyer_email=users['a'].email, channel='web', code='B00000000001', price_cents=10000)
+    tickets['partner']=Ticket.objects.create(event=events['E2'], status='confirmed', buyer_email=users['a'].email, channel='partner', code='P00000000001', price_cents=10000)
+    proof={'users':{k:str(u.pk) for k,u in users.items()},'events':{k:str(e.pk) for k,e in events.items()},'history':{k:{'id':str(t.pk),'code':t.code} for k,t in tickets.items()}}
+print(json.dumps(proof))
+PY
+set +e
+docker run --rm --network "container:$web" -e F05_REVIEW_PASSWORD --mount "type=bind,src=/tmp/catraca-f05-review-browser.py,dst=/review.py,readonly" --mount "type=bind,src=$PWD/$evidence,dst=/evidence" catraca-w5-browser:1.65.2 python /review.py 2>&1 | tee "$evidence/independent-browser.log"
+rc=$?
+echo "Chromium browser review exit=$rc" | tee -a "$evidence/independent-browser.log"
+exit "$rc"
+
+set -e -o pipefail
+export CAT_PROJECT=catraca-f05-local-eval CAT_PORT=18097 CAT_PROFILE=demo CAT_GATEWAY_SCALE=1
+evidence=$(cat /tmp/catraca-f05-review-evidence)
+compose=(docker compose -p "$CAT_PROJECT")
+{
+  printf 'fixtures='; cat "$evidence/control-fixtures.json"
+  printf '\nobserved='; cat "$evidence/control-observed.json"
+  printf '\n'
+  cat <<'PY'
+import json
+from django.db import connection
+from accounts.models import User
+from coredata.models import Event, PaymentJob, Ticket
+from catalog.services import public_detail
+assert connection.vendor=='postgresql'
+users, events=fixtures['users'], fixtures['events']
+fresh=User.objects.get(email='local-f05-new@example.test')
+status_expectation={'A18':(users['a'],'confirmed','approved'), 'A19':(str(fresh.pk),'confirmed','approved'), 'X08':(str(fresh.pk),'declined','declined')}
+for label, proof in observed.items():
+    owner, state, result=status_expectation[label]
+    rows=Ticket.objects.filter(event_id=proof['event'],payment_job__isnull=False).select_related('payment_job')
+    ticket=rows.get()
+    job=ticket.payment_job
+    assert str(ticket.pk)==proof['ticket'] and ticket.code==proof['code']
+    assert str(ticket.participant_id)==owner and ticket.channel=='web'
+    assert ticket.status==state and job.outcome==result and job.state=='done'
+    assert job.due_at<=job.processed_at
+    seconds=(job.processed_at-ticket.created_at).total_seconds()
+    assert (2<=seconds<=5) if label=='A19' else (30<=seconds<=40)
+    print(json.dumps(dict(test=label, event_id=proof['event'], ticket_id=proof['ticket'], code=proof['code'], owner_id=owner, event_jobs=1, job_id=str(job.pk), channel=ticket.channel, status=state, outcome=result, created_at=ticket.created_at.isoformat(), due_at=job.due_at.isoformat(), processed_at=job.processed_at.isoformat(), settlement_seconds=round(seconds,3))))
+for name, expected in [('E1',(0,0)),('E2',(6,1)),('E3',(1,1)),('E4',(2,0))]:
+    count=Ticket.objects.filter(event_id=events[name]).count()
+    jobs=PaymentJob.objects.filter(ticket__event_id=events[name]).count()
+    assert (count,jobs)==expected
+    print(json.dumps(dict(test='A18/A20 database counts',event=name,event_id=events[name],tickets=count,jobs=jobs)))
+slow=public_detail(observed['X08']['event'])
+assert Event.objects.get(pk=slow.id).capacity==1 and slow.available_seats==1
+print(json.dumps(dict(test='X08 database availability',event_id=str(slow.id),available_seats=slow.available_seats)))
+PY
+} | "${compose[@]}" exec -T web python manage.py shell --no-imports -c 'import sys; exec(sys.stdin.read())' | tee "$evidence/independent-postgres.jsonl"
+"${compose[@]}" logs --no-color web worker | python3 -c '
+import sys
+inputs=["3"*12+suffix for suffix in ("0001","0003","0004","00037")]
+assert not any(value in line for line in sys.stdin for value in inputs)
+print("Web + worker: no full synthetic payment-card input in captured logs.")
+' | tee "$evidence/privacy.log"
+

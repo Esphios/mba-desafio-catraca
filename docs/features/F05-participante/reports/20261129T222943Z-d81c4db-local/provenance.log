@@ -1,0 +1,31 @@
+UTC=2026-11-29T22:29:43Z
+Checkout=d81c4dbced3deb21793802b68cd362f60a663c6f
+Branch reference=3f084c6d3d540b1e166d75586fe2afde4a9577ca
+Full git status --porcelain before reports: empty
+Ancestry exit=0
+A	app/participant/__init__.py
+A	app/participant/templates/participant/event_catalog.html
+A	app/participant/templates/participant/event_detail.html
+A	app/participant/templates/participant/event_facts.html
+A	app/participant/templates/participant/tickets.html
+A	app/participant/urls.py
+A	app/participant/views.py
+A	app/tests/probe_participant_browser.py
+A	app/tests/probe_participant_browser.sh
+A	app/tests/probe_participant_data.py
+A	app/tests/probe_participant_flow.py
+A	app/tests/test_participant_catalog.py
+A	app/tests/test_participant_purchase.py
+M	state/project-state.json
+d81c4dbced3deb21793802b68cd362f60a663c6f Exercise participant catalog and real settlement end to end
+3ccffe242a077e18b72357824d139d1feba908c0 Verify participant browser boundaries and ticket identifiers
+67b5d459f886a0a165bce8b88c1827f673ee8b85 Implement participant checkout and personal tickets
+aad4f4c3ccd0ad8f6356d25efd7baf0b593f1822 Implement public participant catalog and event details
+7ff151e1a880811387ae6849e514b0170aeb186b Start F05 on the common W5 base
+Docker Compose version v5.6.1
+Feature ref contains evaluated SHA: 0
+Feature ref changes after evaluated SHA:
+M	state/project-state.json
+Evaluated product branch:   origin/feature/f05-participant
+Product diff hygiene exit: 0
+Tracked checkout changes after validation:

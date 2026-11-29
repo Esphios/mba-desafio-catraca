@@ -1,0 +1,199 @@
+import json, os, re
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from time import monotonic, sleep
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright, expect
+d=Path('/evidence')
+f=json.loads((d/'control-fixtures.json').read_text())
+password=os.environ['F05_REVIEW_PASSWORD']
+base='http://127.0.0.1:8000'
+ev=f['events']
+out={}
+def log(test, **data):
+    print(json.dumps(dict(test=test, utc=datetime.now(UTC).isoformat(), **data), ensure_ascii=False), flush=True)
+def detail(e):
+    return f'/eventos/{e}/'
+def token(page):
+    return page.locator('input[name="csrfmiddlewaretoken"]').first.get_attribute('value')
+def post(page, event, suffix, csrf=None, **extra):
+    data={'card_number': '333333333333'+suffix, **extra}
+    if csrf is not None:
+        data['csrfmiddlewaretoken']=csrf
+    response=page.request.post(detail(event)+'comprar/', form=data, max_redirects=0)
+    assert data['card_number'] not in response.text()
+    return response
+def signed(browser,key):
+    page=browser.new_page(base_url=base)
+    assert page.goto('/conta/entrar/').status==200
+    page.get_by_label('E-mail',exact=True).fill(f'local-f05-{key}@example.test')
+    page.get_by_label('Senha',exact=True).fill(password)
+    page.get_by_role('button', name='Entrar',exact=True).click()
+    expect(page.get_by_role('heading',name='Eventos',exact=True)).to_be_visible()
+    return page
+def signup(browser):
+    page=browser.new_page(base_url=base)
+    assert page.goto('/conta/cadastro/').status==200
+    page.get_by_label('Nome',exact=True).fill('Nova pessoa F05')
+    page.get_by_label('E-mail',exact=True).fill('local-f05-new@example.test')
+    page.get_by_label('Senha',exact=True).fill(password)
+    page.get_by_role('button',name='Criar conta',exact=True).click()
+    assert urlsplit(page.url).path=='/conta/entrar/'
+    page.get_by_label('E-mail',exact=True).fill('local-f05-new@example.test')
+    page.get_by_label('Senha',exact=True).fill(password)
+    page.get_by_role('button',name='Entrar',exact=True).click()
+    expect(page.get_by_role('heading',name='Eventos',exact=True)).to_be_visible()
+    log('A19 signup/login', signup_redirect='/conta/entrar/', signed_in_path=urlsplit(page.url).path)
+    return page
+def row_by_name(page,name):
+    return page.get_by_test_id('ticket-list').get_by_role('listitem').filter(has=page.get_by_role('heading',name=name,exact=True))
+def begin(page,e,name,suffix,key):
+    assert page.goto(detail(e)).status==200
+    page.get_by_label('Número do cartão',exact=True).fill('333333333333'+suffix)
+    start=monotonic()
+    with page.expect_response(lambda r:r.request.method=='POST' and r.url.endswith(detail(e)+'comprar/')) as post_response, page.expect_response(lambda r:r.request.method=='GET' and r.url.endswith('/meus-ingressos/')) as get_response:
+        page.get_by_role('button',name='Comprar',exact=True).click()
+    pr=post_response.value
+    gr=get_response.value
+    row=row_by_name(page,name)
+    outcome=row.get_by_test_id('ticket-status').inner_text(timeout=1000)
+    dt=monotonic()-start
+    code=row.get_by_test_id('ticket-code').inner_text()
+    ticket=row.get_attribute('data-ticket-id')
+    log(key+' purchase', event_id=e, event=name, ticket_id=ticket, code=code, http_post=pr.status, post_response_ms=pr.request.timing['responseStart'], location=pr.headers.get('location'), http_first_get=gr.status, first_ui=outcome, seconds=round(dt,3))
+    assert pr.status==302 and pr.headers.get('location')=='/meus-ingressos/' and gr.status==200 and outcome=='pendente' and re.fullmatch('[A-Z0-9]{12}',code)
+    out[key]={'event':e,'ticket':ticket,'code':code}
+    page.screenshot(path=d/f'control-{key}-pending.png')
+    return start, row
+with sync_playwright() as p, p.chromium.launch() as one, p.chromium.launch() as two:
+    log('Chromium', version=one.version, separate_browser_processes=2)
+    anon=two.new_page(base_url=base)
+    assert anon.goto('/').status==200
+    assert anon.get_by_test_id('event-card').count()==2
+    assert anon.get_by_test_id('event-card').get_by_role('link').all_text_contents()==['Local F05 E2','Local F05 E3'] or set(anon.get_by_test_id('event-card').get_by_role('link').all_text_contents())=={'Local F05 E2','Local F05 E3'}
+    a=signed(one,'a')
+    b=signed(two,'b')
+    org=signed(two,'org')
+    assert a.goto('/meus-ingressos/?participant_id='+f['users']['b']).status==200
+    observed={}
+    for row in a.get_by_test_id('ticket-list').get_by_role('listitem').all():
+        observed[row.get_attribute('data-ticket-id')]=(row.get_by_test_id('ticket-status').inner_text(),row.get_by_test_id('ticket-code').inner_text())
+    names=('pending','confirmed','declined','cancelled','refunded')
+    labels=('pendente','confirmado','recusado','cancelado','estornado')
+    assert observed=={f['history'][name]['id']:(label,f['history'][name]['code']) for name,label in zip(names,labels,strict=True)}
+    assert all(f['history'][k]['code'] not in a.content() and f['history'][k]['id'] not in a.content() for k in ('partner','other'))
+    a.screenshot(path=d/'control-A20-five-statuses.png')
+    assert b.goto('/meus-ingressos/?ticket_id='+f['history']['confirmed']['id']).status==200
+    assert b.get_by_test_id('ticket-code').all_text_contents()==[f['history']['other']['code']]
+    assert b.goto('/meus-ingressos/'+f['history']['confirmed']['id']+'/').status==404
+    assert anon.goto(detail(ev['E2'])).status==200
+    assert anon.get_by_test_id('purchase-submit').count()==0
+    anon.get_by_role('link',name='Entrar para comprar').click()
+    assert 'next='+detail(ev['E2']) in anon.url
+    assert a.goto(detail(ev['E2'])).status==200
+    assert org.goto(detail(ev['E2'])).status==200
+    a_token=token(a)
+    response=post(anon,ev['E2'],'0003',token(anon))
+    assert response.status==403
+    assert post(org,ev['E2'],'0003',token(org)).status==403
+    assert org.goto('/meus-ingressos/').status==403
+    assert post(a,ev['E2'],'0003').status==403
+    assert post(a,ev['E2'],'00037',a_token).status==422
+    assert post(a,ev['E1'],'0003',a_token).status==404
+    assert post(a,ev['E4'],'0003',a_token).status==404
+    log('A20 controls', labels=observed, same_email_excluded=[f['history'][k]['id'] for k in ('other','partner')], foreign_ticket_http=404, anonymous_valid_csrf_http=403, organizer_http=403, missing_csrf_http=403, invalid_card_http=422, draft_post_http=404, cancelled_post_http=404)
+
+    assert a.goto(detail(ev['E3'])).status==200
+    assert b.goto(detail(ev['E3'])).status==200
+    b_token=token(b)
+    assert a.get_by_test_id('purchase-submit').count()==1 and b.get_by_test_id('purchase-submit').count()==1
+    buyer_response=post(a,ev['E3'],'0003',token(a), participant_id=f['users']['b'], buyerEmail='local-f05-b@example.test')
+    assert buyer_response.status==302 and buyer_response.headers['location']=='/meus-ingressos/'
+    assert a.goto('/meus-ingressos/').status==200
+    owned=row_by_name(a,'Local F05 E3')
+    expect(owned.get_by_test_id('ticket-status')).to_have_text('pendente')
+    ticket=owned.get_attribute('data-ticket-id')
+    code=owned.get_by_test_id('ticket-code').inner_text()
+    out['A18']={'event':ev['E3'],'ticket':ticket,'code':code}
+    a.screenshot(path=d/'control-X06-owner-pending.png')
+    stale=post(b,ev['E3'],'0003',b_token)
+    assert stale.status==409 and 'Ingressos esgotados' in stale.text()
+    assert anon.goto('/').status==200
+    links=anon.get_by_test_id('event-card').get_by_role('link').all_text_contents()
+    assert len(links)==2 and set(links)=={'Local F05 E2','Local F05 E3'}
+    assert anon.get_by_test_id('sold-out').all_text_contents()==['Ingressos esgotados']
+    anon.screenshot(path=d/'control-A18-catalog.png')
+    assert anon.goto(detail(ev['E3'])).status==200
+    expect(anon.get_by_test_id('sold-out')).to_have_text('Ingressos esgotados')
+    assert anon.get_by_test_id('purchase-submit').count()==0
+    anon.screenshot(path=d/'control-A18-detail.png')
+    assert anon.goto(detail(ev['E1'])).status==404 and anon.goto(detail(ev['E4'])).status==404
+    foreign=b.goto('/meus-ingressos/?participant_id='+f['users']['a']+'&ticket_id='+ticket)
+    assert foreign.status==200 and ticket not in b.content() and code not in b.content()
+    assert b.get_by_test_id('ticket-code').all_text_contents()==[f['history']['other']['code']]
+    b.screenshot(path=d/'control-X06-second-account.png')
+    assert b.goto('/meus-ingressos/'+ticket+'/').status==404
+    denied=anon.request.get('/meus-ingressos/?ticket_id='+ticket,max_redirects=0)
+    assert denied.status==302 and denied.headers['location'].startswith('/conta/entrar/?next=')
+    assert code not in denied.text()
+    assert anon.goto('/meus-ingressos/').status==200 and code not in anon.content()
+    expect(anon.get_by_role('heading',name='Entrar',exact=True)).to_be_visible()
+    anon.screenshot(path=d/'control-X06-anonymous.png')
+    log('A18/X06', exact_catalog=links, sold_out='Ingressos esgotados', sold_out_forged_http=stale.status, cross_person_http=foreign.status, forged_ticket_path_http=404, anonymous_raw_http=denied.status, anonymous_final_path=urlsplit(anon.url).path, ticket=out['A18'], owner_session=f['users']['a'], rejected_forged_owner=f['users']['b'])
+
+    fresh=signup(one)
+    start,row=begin(fresh,ev['E2'],'Local F05 E2','0001','A19')
+    assert fresh.get_by_test_id('ticket-code').count()==1
+    while (state:=row.get_by_test_id('ticket-status').inner_text())=='pendente':
+        assert monotonic()-start<5
+        sleep(.12)
+        fresh.reload()
+    elapsed=monotonic()-start
+    assert state=='confirmado' and elapsed<=5 and row.get_by_test_id('ticket-code').inner_text()==out['A19']['code']
+    log('A19 settlement', outcome=state, seconds=round(elapsed,3))
+    fresh.screenshot(path=d/'control-A19-confirmed.png')
+
+    assert org.goto('/gestao/eventos/novo/').status==200
+    name='Local F05 recusa e retorno'
+    org.get_by_label('Nome',exact=True).fill(name)
+    org.get_by_label('Início',exact=True).fill((datetime.now(UTC)+timedelta(days=7)).strftime('%Y-%m-%dT%H:%M'))
+    org.get_by_label('Local',exact=True).fill('Sala publicação')
+    org.get_by_label('Lotação',exact=True).fill('1')
+    org.get_by_label('Preço',exact=True).fill('25,00')
+    org.get_by_role('button',name='Criar evento',exact=True).click()
+    expect(org.get_by_test_id('event-state')).to_have_text('Rascunho')
+    e=urlsplit(org.url).path.rstrip('/').split('/')[-1]
+    assert anon.goto('/').status==200 and anon.get_by_role('link',name=name,exact=True).count()==0
+    assert anon.goto(detail(e)).status==404
+    org.get_by_role('button',name='Publicar',exact=True).click()
+    expect(org.get_by_test_id('event-state')).to_have_text('Publicado')
+    assert anon.goto('/').status==200
+    card=anon.get_by_test_id('event-card').filter(has=anon.get_by_role('link',name=name,exact=True))
+    expect(card).to_be_visible()
+    assert card.get_by_test_id('sold-out').count()==0
+    anon.screenshot(path=d/'control-X07-published.png')
+    start,row=begin(fresh,e,name,'0004','X08')
+    assert anon.reload().status==200
+    expect(card.get_by_test_id('sold-out')).to_have_text('Ingressos esgotados')
+    assert anon.get_by_role('link',name='Local F05 E4',exact=True).count()==0
+    anon.screenshot(path=d/'control-X07-reservation-visible.png')
+    log('X07', event_id=e, created='Rascunho', draft_detail_http=404, published='Publicado', price=card.get_by_text('R$ 25,00',exact=True).inner_text(), catalog_after_reservation='Ingressos esgotados', cancelled_fixture_hidden=ev['E4'])
+    while (state:=row.get_by_test_id('ticket-status').inner_text())=='pendente':
+        assert monotonic()-start<45
+        sleep(.30)
+        fresh.reload()
+    declined=monotonic()-start
+    assert state=='recusado' and 30<=declined<=45
+    sleep(max(0,45-monotonic()+start))
+    assert fresh.reload().status==200
+    assert row.get_by_test_id('ticket-status').inner_text()=='recusado'
+    assert row.get_by_test_id('ticket-code').inner_text()==out['X08']['code']
+    fresh.screenshot(path=d/'control-X08-declined.png')
+    assert anon.reload().status==200
+    expect(card).to_be_visible()
+    assert card.get_by_test_id('sold-out').count()==0
+    assert fresh.goto(detail(e)).status==200
+    expect(fresh.get_by_test_id('purchase-submit')).to_be_visible()
+    fresh.screenshot(path=d/'control-X08-seat-reopened.png')
+    log('X08 settlement', first_declined_seconds=round(declined,3), rechecked_seconds=round(monotonic()-start,3), outcome=state, sold_out_after=0, purchase_available=True)
+(d/'control-observed.json').write_text(json.dumps(out))

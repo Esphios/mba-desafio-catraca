@@ -1,0 +1,26 @@
+2026-11-29T22:35:39Z
+ Container catraca-f05-local-eval-web-1 Stopping 
+ Container catraca-f05-local-eval-worker-1 Stopping 
+ Container catraca-f05-local-eval-worker-1 Stopped 
+ Container catraca-f05-local-eval-worker-1 Removing 
+ Container catraca-f05-local-eval-worker-1 Removed 
+ Container catraca-f05-local-eval-web-1 Stopped 
+ Container catraca-f05-local-eval-web-1 Removing 
+ Container catraca-f05-local-eval-web-1 Removed 
+ Container catraca-f05-local-eval-bootstrap-1 Stopping 
+ Container catraca-f05-local-eval-bootstrap-1 Stopped 
+ Container catraca-f05-local-eval-bootstrap-1 Removing 
+ Container catraca-f05-local-eval-bootstrap-1 Removed 
+ Container catraca-f05-local-eval-db-1 Stopping 
+ Container catraca-f05-local-eval-db-1 Stopped 
+ Container catraca-f05-local-eval-db-1 Removing 
+ Container catraca-f05-local-eval-db-1 Removed 
+ Network catraca-f05-local-eval_default Removing 
+ Network catraca-f05-local-eval_default Removed 
+Catraca project catraca-f05-local-eval stopped; data volume preserved.
+bin/down exit=0
+curl: (7) Failed to connect to 127.0.0.1 port 18097 after 0 ms: Could not connect to server
+readiness connection after down exit=7
+catraca-f05-local-eval
+catraca-f05-local-eval_db_data
+Verified no runtime or gate containers, networks or volumes for these two projects.

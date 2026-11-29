@@ -1,0 +1,9 @@
+2026-11-29T22:30:41Z
+readyNAME                              IMAGE                                                                                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+catraca-f05-local-eval-db-1       postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7   "docker-entrypoint.s…"   db        56 seconds ago   Up 55 seconds (healthy)   5432/tcp
+catraca-f05-local-eval-web-1      catraca-f05-local-eval-web                                                                        "gunicorn config.wsg…"   web       38 seconds ago   Up 36 seconds (healthy)   127.0.0.1:18097->8000/tcp
+catraca-f05-local-eval-worker-1   catraca-f05-local-eval-worker                                                                     "python -m worker.ma…"   worker    38 seconds ago   Up 37 seconds (healthy)   
+('PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit', 'catraca_runtime')
+scale 1 events 0
+sha256:1c1865900c25622a4623110a0b3e6e9de932a509cb76446d3276f80425f5d6c7
+Chromium 159.0.8154.6

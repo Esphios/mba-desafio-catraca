@@ -1,0 +1,7 @@
+{"test": "Chromium", "utc": "2026-11-29T22:32:27.871071+00:00", "version": "159.0.8154.6", "separate_browser_processes": 2}
+Traceback (most recent call last):
+  File "/review.py", line 101, in <module>
+    assert post(a,ev['E2'],'00037',a_token).status==422
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Chromium browser review exit=1
