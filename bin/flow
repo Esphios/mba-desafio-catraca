@@ -108,6 +108,13 @@ if [[ -n $("${compose[@]}" ps -aq) ]]; then
   echo 'Flow containers remain after bin/down.' >&2
   exit 1
 fi
+if { exec 3<>"/dev/tcp/127.0.0.1/$CAT_PORT"; } 2>/dev/null; then
+  exec 3<&-
+  exec 3>&-
+  echo 'Flow port still accepts connections after bin/down.' >&2
+  exit 1
+fi
+printf 'PASS 17-stopped-port-and-containers\n'
 run_stage 17-restart bash bin/up
 run_stage 17-seed-login browser_probe seed-restart --verify-seeds
 
