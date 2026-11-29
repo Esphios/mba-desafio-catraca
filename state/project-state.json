@@ -43,10 +43,10 @@
     },
     {
       "id": "F04",
-      "status": "implementing",
+      "status": "ready_for_review",
       "wave": 4,
       "branch": "feature/f04-ledger",
-      "implementationCommit": null,
+      "implementationCommit": "421626f6ae8f3a569a2bb67cd96ea372897ea4ec",
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
