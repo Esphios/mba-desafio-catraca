@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Eventos | Catraca{% endblock %}
+
+{% block content %}
+<h1>Eventos</h1>
+{% for event, price in events %}
+    <article data-testid="event-card">
+        <h2><a href="{% url 'participant:event_detail' event.id %}">{{ event.name }}</a></h2>
+        {% include "participant/event_facts.html" %}
+        {% if not event.available_seats %}
+            <p data-testid="sold-out">Ingressos esgotados</p>
+        {% endif %}
+    </article>
+{% empty %}
+    <p>Nenhum evento disponível.</p>
+{% endfor %}
+{% endblock %}

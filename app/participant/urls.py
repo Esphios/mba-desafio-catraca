@@ -1,0 +1,10 @@
+from django.urls import path
+
+from participant import views
+
+app_name = 'participant'
+
+urlpatterns = [
+    path('', views.event_catalog, name='catalog'),
+    path('eventos/<uuid:event_id>/', views.event_detail, name='event_detail'),
+]

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.name }} | Catraca{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'participant:catalog' %}">Ver eventos</a></p>
+<h1>{{ event.name }}</h1>
+{% include "participant/event_facts.html" %}
+{% if not event.available_seats %}
+    <p data-testid="sold-out">Ingressos esgotados</p>
+{% elif not user.is_authenticated %}
+    {% url 'participant:event_detail' event.id as detail_url %}
+    <p><a href="{% url 'accounts:login' %}?next={{ detail_url|urlencode }}">Entrar para comprar</a></p>
+{% endif %}
+{% endblock %}
