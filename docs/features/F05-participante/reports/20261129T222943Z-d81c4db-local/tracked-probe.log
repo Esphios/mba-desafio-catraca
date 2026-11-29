@@ -1,0 +1,15 @@
+A20: cinco rótulos exatos; UUIDs limitados ao participante da sessão.
+Browser: POST sem sessão, papel incorreto e sem CSRF 403; GET 405; PAN inválido 422; cancelado 404.
+X06/A18: compra em uma sessão, 409 da última vaga e UUID ausente na outra.
+X07 trouxe a publicação e a lotação à vitrine e manteve a fixture cancelada oculta.
+0001 primeiro GET pendente em 0.155 s após iniciar o POST.
+0001 confirmado observado em 3.301 s monotônicos.
+0004 primeiro GET pendente em 0.165 s após iniciar o POST.
+0004 recusado observado em 34.494 s monotônicos.
+X08 confirmou a vaga reaberta e o novo preço no catálogo e no detalhe.
+PostgreSQL: uma compra da sessão titular, um job e nenhuma compra no evento cancelado.
+0001 PostgreSQL created_at=2026-11-29T22:34:28.572380+00:00 due_at=2026-11-29T22:34:31.573804+00:00 processed_at=2026-11-29T22:34:31.687134+00:00 elapsed=3.115s status=confirmed ticket_price_cents=35000 event_price_cents=35000
+0004 PostgreSQL created_at=2026-11-29T22:34:32.118734+00:00 due_at=2026-11-29T22:35:06.119770+00:00 processed_at=2026-11-29T22:35:06.134462+00:00 elapsed=34.016s status=declined ticket_price_cents=35000 event_price_cents=37500
+Web logs: no test card was present.
+Probe F05 verified. Evidence: /home/eduar/work/catraca/f05-local-eval/docs/features/F05-participante/reports/20261129T222943Z-d81c4db-local/tracked
+Exit status observed for the standalone probe command session: 0.

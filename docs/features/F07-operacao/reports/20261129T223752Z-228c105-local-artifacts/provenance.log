@@ -1,0 +1,39 @@
+utc=2026-11-29T22:33:15Z
+full_sha=228c10567289f2cb27660bf056817a04d84e48aa
+branch_ref=a44283a1fbf9050870fa78b9290936acf3f46d62
+base_sha=1b78d6117d4858153c858d2eafeb7bf622846ce9
+base_is_ancestor=yes
+worktree_clean=yes
+A	app/operations/__init__.py
+A	app/operations/management.py
+A	app/operations/services.py
+A	app/operations/templates/operations/admission_result.html
+A	app/operations/templates/operations/management.html
+A	app/operations/urls.py
+A	app/operations/views.py
+A	app/tests/probe_operations_browser.py
+A	app/tests/test_operations_admission.py
+A	app/tests/test_operations_cancellation.py
+A	app/tests/test_operations_management.py
+A	app/tests/test_operations_support.py
+M	state/project-state.json
+defaults_in_shared_wiring_and_local_overrides:
+app/config/settings.py:17:MANAGEMENT_PROVIDER = 'catalog.management.basic_management_snapshot'
+app/config/settings.py:18:MANAGEMENT_PARTIAL = None
+app/config/settings.py:19:MANAGEMENT_OPERATIONS_URLCONF = None
+app/tests/test_operations_support.py:19:        MANAGEMENT_PROVIDER='operations.management.management_snapshot',
+app/tests/test_operations_support.py:20:        MANAGEMENT_PARTIAL='operations.views.MANAGEMENT_PARTIAL',
+app/tests/test_operations_support.py:21:        MANAGEMENT_OPERATIONS_URLCONF='operations.urls',
+shared_wiring_diff=empty
+wsl_kernel=6.6.87.2-microsoft-standard-WSL2
+Docker Compose version v5.6.1
+NAME                              IMAGE                                                                                             COMMAND                  SERVICE   CREATED         STATUS                    PORTS
+catraca-f07-local-eval-db-1       postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7   "docker-entrypoint.s…"   db        2 minutes ago   Up 2 minutes (healthy)    5432/tcp
+catraca-f07-local-eval-web-1      catraca-f07-local-eval-web                                                                        "gunicorn config.wsg…"   web       2 minutes ago   Up 2 minutes (healthy)    127.0.0.1:18099->8000/tcp
+catraca-f07-local-eval-worker-1   catraca-f07-local-eval-worker                                                                     "python -m worker.ma…"   worker    2 minutes ago   Up 28 seconds (healthy)   
+ready
+health_ready_http=200
+branch_tip_contains_tested_sha=yes
+diff_tested_sha_to_branch_tip=
+M	state/project-state.json
+tracked_checkout_clean_at_end=yes

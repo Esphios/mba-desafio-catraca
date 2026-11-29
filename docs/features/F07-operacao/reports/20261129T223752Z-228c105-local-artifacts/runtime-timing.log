@@ -1,0 +1,5 @@
+9 objects imported automatically (use -v 2 for details).
+
+A26/X13 event=9c38bec1-120e-42d1-9328-c9e3763e3cf0 scale=1 fast_ready=3.078s slow_age_on_cancel=0.051s cancel_visible=0.018s fast=refunded decline=declined slow=cancelled forged_http=[409, 409, 409]
+A26/X13 event=9c38bec1-120e-42d1-9328-c9e3763e3cf0 rechecked=45.056s job=ignored processed_at_or_after_due=True ticket_rows_unchanged=True checked_in_preserved=True prices_cents=1000,2500
+exit=0
