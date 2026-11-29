@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import UUID
 
 from playwright.sync_api import expect, sync_playwright
+from probe_participant_flow import verify_catalog_and_worker
 
 BASE_URL = 'http://127.0.0.1:8000'
 CARD = '3333333333330003'
@@ -100,6 +101,7 @@ def _verify_purchase_boundaries(browser, owner, fixture):
         'Browser: POST sem sessão, papel incorreto e sem CSRF 403; GET 405; PAN inválido 422; cancelado 404.',
         flush=True,
     )
+    return visitor, organizer
 
 
 def _verify_cross_session_purchase(browser, owner, fixture, evidence):
@@ -143,8 +145,11 @@ def main():
     with sync_playwright() as playwright, playwright.chromium.launch() as browser:
         owner = _login(browser, 'owner', fixture['tag'])
         _verify_fixture_rows(owner, fixture)
-        _verify_purchase_boundaries(browser, owner, fixture)
+        visitor, organizer = _verify_purchase_boundaries(browser, owner, fixture)
         observed = _verify_cross_session_purchase(browser, owner, fixture, evidence)
+        observed['payments'] = verify_catalog_and_worker(
+            organizer, _new_page(browser), visitor, fixture, evidence
+        )
     (evidence / 'observed.json').write_text(json.dumps(observed))
 
 

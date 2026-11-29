@@ -44,10 +44,10 @@ docker run --rm --network "container:$web" --env CAT_F05_PROBE_PASSWORD \
 "${compose[@]}" logs --no-color web | python3 -c '
 import sys
 
-cards = ("3333333333330003", "33333333333300037")
+cards = ("3333333333330001", "3333333333330003", "3333333333330004")
 matches = sum(any(card in line for card in cards) for line in sys.stdin)
 if matches:
     sys.exit("The raw test card appeared in the web log.")
-print("Web logs: neither test card was present.")
+print("Web logs: no test card was present.")
 ' | tee "$evidence/card-log-check.txt"
 echo "Probe F05 verified. Evidence: $evidence"
