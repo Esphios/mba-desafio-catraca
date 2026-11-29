@@ -1,0 +1,310 @@
+Gate project=catraca-gate-1795991405-8326-26578 port=36916
+ Image catraca-gate-1795991405-8326-26578-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 600B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 5.38kB 0.0s done
+#5 DONE 0.0s
+
+#7 [base 5/7] COPY app/ ./app/
+#7 CACHED
+
+#8 [base 2/7] WORKDIR /srv/catraca
+#8 CACHED
+
+#9 [base 6/7] COPY pyproject.toml ./
+#9 CACHED
+
+#10 [base 7/7] WORKDIR /srv/catraca/app
+#10 CACHED
+
+#11 [base 3/7] COPY requirements.lock ./
+#11 CACHED
+
+#12 [base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#12 CACHED
+
+#13 [test 1/1] RUN apt-get update     && apt-get install --yes --no-install-recommends git=1:2.39.5-0+deb12u3     && rm -rf /var/lib/apt/lists/*
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:cb441969266e270636c5143c0215f75a19e2542eec5a105ba38ce1f22815cad8 0.0s done
+#14 exporting config sha256:99ef30ce9675452a21c6cc9857691e0362044bbfa6aa24af9aec61fa63ef4be0
+#14 exporting config sha256:99ef30ce9675452a21c6cc9857691e0362044bbfa6aa24af9aec61fa63ef4be0 0.0s done
+#14 exporting attestation manifest sha256:ede4dfe0b4d0d7d5441e185d02506ea1e3f3c3a7f38dbc8493157d70f59129e8 0.1s done
+#14 exporting manifest list sha256:0b4812ace49eb39e25cc228a0a78a1817d8868f87474f4180575934225291844
+#14 exporting manifest list sha256:0b4812ace49eb39e25cc228a0a78a1817d8868f87474f4180575934225291844 0.1s done
+#14 naming to docker.io/library/catraca-gate-1795991405-8326-26578-test:latest 0.0s done
+#14 unpacking to docker.io/library/catraca-gate-1795991405-8326-26578-test:latest
+#14 unpacking to docker.io/library/catraca-gate-1795991405-8326-26578-test:latest 0.0s done
+#14 DONE 0.6s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image catraca-gate-1795991405-8326-26578-test Built 
+ Volume catraca-gate-1795991405-8326-26578_db_data Creating 
+ Volume catraca-gate-1795991405-8326-26578_db_data Creating 
+ Network catraca-gate-1795991405-8326-26578_default Creating 
+ Network catraca-gate-1795991405-8326-26578_default Creating 
+ Volume catraca-gate-1795991405-8326-26578_db_data Created 
+ Volume catraca-gate-1795991405-8326-26578_db_data Created 
+ Network catraca-gate-1795991405-8326-26578_default Created 
+ Network catraca-gate-1795991405-8326-26578_default Created 
+ Container catraca-gate-1795991405-8326-26578-db-1 Creating 
+ Container catraca-gate-1795991405-8326-26578-db-1 Created 
+ Container catraca-gate-1795991405-8326-26578-db-1 Starting 
+ Container catraca-gate-1795991405-8326-26578-db-1 Started 
+ Container catraca-gate-1795991405-8326-26578-db-1 Waiting 
+ Container catraca-gate-1795991405-8326-26578-db-1 Healthy 
+ Container catraca-gate-1795991405-8326-26578-test-run-a9d7e3f7cd7e Creating 
+ Container catraca-gate-1795991405-8326-26578-test-run-a9d7e3f7cd7e Created 
+All checks passed!
+76 files already formatted
+No broken requirements found.
+System check identified no issues (0 silenced).
+Operations to perform:
+  Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_enforce_canonical_email... OK
+  Applying accounts.0003_normalize_legacy_emails... OK
+  Applying coredata.0001_initial... OK
+  Applying sessions.0001_initial... OK
+No changes detected
+Found 124 test(s).
+Creating test database for alias 'default' ('test_catraca')...
+Operations to perform:
+  Synchronize unmigrated apps: catalog, catraca_platform, messages, participant
+  Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_enforce_canonical_email... OK
+  Applying accounts.0003_normalize_legacy_emails... OK
+  Applying coredata.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_TEST_A07_anonymous_get_redirects_and_protected_post_is_forbidden (tests.test_access.AccessTests.test_TEST_A07_anonymous_get_redirects_and_protected_post_is_forbidden) ... ok
+test_TEST_A07_foreign_and_missing_events_are_indistinguishable (tests.test_access.AccessTests.test_TEST_A07_foreign_and_missing_events_are_indistinguishable) ... ok
+test_TEST_A07_participant_cannot_access_management_of_either_owner (tests.test_access.AccessTests.test_TEST_A07_participant_cannot_access_management_of_either_owner) ... ok
+test_TEST_A08_participant_is_derived_from_session_for_get_and_post (tests.test_access.AccessTests.test_TEST_A08_participant_is_derived_from_session_for_get_and_post) ... ok
+test_TEST_A08_partner_key_does_not_create_web_session (tests.test_access.AccessTests.test_TEST_A08_partner_key_does_not_create_web_session) ... ok
+test_TEST_A01_bootstrap_keeps_runtime_dml_and_denies_all_table_creation (tests.test_bootstrap.RuntimeRoleTests.test_TEST_A01_bootstrap_keeps_runtime_dml_and_denies_all_table_creation) ... Runtime database role ready with DML-only grants.
+Runtime database role ready with DML-only grants.
+ok
+test_x02_migrated_postgres_uses_foundation_clock_for_drafts (tests.test_catalog_create.CatalogFoundationTests.test_x02_migrated_postgres_uses_foundation_clock_for_drafts) ... ok
+test_a09_accepts_both_decimal_separators_and_numeric_limits (tests.test_catalog_create.CreateEventTests.test_a09_accepts_both_decimal_separators_and_numeric_limits) ... ok
+test_a09_creates_normalized_draft_for_session_actor (tests.test_catalog_create.CreateEventTests.test_a09_creates_normalized_draft_for_session_actor) ... ok
+test_a09_rejects_invalid_creation_without_persisting (tests.test_catalog_create.CreateEventTests.test_a09_rejects_invalid_creation_without_persisting) ... ok
+test_creation_requires_authenticated_organizer (tests.test_catalog_create.CreateEventTests.test_creation_requires_authenticated_organizer) ... ok
+test_draft_form_has_accessible_fields_and_csrf (tests.test_catalog_create.CreateEventTests.test_draft_form_has_accessible_fields_and_csrf) ... ok
+test_a10_create_and_edit_round_trip_sao_paulo_as_utc (tests.test_catalog_management.EventManagementTests.test_a10_create_and_edit_round_trip_sao_paulo_as_utc) ... ok
+test_a10_stable_management_list_and_publish_visibility (tests.test_catalog_management.EventManagementTests.test_a10_stable_management_list_and_publish_visibility) ... ok
+test_basic_management_provider_queries_owner_and_event_once (tests.test_catalog_management.EventManagementTests.test_basic_management_provider_queries_owner_and_event_once) ... ok
+test_cancelled_management_hides_controls_and_direct_posts_do_not_mutate (tests.test_catalog_management.EventManagementTests.test_cancelled_management_hides_controls_and_direct_posts_do_not_mutate) ... ok
+test_foreign_and_missing_events_render_same_404_on_get_and_post (tests.test_catalog_management.EventManagementTests.test_foreign_and_missing_events_render_same_404_on_get_and_post) ... ok
+test_operations_slot_and_urls_use_configured_components (tests.test_catalog_management.EventManagementTests.test_operations_slot_and_urls_use_configured_components) ... ok
+test_a11_capacity_cannot_drop_below_pending_and_confirmed (tests.test_catalog_transactions.EventTransactionTests.test_a11_capacity_cannot_drop_below_pending_and_confirmed) ... ok
+test_a12_cancelled_event_cannot_be_edited_or_published (tests.test_catalog_transactions.EventTransactionTests.test_a12_cancelled_event_cannot_be_edited_or_published) ... ok
+test_a31_persists_exact_minimum_and_maximum_money_from_form (tests.test_catalog_transactions.EventTransactionTests.test_a31_persists_exact_minimum_and_maximum_money_from_form) ... ok
+test_a31_rejects_invalid_dto_without_partial_write (tests.test_catalog_transactions.EventTransactionTests.test_a31_rejects_invalid_dto_without_partial_write) ... ok
+test_event_guard_scopes_owner_and_rolls_back_its_body (tests.test_catalog_transactions.EventTransactionTests.test_event_guard_scopes_owner_and_rolls_back_its_body) ... ok
+test_organizer_commands_reject_missing_actor_without_mutating (tests.test_catalog_transactions.EventTransactionTests.test_organizer_commands_reject_missing_actor_without_mutating) ... ok
+test_public_reads_include_only_published_events_in_one_query (tests.test_catalog_transactions.EventTransactionTests.test_public_reads_include_only_published_events_in_one_query) ... ok
+test_publication_sets_timestamp_once (tests.test_catalog_transactions.EventTransactionTests.test_publication_sets_timestamp_once) ... ok
+test_TEST_A06_account_forms_render_exact_field_labels (tests.test_identity.IdentityTests.test_TEST_A06_account_forms_render_exact_field_labels) ... ok
+test_TEST_A06_invalid_signup_does_not_create_user (tests.test_identity.IdentityTests.test_TEST_A06_invalid_signup_does_not_create_user) ... ok
+test_TEST_A06_login_validates_credentials_and_logout_revokes_session (tests.test_identity.IdentityTests.test_TEST_A06_login_validates_credentials_and_logout_revokes_session) ... ok
+test_TEST_A06_signup_canonicalizes_email_and_hashes_participant_password (tests.test_identity.IdentityTests.test_TEST_A06_signup_canonicalizes_email_and_hashes_participant_password) ... ok
+test_TEST_A30_existing_session_is_rotated_on_login (tests.test_identity_security.IdentitySecurityTests.test_TEST_A30_existing_session_is_rotated_on_login) ... ok
+test_TEST_A30_form_errors_escape_name_and_omit_password (tests.test_identity_security.IdentitySecurityTests.test_TEST_A30_form_errors_escape_name_and_omit_password) ... ok
+test_TEST_A30_logout_requires_csrf_and_revokes_authenticated_cookie (tests.test_identity_security.IdentitySecurityTests.test_TEST_A30_logout_requires_csrf_and_revokes_authenticated_cookie) ... ok
+test_TEST_A30_only_local_path_is_used_after_login (tests.test_identity_security.IdentitySecurityTests.test_TEST_A30_only_local_path_is_used_after_login) ... ok
+test_TEST_A30_only_owner_with_csrf_can_change_protected_fixture (tests.test_identity_security.IdentitySecurityTests.test_TEST_A30_only_owner_with_csrf_can_change_protected_fixture) ... ok
+test_TEST_A30_public_posts_require_csrf_and_rejections_do_not_log_credentials (tests.test_identity_security.IdentitySecurityTests.test_TEST_A30_public_posts_require_csrf_and_rejections_do_not_log_credentials) ... ok
+test_TEST_A30_signup_admin_fields_do_not_change_participant_role (tests.test_identity_security.IdentitySecurityTests.test_TEST_A30_signup_admin_fields_do_not_change_participant_role) ... ok
+test_TEST_X01_reseed_preserves_ids_roles_and_http_login (tests.test_identity_seed.SeedIdentityTests.test_TEST_X01_reseed_preserves_ids_roles_and_http_login) ... ok
+test_a17_invalid_card_fails_before_sql_without_echo_or_log (tests.test_ledger_inputs.LedgerInputTests.test_a17_invalid_card_fails_before_sql_without_echo_or_log) ... ok
+test_a17_partner_email_canonicalization_preserves_discriminator (tests.test_ledger_inputs.LedgerInputTests.test_a17_partner_email_canonicalization_preserves_discriminator) ... ok
+test_a17_partner_email_limit_applies_after_casefold (tests.test_ledger_inputs.LedgerInputTests.test_a17_partner_email_limit_applies_after_casefold) ... ok
+test_gateway_mapping_exposes_only_outcome_and_default_delay (tests.test_ledger_inputs.LedgerInputTests.test_gateway_mapping_exposes_only_outcome_and_default_delay) ... ok
+test_generated_codes_use_twelve_uppercase_ascii_letters_or_digits (tests.test_ledger_inputs.LedgerInputTests.test_generated_codes_use_twelve_uppercase_ascii_letters_or_digits) ... ok
+test_ticket_snapshot_is_immutable_and_contains_no_buyer_or_payment_data (tests.test_ledger_inputs.LedgerInputTests.test_ticket_snapshot_is_immutable_and_contains_no_buyer_or_payment_data) ... ok
+test_untyped_buyer_is_rejected (tests.test_ledger_inputs.LedgerInputTests.test_untyped_buyer_is_rejected) ... ok
+test_TEST_A05_upgrade_aborts_atomically_on_canonical_email_collision (tests.test_account_migrations.CanonicalEmailUpgradeTests.test_TEST_A05_upgrade_aborts_atomically_on_canonical_email_collision) ... ok
+test_TEST_A05_upgrade_aborts_atomically_on_invalid_legacy_email (tests.test_account_migrations.CanonicalEmailUpgradeTests.test_TEST_A05_upgrade_aborts_atomically_on_invalid_legacy_email) ... ok
+test_TEST_A05_upgrade_canonicalizes_legacy_account_without_replacing_it (tests.test_account_migrations.CanonicalEmailUpgradeTests.test_TEST_A05_upgrade_canonicalizes_legacy_account_without_replacing_it) ... ok
+test_TEST_A01_seed_demo_creates_exact_idempotent_hashed_identities (tests.test_bootstrap.BootstrapSeedTests.test_TEST_A01_seed_demo_creates_exact_idempotent_hashed_identities) ... Seed ready: 3 identities (3 created).
+Seed ready: 3 identities (0 created).
+ok
+test_TEST_A01_seed_demo_rejects_non_demo_or_test_profile (tests.test_bootstrap.BootstrapSeedTests.test_TEST_A01_seed_demo_rejects_non_demo_or_test_profile) ... ok
+test_TEST_A01_ready_ignores_fresh_heartbeat_from_another_worker (tests.test_bootstrap.ReadinessTests.test_TEST_A01_ready_ignores_fresh_heartbeat_from_another_worker) ... ok
+test_TEST_A01_ready_rejects_inconsistent_migration_history (tests.test_bootstrap.ReadinessTests.test_TEST_A01_ready_rejects_inconsistent_migration_history) ... ok
+test_TEST_A01_ready_rejects_pending_migration_without_applying_it (tests.test_bootstrap.ReadinessTests.test_TEST_A01_ready_rejects_pending_migration_without_applying_it) ... ok
+test_TEST_A01_ready_requires_a_fresh_worker_database_heartbeat (tests.test_bootstrap.ReadinessTests.test_TEST_A01_ready_requires_a_fresh_worker_database_heartbeat) ... ok
+test_TEST_A01_worker_health_ignores_fresh_heartbeat_from_another_worker (tests.test_bootstrap.ReadinessTests.test_TEST_A01_worker_health_ignores_fresh_heartbeat_from_another_worker) ... Worker heartbeat is fresh.
+ok
+test_a31_rechecks_start_after_waiting_for_real_event_lock (tests.test_catalog_transactions.EventLockClockTests.test_a31_rechecks_start_after_waiting_for_real_event_lock) ... ok
+test_TEST_A04_clock_now_returns_an_aware_utc_timestamp (tests.test_foundation_ports.ClockTests.test_TEST_A04_clock_now_returns_an_aware_utc_timestamp) ... ok
+test_TEST_A05_fixture_factory_provides_isolated_scenarios_with_overrides (tests.test_foundation_ports.FixtureFactoryTests.test_TEST_A05_fixture_factory_provides_isolated_scenarios_with_overrides) ... ok
+test_TEST_A04_default_operations_slot_and_urlconf_are_empty (tests.test_foundation_ports.ManagementHooksTests.test_TEST_A04_default_operations_slot_and_urlconf_are_empty) ... ok
+test_TEST_A04_management_hooks_resolve_configured_components (tests.test_foundation_ports.ManagementHooksTests.test_TEST_A04_management_hooks_resolve_configured_components) ... ok
+test_TEST_A01_worker_command_updates_heartbeat_and_stops_on_signal (tests.test_foundation_ports.WorkerPortTests.test_TEST_A01_worker_command_updates_heartbeat_and_stops_on_signal) ... ok
+test_TEST_A03_real_postgres_connection (tests.test_health.DatabaseTests.test_TEST_A03_real_postgres_connection) ... ok
+test_TEST_A03_live_reports_process_running (tests.test_health.LivenessTests.test_TEST_A03_live_reports_process_running) ... ok
+test_TEST_A03_ready_is_closed_before_bootstrap_and_worker (tests.test_health.ReadinessClosedTests.test_TEST_A03_ready_is_closed_before_bootstrap_and_worker) ... ok
+test_duplicate_partner_headers_never_reach_wsgi_as_joined_credentials (tests.test_ingress.PartnerIngressTests.test_duplicate_partner_headers_never_reach_wsgi_as_joined_credentials) ... ok
+test_single_partner_header_reaches_wsgi_unchanged (tests.test_ingress.PartnerIngressTests.test_single_partner_header_reaches_wsgi_unchanged) ... ok
+test_x05_capacity_reduction_and_last_seat_in_both_commit_orders (tests.test_ledger_catalog_races.ReservationEditRaceTests.test_x05_capacity_reduction_and_last_seat_in_both_commit_orders) ... ok
+test_x05_price_edit_and_reservation_in_both_commit_orders (tests.test_ledger_catalog_races.ReservationEditRaceTests.test_x05_price_edit_and_reservation_in_both_commit_orders) ... ok
+test_a14_ten_fresh_events_each_admit_five_of_thirty (tests.test_ledger_reserve.ReservationCapacityTests.test_a14_ten_fresh_events_each_admit_five_of_thirty) ... ok
+test_a14_two_buyers_one_seat (tests.test_ledger_reserve.ReservationCapacityTests.test_a14_two_buyers_one_seat) ... ok
+test_a13_result_is_pending_even_if_worker_changes_ticket_immediately_after_commit (tests.test_ledger_reserve.ReservationTests.test_a13_result_is_pending_even_if_worker_changes_ticket_immediately_after_commit) ... ok
+test_a13_two_channels_return_committed_pending_snapshots (tests.test_ledger_reserve.ReservationTests.test_a13_two_channels_return_committed_pending_snapshots) ... ok
+test_a17_rejects_before_sql_even_when_event_missing (tests.test_ledger_reserve.ReservationTests.test_a17_rejects_before_sql_even_when_event_missing) ... ok
+test_a32_code_collision_recovers_within_original_transaction (tests.test_ledger_reserve.ReservationTests.test_a32_code_collision_recovers_within_original_transaction) ... ok
+test_a32_duplicate_ticket_id_does_not_retry_as_code_collision (tests.test_ledger_reserve.ReservationTests.test_a32_duplicate_ticket_id_does_not_retry_as_code_collision) ... ok
+test_a32_exhausted_collisions_and_unrelated_constraint_have_distinct_retry_counts (tests.test_ledger_reserve.ReservationTests.test_a32_exhausted_collisions_and_unrelated_constraint_have_distinct_retry_counts) ... ok
+test_a32_job_failure_and_deferred_commit_failure_roll_back_both (tests.test_ledger_reserve.ReservationTests.test_a32_job_failure_and_deferred_commit_failure_roll_back_both) ... ok
+test_closed_or_missing_events_have_one_error (tests.test_ledger_reserve.ReservationTests.test_closed_or_missing_events_have_one_error) ... ok
+test_due_at_uses_database_wall_clock_after_wait_for_event_lock (tests.test_ledger_reserve.ReservationTests.test_due_at_uses_database_wall_clock_after_wait_for_event_lock) ... ok
+test_explicit_test_scale_changes_persisted_delay (tests.test_ledger_reserve.ReservationTests.test_explicit_test_scale_changes_persisted_delay) ... ok
+test_never_replays_committed_reservation_if_callback_transaction_aborts (tests.test_ledger_reserve.ReservationTests.test_never_replays_committed_reservation_if_callback_transaction_aborts) ... ok
+test_never_replays_unknown_commit_result (tests.test_ledger_reserve.ReservationTests.test_never_replays_unknown_commit_result) ... ok
+test_rejects_enclosing_transaction_instead_of_returning_uncommitted_ticket (tests.test_ledger_reserve.ReservationTests.test_rejects_enclosing_transaction_instead_of_returning_uncommitted_ticket) ... ok
+test_retries_only_fully_aborted_transactions_with_bounded_attempts (tests.test_ledger_reserve.ReservationTests.test_retries_only_fully_aborted_transactions_with_bounded_attempts) ... ok
+test_a16_ignores_non_pending_tickets_and_unpublished_events (tests.test_ledger_settlement.SettlementTests.test_a16_ignores_non_pending_tickets_and_unpublished_events) ... ok
+test_a16_transition_table_preserves_terminals_price_and_admission (tests.test_ledger_settlement.SettlementTests.test_a16_transition_table_preserves_terminals_price_and_admission) ... ok
+test_a16_worker_preserves_prices_across_catalog_edit (tests.test_ledger_settlement.SettlementTests.test_a16_worker_preserves_prices_across_catalog_edit) ... ok
+test_a33_discovery_is_bounded_ordered_and_does_not_lock_rows (tests.test_ledger_settlement.SettlementTests.test_a33_discovery_is_bounded_ordered_and_does_not_lock_rows) ... ok
+test_a33_rechecks_deadline_under_ordered_row_locks_and_applies_only_once (tests.test_ledger_settlement.SettlementTests.test_a33_rechecks_deadline_under_ordered_row_locks_and_applies_only_once) ... ok
+test_a33_retries_whole_settlement_after_postgres_abort (tests.test_ledger_settlement.SettlementTests.test_a33_retries_whole_settlement_after_postgres_abort) ... ok
+test_a33_rollback_releases_event_to_other_worker_and_different_event_can_progress (tests.test_ledger_settlement.SettlementTests.test_a33_rollback_releases_event_to_other_worker_and_different_event_can_progress) ... ok
+test_worker_database_failure_backs_off_and_recovers_without_logging_exception_data (tests.test_ledger_settlement.SettlementTests.test_worker_database_failure_backs_off_and_recovers_without_logging_exception_data) ... ok
+test_a15_a16_real_worker_deadlines_and_crash_restart_at_default_scale (tests.test_ledger_worker.RealWorkerTests.test_a15_a16_real_worker_deadlines_and_crash_restart_at_default_scale) ... A15 default scale (status, observed_seconds, database_seconds) [('confirmed', 3.179, 3.068), ('declined', 3.137, 3.056), ('declined', 3.125, 3.093), ('confirmed', 34.11, 34.049), ('declined', 34.143, 34.091)]
+ok
+test_a33_real_workers_settle_another_event_on_time_past_locked_due_batch (tests.test_ledger_worker.RealWorkerTests.test_a33_real_workers_settle_another_event_on_time_past_locked_due_batch) ... A33 two workers: independent confirmed in 3.133s, 35 queued then completed
+ok
+test_a18_only_published_events_appear_including_sold_out (tests.test_participant_catalog.ParticipantCatalogTests.test_a18_only_published_events_appear_including_sold_out) ... ok
+test_available_detail_offers_login_with_safe_return (tests.test_participant_catalog.ParticipantCatalogTests.test_available_detail_offers_login_with_safe_return) ... ok
+test_public_catalog_renders_empty_state (tests.test_participant_catalog.ParticipantCatalogTests.test_public_catalog_renders_empty_state) ... ok
+test_a18_direct_purchase_for_taken_last_seat_is_rejected (tests.test_participant_purchase.ParticipantPurchaseTests.test_a18_direct_purchase_for_taken_last_seat_is_rejected) ... ok
+test_a19_purchase_redirects_to_real_pending_ticket_for_session (tests.test_participant_purchase.ParticipantPurchaseTests.test_a19_purchase_redirects_to_real_pending_ticket_for_session) ... ok
+test_a20_other_roles_cannot_purchase_even_with_valid_csrf (tests.test_participant_purchase.ParticipantPurchaseTests.test_a20_other_roles_cannot_purchase_even_with_valid_csrf) ... ok
+test_a20_tickets_use_identity_with_all_statuses_and_cancelled_event (tests.test_participant_purchase.ParticipantPurchaseTests.test_a20_tickets_use_identity_with_all_statuses_and_cancelled_event) ... ok
+test_invalid_card_is_not_replayed (tests.test_participant_purchase.ParticipantPurchaseTests.test_invalid_card_is_not_replayed) ... ok
+test_nonpublic_events_return_generic_not_found_for_purchase (tests.test_participant_purchase.ParticipantPurchaseTests.test_nonpublic_events_return_generic_not_found_for_purchase) ... ok
+test_participant_cannot_purchase_without_csrf (tests.test_participant_purchase.ParticipantPurchaseTests.test_participant_cannot_purchase_without_csrf) ... ok
+test_TEST_A03_empty_suite_fails_closed (tests.test_runner.RunnerTests.test_TEST_A03_empty_suite_fails_closed) ... ok
+test_TEST_A03_skipped_test_fails_closed (tests.test_runner.RunnerTests.test_TEST_A03_skipped_test_fails_closed) ... ok
+test_TEST_A05_custom_user_and_business_models_are_installed (tests.test_schema.SchemaInstallationTests.test_TEST_A05_custom_user_and_business_models_are_installed) ... ok
+test_TEST_A05_authorized_orm_writes_canonicalize_email (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_authorized_orm_writes_canonicalize_email) ... ok
+test_TEST_A05_base_manager_bulk_create_canonicalizes_email (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_base_manager_bulk_create_canonicalizes_email) ... ok
+test_TEST_A05_base_manager_update_canonicalizes_email (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_base_manager_update_canonicalizes_email) ... ok
+test_TEST_A05_bulk_email_writes_preserve_iterable_semantics (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_bulk_email_writes_preserve_iterable_semantics) ... ok
+test_TEST_A05_bulk_update_accepts_an_iterable_of_fields (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_bulk_update_accepts_an_iterable_of_fields) ... ok
+test_TEST_A05_concurrent_logical_email_duplicates_create_one_user (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_concurrent_logical_email_duplicates_create_one_user) ... ok
+test_TEST_A05_deserialized_user_is_saved_with_canonical_email (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_deserialized_user_is_saved_with_canonical_email) ... ok
+test_TEST_A05_email_casefold_expansion_and_canonical_length_are_enforced (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_email_casefold_expansion_and_canonical_length_are_enforced) ... ok
+test_TEST_A05_event_constraints_reject_fk_status_and_numeric_limits (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_event_constraints_reject_fk_status_and_numeric_limits) ... ok
+test_TEST_A05_logical_email_duplicates_are_rejected (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_logical_email_duplicates_are_rejected) ... ok
+test_TEST_A05_partial_save_only_normalizes_email_when_written (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_partial_save_only_normalizes_email_when_written) ... ok
+test_TEST_A05_payment_job_constraints_reject_duplicate_invalid_state_and_outcome (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_payment_job_constraints_reject_duplicate_invalid_state_and_outcome) ... ok
+test_TEST_A05_required_query_indexes_exist (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_required_query_indexes_exist) ... ok
+test_TEST_A05_ticket_code_constraint_and_uniqueness_are_database_enforced (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_ticket_code_constraint_and_uniqueness_are_database_enforced) ... ok
+test_TEST_A05_ticket_constraints_reject_fk_status_channel_price_and_mixed_buyer (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_ticket_constraints_reject_fk_status_channel_price_and_mixed_buyer) ... ok
+test_TEST_A05_user_email_and_role_constraints_reject_invalid_rows (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_user_email_and_role_constraints_reject_invalid_rows) ... ok
+test_TEST_A05_valid_graph_and_ticket_without_job_persist (tests.test_schema.SchemaIntegrityTests.test_TEST_A05_valid_graph_and_ticket_without_job_persist) ... ok
+
+----------------------------------------------------------------------
+Ran 124 tests in 153.571s
+
+OK
+Destroying test database for alias 'default' ('test_catraca')...
+ Container catraca-gate-1795991405-8326-26578-test-run-4441505c0202 Creating 
+ Container catraca-gate-1795991405-8326-26578-test-run-4441505c0202 Created 
+PASS structural: 7 features; 37 local criteria; 16 cross criteria; 6 process criteria
+No runtime, independent evaluation, Mermaid rendering or PR history verified.
+ Container catraca-gate-1795991405-8326-26578-test-run-0e426369fbe5 Creating 
+ Container catraca-gate-1795991405-8326-26578-test-run-0e426369fbe5 Created 
+test_TEST_A03_f02_feature_gate_validates_evidence (__main__.ShellHarnessTests.test_TEST_A03_f02_feature_gate_validates_evidence) ... ok
+test_TEST_A03_f03_feature_gate_validates_evidence (__main__.ShellHarnessTests.test_TEST_A03_f03_feature_gate_validates_evidence) ... ok
+test_TEST_A03_f04_feature_gate_validates_evidence (__main__.ShellHarnessTests.test_TEST_A03_f04_feature_gate_validates_evidence) ... ok
+test_TEST_A03_feature_gate_runs_real_suite_and_document_checks (__main__.ShellHarnessTests.test_TEST_A03_feature_gate_runs_real_suite_and_document_checks) ... ok
+test_TEST_A03_unknown_feature_and_malformed_arguments_fail_before_docker (__main__.ShellHarnessTests.test_TEST_A03_unknown_feature_and_malformed_arguments_fail_before_docker) ... ok
+test_TEST_A29_bootstrap_failure_propagates_before_web_or_worker_start (__main__.ShellHarnessTests.test_TEST_A29_bootstrap_failure_propagates_before_web_or_worker_start) ... ok
+test_TEST_A29_cleanup_failure_turns_success_into_failure (__main__.ShellHarnessTests.test_TEST_A29_cleanup_failure_turns_success_into_failure) ... ok
+test_TEST_A29_gate_uses_unique_project_and_never_targets_demo (__main__.ShellHarnessTests.test_TEST_A29_gate_uses_unique_project_and_never_targets_demo) ... ok
+test_TEST_A29_host_readiness_timeout_diagnoses_and_cleans_up (__main__.ShellHarnessTests.test_TEST_A29_host_readiness_timeout_diagnoses_and_cleans_up) ... ok
+test_TEST_A29_setup_failure_is_preserved_and_cleanup_runs (__main__.ShellHarnessTests.test_TEST_A29_setup_failure_is_preserved_and_cleanup_runs) ... ok
+test_TEST_A29_term_interrupt_is_nonzero_and_cleans_its_project (__main__.ShellHarnessTests.test_TEST_A29_term_interrupt_is_nonzero_and_cleans_its_project) ... ok
+test_TEST_A37_release_runs_release_evidence_phase_and_propagates_failure (__main__.ShellHarnessTests.test_TEST_A37_release_runs_release_evidence_phase_and_propagates_failure) ... ok
+test_wave5_feature_gate_requires_the_local_adapter_and_its_tests (__main__.ShellHarnessTests.test_wave5_feature_gate_requires_the_local_adapter_and_its_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.371s
+
+OK
+ Container catraca-gate-1795991405-8326-26578-test-run-388264ae9ed0 Creating 
+ Container catraca-gate-1795991405-8326-26578-test-run-388264ae9ed0 Created 
+PASS baseline negative tests: item/mapping drift, incomplete release, missing report, false PASS, approved state without report, SHA/session/merge mismatch, Markdown/artifact mismatch, dirty and committed report tampering.
+ Container catraca-gate-1795991405-8326-26578-test-run-24ea009ca6d3 Creating 
+ Container catraca-gate-1795991405-8326-26578-test-run-24ea009ca6d3 Created 
+PASS evidence structure/history for requested phase. No authenticity or GitHub PR overlap inferred.
+69cc558fa991
+ Volume catraca-gate-1795991405-8326-26578_db_data Removing 
+ Network catraca-gate-1795991405-8326-26578_default Removing 
+ Volume catraca-gate-1795991405-8326-26578_db_data Removed 
+ Network catraca-gate-1795991405-8326-26578_default Removed 
+bin/gates --feature F05 exit=0

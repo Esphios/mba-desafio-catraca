@@ -1,0 +1,9 @@
+A20: cinco rótulos exatos; UUIDs limitados ao participante da sessão.
+Browser: POST sem sessão, papel incorreto e sem CSRF 403; GET 405; PAN inválido 422; cancelado 404.
+X06/A18: compra em uma sessão, 409 da última vaga e UUID ausente na outra.
+X07 trouxe a publicação e a lotação à vitrine e manteve a fixture cancelada oculta.
+0001 primeiro GET pendente em 0.155 s após iniciar o POST.
+0001 confirmado observado em 3.301 s monotônicos.
+0004 primeiro GET pendente em 0.165 s após iniciar o POST.
+0004 recusado observado em 34.494 s monotônicos.
+X08 confirmou a vaga reaberta e o novo preço no catálogo e no detalhe.

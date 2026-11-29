@@ -1,0 +1,8 @@
+<dl>
+    <dt>Local</dt>
+    <dd>{{ event.venue }}</dd>
+    <dt>Início</dt>
+    <dd><time datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:'d/m/Y H:i' }}</time></dd>
+    <dt>Preço</dt>
+    <dd>R$ {{ price }}</dd>
+</dl>

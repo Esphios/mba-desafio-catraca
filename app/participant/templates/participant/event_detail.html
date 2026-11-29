@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.name|default:"Compra" }} | Catraca{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'participant:catalog' %}">Ver eventos</a></p>
+<h1>{{ event.name|default:"Compra" }}</h1>
+{% if event %}
+    {% include "participant/event_facts.html" %}
+{% endif %}
+{% if invalid_card %}
+    <p id="card-error" role="alert">Informe um cartão com 16 dígitos.</p>
+{% endif %}
+{% if sold_out or event and not event.available_seats %}
+    <p data-testid="sold-out">Ingressos esgotados</p>
+{% elif event %}
+    {% if not user.is_authenticated %}
+        {% url 'participant:event_detail' event.id as detail_url %}
+        <p><a href="{% url 'accounts:login' %}?next={{ detail_url|urlencode }}">Entrar para comprar</a></p>
+    {% elif user.role == 'participant' %}
+        <form method="post" action="{% url 'participant:purchase' event.id %}">
+            {% csrf_token %}
+            <label for="card-number">Número do cartão</label>
+            <input id="card-number" name="card_number" type="password" inputmode="numeric"
+                   autocomplete="off" maxlength="16" pattern="[0-9]{16}" required
+                   {% if invalid_card %}aria-invalid="true" aria-describedby="card-error"{% endif %}>
+            <button type="submit" data-testid="purchase-submit">Comprar</button>
+        </form>
+    {% endif %}
+{% endif %}
+{% endblock %}
