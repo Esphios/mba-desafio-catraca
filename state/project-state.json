@@ -55,11 +55,11 @@
     },
     {
       "id": "F05",
-      "status": "local_pass",
+      "status": "completed",
       "wave": 5,
       "branch": "feature/f05-participant",
       "implementationCommit": "d81c4dbced3deb21793802b68cd362f60a663c6f",
-      "mergedCommit": null,
+      "mergedCommit": "2440bb5ba6d5a8476b90e4754a486af5fc58a19d",
       "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/5",
       "latestEvaluation": "docs/features/F05-participante/reports/20261129T222943Z-d81c4db-local.json",
       "implementerSession": "/root/f05_implementer",
