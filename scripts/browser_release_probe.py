@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import threading
 import time
+import traceback
 import urllib.error
 import urllib.request
 from urllib.parse import urlencode, urljoin
@@ -153,7 +154,7 @@ def run(args):
             record(2,'draft hidden after logout',event=e1)
             login(a,'A')
             a.goto(web+'/gestao/eventos/novo/');badname=f'Invalid-{nonce}';form(a,badname,2,'10,00',past);a.get_by_role('button',name='Criar evento',exact=True).click();assert a.get_by_test_id('event-management').count()==0;a.goto(web+'/gestao/eventos/');assert a.get_by_text(badname,exact=True).count()==0;record(3,'past rejected')
-            a.goto(url);a.get_by_role('button',name='Publicar',exact=True).click();assert catalog()[e1]['availableSeats']==2 and catalog()[e1]['priceCents']==10000;anonymous.goto(web+'/');expect(anonymous.get_by_text(name,exact=True)).to_be_visible();record(4,'published')
+            a.goto(url);a.get_by_role('button',name='Publicar',exact=True).click();assert catalog()[e1]['availableSeats']==2 and catalog()[e1]['priceCents']==10000;anonymous.goto(web+'/');expect(anonymous.get_by_text(name,exact=True)).to_be_visible();record(4,'published',event=e1,available_seats=2,price_cents=10000)
             participant.goto(web+'/conta/cadastro/')
             email = f'person-{nonce}@example.test'
             participant.get_by_label('Nome',exact=True).fill('Pessoa teste')
@@ -174,15 +175,15 @@ def run(args):
                 if status=='confirmado':break
                 time.sleep(.1)
             else:raise AssertionError('web ticket not confirmed within 5s')
-            assert time.monotonic()<=start+5;expect(participant.get_by_text(name,exact=True)).to_be_visible();screenshot(participant,'05-ticket');panel(a,url,(1,0,0,1,'R$ 100,00',0));record(5,'web pending and confirmed, panel incremented',code=c1)
+            confirmed_at=time.monotonic();assert confirmed_at<=start+5;expect(participant.get_by_text(name,exact=True)).to_be_visible();screenshot(participant,'05-ticket');panel(a,url,(1,0,0,1,'R$ 100,00',0));record(5,'web pending and confirmed, panel incremented',code=c1,confirmation_elapsed_s=confirmed_at-start)
             t2_at,t2=buy(e1,CARDS['slow_no']);assert catalog()[e1]['availableSeats']==0;record(6,'partner pending consumes last seat',ticket=t2['ticketId'],code=t2['code'],observed_elapsed_s=time.monotonic()-t2_at)
             assert http(f'/events/{e1}/purchases','POST',{'buyerEmail':'full@example.test','cardNumber':CARDS['fast_ok']})==(409,{'error':'sold_out'})
             anonymous.goto(web+'/')
             sold_card = anonymous.get_by_test_id('event-card').filter(has_text=name)
             expect(sold_card.get_by_text('Ingressos esgotados',exact=True)).to_be_visible()
             assert time.monotonic()<t2_at+30
-            record(7,'catalog sold out before slow decline')
-            wait_until(t2_at,45);assert ticket(t2['ticketId'])['status']=='declined' and catalog()[e1]['availableSeats']==1;t3_at,t3=buy(e1,CARDS['fast_ok']);wait_ticket(t3['ticketId'],'confirmed',t3_at+5);record(8,'decline freed seat',ticket=t3['ticketId'],code=t3['code'])
+            record(7,'catalog sold out before slow decline',status=409,elapsed_s=time.monotonic()-t2_at)
+            wait_until(t2_at,45);assert ticket(t2['ticketId'])['status']=='declined' and catalog()[e1]['availableSeats']==1;decline_at=time.monotonic();t3_at,t3=buy(e1,CARDS['fast_ok']);wait_ticket(t3['ticketId'],'confirmed',t3_at+5);record(8,'decline freed seat',ticket=t3['ticketId'],code=t3['code'],decline_recheck_s=decline_at-t2_at,confirmation_elapsed_s=time.monotonic()-t3_at)
             a.goto(url);form(a,name,1,'100,00',future);a.get_by_role('button',name='Salvar',exact=True).click();assert catalog()[e1]['availableSeats']==0;a.goto(url);expect(a.get_by_label('Lotação',exact=True)).to_have_value('2');form(a,name,3,'150,00',future);a.get_by_role('button',name='Salvar',exact=True).click();assert catalog()[e1]['priceCents']==15000 and catalog()[e1]['availableSeats']==1;t4_at,t4=buy(e1,CARDS['fast_ok']);wait_ticket(t4['ticketId'],'confirmed',t4_at+5);panel(a,url,(3,0,0,0,'R$ 350,00',0));screenshot(a,'09-panel');record(9,'historical revenue correct',ticket=t4['ticketId'],code=t4['code'],revenue_cents=35000)
             admission(a,url,c1,'Entrada liberada');admission(a,url,c1,'Ingresso já utilizado');admission(a,url,t2['code'],'Ingresso não confirmado');admission(a,url,'ZZZZZZZZ','Ingresso inválido para este evento');panel(a,url,(3,0,1,0,'R$ 350,00',0));record(10,'check-in cases')
             b.goto(web+'/gestao/eventos/');assert b.get_by_text(name,exact=True).count()==0;denied(b,url,name);denied(seed_p,url,name);denied(anonymous,url,name);_,e2,url2=create(b,'E2',1,'20,00',True);t_at,t=buy(e2,CARDS['fast_ok']);wait_ticket(t['ticketId'],'confirmed',t_at+5);admission(a,url,t['code'],'Ingresso inválido para este evento');record(11,'owner isolation and foreign code',event=e2,ticket=t['ticketId'],code=t['code'])
@@ -193,6 +194,7 @@ def run(args):
             assert http(f'/events/{e3}/purchases','POST',{'buyerEmail':'late@example.test','cardNumber':CARDS['fast_ok']})==(404,{'error':'event_not_available'})
             wait_ticket(t5['ticketId'],'cancelled',cancel_at+10)
             wait_ticket(t6['ticketId'],'refunded',cancel_at+10)
+            propagation_s = time.monotonic()-cancel_at
             a.goto(url3)
             assert a.get_by_role('button',name='Salvar',exact=True).count()==0
             edit = owner_post(a, url3+'editar/', {
@@ -200,7 +202,7 @@ def run(args):
                 'price':'50,00', 'starts_at':future,
             })
             assert edit.status==409, ('cancelled edit', edit.status)
-            record(13,'cancel propagated and direct edit rejected',edit_status=edit.status)
+            record(13,'cancel propagated and direct edit rejected',edit_status=edit.status,propagation_s=propagation_s)
 
             wait_until(t5_at,45)
             assert ticket(t5['ticketId'])['status']=='cancelled'
@@ -214,7 +216,7 @@ def run(args):
             expect(a.get_by_text('Evento cancelado',exact=True).first).to_be_visible()
             assert ticket(t6['ticketId'])['checkedIn'] is False
             screenshot(a,'14-cancelled')
-            record(14,'late result and direct check-in left cancellation intact')
+            record(14,'late result and direct check-in left cancellation intact',elapsed_s=time.monotonic()-t5_at)
             for tag in ('E4','E5'):
                 _,eid,manage=create(a,tag,5,'10,00',True);barrier=threading.Barrier(30,timeout=15)
                 def burst(i):
@@ -224,7 +226,7 @@ def run(args):
                 assert all(set(x)=={'ticketId','code','status'} and x['status']=='pending' for x in accepted);assert len({x['ticketId'] for x in accepted})==len({x['code'] for x in accepted})==5
                 deadline=min(started for started,_ in results)+10
                 for x in accepted:wait_ticket(x['ticketId'],'confirmed',deadline)
-                panel(a,manage,(5,0,0,0,'R$ 50,00',0));assert time.monotonic()<=deadline;record(15,'concurrency verified',event=eid,accepted=5,sold_out=25)
+                panel(a,manage,(5,0,0,0,'R$ 50,00',0));assert time.monotonic()<=deadline;record(15,'concurrency verified',event=eid,accepted=5,sold_out=25,panel_elapsed_s=time.monotonic()-(deadline-10))
             absent=str(uuid.uuid4());paths=[('/events','GET',None),(f'/events/{absent}/purchases','POST',b'{'),(f'/tickets/{absent}','GET',None)]
             for key in (None,args.key+'-wrong'):
                 for path,method,raw in paths:assert http(path,method,key=key,raw=raw)==(401,{'error':'unauthorized'})
@@ -297,7 +299,10 @@ def run(args):
                        web_ticket=web_id,partner_ticket_same_email=isolated['ticketId'])
         except Exception as exc:
             last_step = evidence[-1]['step'] if evidence else 1
-            record('failure',type(exc).__name__,after_step=last_step)
+            probe_frames = [frame for frame in traceback.extract_tb(exc.__traceback__)
+                            if frame.filename == __file__]
+            record('failure',type(exc).__name__,after_step=last_step,
+                   probe_lines=[frame.lineno for frame in probe_frames])
             raise RuntimeError(f'Flow failed after step {last_step}: {type(exc).__name__}') from None
         finally:
             for ctx in contexts:ctx.close()
