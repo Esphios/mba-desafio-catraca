@@ -5,4 +5,8 @@
     <input id="admission-code" name="code" type="text" maxlength="12" required>
     <button type="submit">Validar entrada</button>
 </form>
+<form method="post" action="{% url 'catalog:operations:cancel' event.id %}">
+    {% csrf_token %}
+    <button type="submit">Cancelar evento</button>
+</form>
 {% endif %}
