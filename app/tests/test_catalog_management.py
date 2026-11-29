@@ -12,7 +12,7 @@ from catalog.services import public_catalog, public_detail
 from coredata.models import Event
 from django.conf import settings
 from django.http import HttpResponse
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import include, path, reverse
 from django.views.decorators.http import require_POST
 
@@ -76,7 +76,13 @@ class EventManagementTests(TestCase):
         self.assertContains(response, 'data-testid="event-management"')
         self.assertContains(response, 'Rascunho')
         self.assertContains(response, 'Publicar')
-        self.assertNotContains(response, 'metric-')
+        self.assertContains(response, 'data-testid="metric-available">10</dd>')
+        with override_settings(
+            MANAGEMENT_PROVIDER='catalog.management.basic_management_snapshot',
+            MANAGEMENT_PARTIAL=None,
+            MANAGEMENT_OPERATIONS_URLCONF=None,
+        ):
+            self.assertNotContains(self.client.get(self.url), 'metric-')
         self.assertIsNone(public_detail(self.event.pk))
 
         self.assertRedirects(self.client.post(f'{self.url}publicar/'), self.url)

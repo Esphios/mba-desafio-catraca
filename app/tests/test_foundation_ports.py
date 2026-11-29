@@ -35,7 +35,8 @@ class ClockTests(SimpleTestCase):
 
 
 class ManagementHooksTests(SimpleTestCase):
-    def test_TEST_A04_default_operations_slot_and_urlconf_are_empty(self):
+    @override_settings(MANAGEMENT_PARTIAL=None, MANAGEMENT_OPERATIONS_URLCONF=None)
+    def test_TEST_A04_unconfigured_operations_slot_and_urlconf_are_empty(self):
         from config.management_provider import (
             management_operations_patterns,
             management_partial,
