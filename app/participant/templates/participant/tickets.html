@@ -11,7 +11,7 @@
 {% if tickets %}
     <ul data-testid="ticket-list">
         {% for ticket, status_label in tickets %}
-            <li>
+            <li data-ticket-id="{{ ticket.id }}">
                 <h2>{{ ticket.event_name }}</h2>
                 <dl>
                     <dt>Status</dt>

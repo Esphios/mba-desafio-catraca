@@ -1,3 +1,4 @@
+import re
 from uuid import uuid4
 
 from catraca_platform.clock import clock_now
@@ -128,6 +129,9 @@ class ParticipantPurchaseTests(TransactionTestCase):
         self.assertFalse(PaymentJob.objects.exists())
 
     def test_a20_tickets_use_identity_with_all_statuses_and_cancelled_event(self):
+        published_event = fixture_factory(
+            'event', capacity=10, status=Event.Status.PUBLISHED, published_at=clock_now()
+        )
         cancelled_event = fixture_factory(
             'event',
             name='Evento histórico',
@@ -136,9 +140,10 @@ class ParticipantPurchaseTests(TransactionTestCase):
             cancelled_at=clock_now(),
         )
         expected_labels = ('pendente', 'confirmado', 'recusado', 'cancelado', 'estornado')
+        own_ids = set()
         for index, status in enumerate(Ticket.Status):
-            event = cancelled_event if status == Ticket.Status.REFUNDED else self.event
-            Ticket.objects.create(
+            event = cancelled_event if status == Ticket.Status.REFUNDED else published_event
+            ticket = Ticket.objects.create(
                 event=event,
                 code=f'OWN{index:09d}',
                 status=status,
@@ -147,27 +152,32 @@ class ParticipantPurchaseTests(TransactionTestCase):
                 buyer_email='old-address@example.test',
                 price_cents=event.price_cents,
             )
+            own_ids.add(str(ticket.pk))
         other_ticket = Ticket.objects.create(
-            event=self.event,
+            event=published_event,
             code='OTHER0000000',
             status=Ticket.Status.CONFIRMED,
             channel=Ticket.Channel.WEB,
             participant=self.other,
             buyer_email=self.participant.email,
-            price_cents=self.event.price_cents,
+            price_cents=published_event.price_cents,
         )
         partner_ticket = Ticket.objects.create(
-            event=self.event,
+            event=published_event,
             code='PARTNER00000',
             status=Ticket.Status.CONFIRMED,
             channel=Ticket.Channel.PARTNER,
             buyer_email=self.participant.email,
-            price_cents=self.event.price_cents,
+            price_cents=published_event.price_cents,
         )
         self.client.force_login(self.participant)
 
         response = self.client.get(f'/meus-ingressos/?participant_id={self.other.pk}')
 
+        self.assertEqual(response.status_code, 200)
+        rendered_ids = re.findall(r'data-ticket-id="([^"]+)"', response.content.decode())
+        self.assertEqual(set(rendered_ids), own_ids)
+        self.assertEqual(len(rendered_ids), len(own_ids))
         self.assertContains(response, cancelled_event.name)
         for index, label in enumerate(expected_labels):
             self.assertContains(response, f'data-testid="ticket-status">{label}<', count=1)
@@ -178,6 +188,7 @@ class ParticipantPurchaseTests(TransactionTestCase):
 
         self.client.force_login(self.other)
         response = self.client.get('/meus-ingressos/')
+        self.assertContains(response, f'data-ticket-id="{other_ticket.pk}"', count=1)
         self.assertContains(response, other_ticket.code)
         self.assertNotContains(response, 'OWN000000000')
         self.assertNotContains(response, partner_ticket.code)
