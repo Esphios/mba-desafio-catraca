@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$root"
+if (($#)); then
+  echo 'Usage: bash bin/flow' >&2
+  exit 2
+fi
+command -v docker >/dev/null
+command -v git >/dev/null
+if [[ -n $(git status --porcelain) || $(git rev-parse --is-shallow-repository) != false ]]; then
+  echo 'The release flow requires a clean checkout and full Git history.' >&2
+  exit 2
+fi
+docker info >/dev/null
+docker compose version >/dev/null
+
+evidence=$(mktemp -d "${TMPDIR:-/tmp}/catraca-flow.XXXXXX")
+git_common=$(git rev-parse --path-format=absolute --git-common-dir)
+export CAT_PROJECT="catraca-flow-$(date +%s)-$$-$RANDOM"
+export CAT_PROFILE=demo CAT_GATEWAY_SCALE=1 CAT_PARTNER_KEY=local-passgate-26
+export CAT_PORT=
+for ((port = 20000 + RANDOM % 30000; port <= 65535; port++)); do
+  if ! { exec 3<>"/dev/tcp/127.0.0.1/$port"; } 2>/dev/null; then
+    CAT_PORT=$port
+    break
+  fi
+  exec 3<&-
+  exec 3>&-
+done
+if [[ -z $CAT_PORT ]]; then
+  echo 'No free loopback port found for the isolated flow.' >&2
+  exit 1
+fi
+
+compose=(docker compose --project-name "$CAT_PROJECT" -f "$root/compose.yaml")
+browser_image="$CAT_PROJECT-browser"
+browser_container="$CAT_PROJECT-browser-run"
+active_child=
+owned_stack=0
+
+cleanup() {
+  local result=$?
+  trap - EXIT INT TERM
+  if [[ -n $active_child ]]; then
+    kill -TERM "$active_child" 2>/dev/null || true
+    wait "$active_child" 2>/dev/null || true
+  fi
+  if docker container inspect "$browser_container" >/dev/null 2>&1; then
+    docker rm --force "$browser_container" >>"$evidence/cleanup.log" 2>&1 || result=1
+  fi
+  if ((owned_stack)); then
+    "${compose[@]}" down --volumes --remove-orphans >>"$evidence/cleanup.log" 2>&1 || result=1
+  fi
+  printf 'Flow exit=%s. Evidence: %s\n' "$result" "$evidence"
+  exit "$result"
+}
+
+run_stage() {
+  local step=$1
+  local result
+  shift
+  "$@" >"$evidence/$step.log" 2>&1 &
+  active_child=$!
+  if wait "$active_child"; then
+    active_child=
+    printf 'PASS %s\n' "$step"
+  else
+    result=$?
+    active_child=
+    printf 'FAIL %s (exit %s). See %s/%s.log\n' "$step" "$result" "$evidence" "$step" >&2
+    return "$result"
+  fi
+}
+
+browser_probe() {
+  local output=$1
+  local web_id
+  shift
+  web_id=$("${compose[@]}" ps -q web)
+  docker run --rm --name "$browser_container" --network "container:$web_id" \
+    -v "$root:/workspace:ro" -v "$evidence:/evidence" "$browser_image" \
+    python /workspace/scripts/browser_release_probe.py \
+    --web http://127.0.0.1:8000 --api http://127.0.0.1:8000 \
+    --key "$CAT_PARTNER_KEY" --evidence "/evidence/$output" "$@"
+}
+
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+if [[ -n $("${compose[@]}" ps -aq) ]] ||
+  docker volume inspect "${CAT_PROJECT}_db_data" >/dev/null 2>&1; then
+  echo 'The generated Compose project is already in use.' >&2
+  exit 1
+fi
+owned_stack=1
+printf 'SHA=%s\nUTC=%s\nproject=%s\nport=%s\n' \
+  "$(git rev-parse HEAD)" "$(date -u +%FT%TZ)" "$CAT_PROJECT" "$CAT_PORT" >"$evidence/provenance.txt"
+printf 'Flow evidence: %s\n' "$evidence"
+
+run_stage 01-start bash bin/up
+run_stage browser-build docker build --target browser -t "$browser_image" .
+run_stage 02-16-and-X14-X16 browser_probe browser --integrated
+run_stage 17-release-gates bash bin/gates --release
+run_stage 17-down bash bin/down
+if [[ -n $("${compose[@]}" ps -aq) ]]; then
+  echo 'Flow containers remain after bin/down.' >&2
+  exit 1
+fi
+run_stage 17-restart bash bin/up
+run_stage 17-seed-login browser_probe seed-restart --verify-seeds
+
+run_stage history-build "${compose[@]}" --profile test build test
+run_stage 18-github-history "${compose[@]}" --profile test run --rm --no-deps \
+  -v "$root:$root:ro" -v "$git_common:$git_common:ro" -v "$evidence:/evidence" -w "$root" \
+  -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e "GIT_CONFIG_VALUE_0=$root" \
+  test python scripts/release_history.py --output /evidence/github-history.json
+echo 'PASS public release flow steps 1–18 and X14–X16.'
