@@ -1,5 +1,6 @@
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from http.client import HTTPConnection
 from http.cookies import SimpleCookie
 from threading import Barrier
@@ -10,9 +11,8 @@ from accounts.access import Unauthenticated, WrongRole, require_organizer, requi
 from catraca_platform.clock import clock_now
 from coredata.models import Event, Ticket
 from django.db import connection
-from django.test.utils import CaptureQueriesContext
 from django.test import Client, LiveServerTestCase, TestCase, override_settings
-
+from django.test.utils import CaptureQueriesContext
 from operations.services import admit
 
 from tests.fixtures import fixture_factory
@@ -129,6 +129,45 @@ class AdmissionWebTests(TestCase):
 
 @override_settings(STATIC_URL='/static/')
 class AdmissionRaceTests(LiveServerTestCase):
+    def post(self, session, *, start, url, ticket):
+        cookies = SimpleCookie()
+        for key, morsel in session.cookies.items():
+            cookies[key] = morsel.value
+        fields = urlencode({'code': ticket.code, 'csrfmiddlewaretoken': cookies['csrftoken'].value})
+        host = urlsplit(self.live_server_url)
+        http = HTTPConnection(host.hostname, host.port, timeout=15)
+        try:
+            start.wait(10)
+            http.request(
+                'POST',
+                url + 'entrada/',
+                fields,
+                {
+                    'Cookie': '; '.join(c.OutputString(attrs=[]) for c in cookies.values()),
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+            )
+            response = http.getresponse()
+            response.read()
+            self.assertEqual((response.status, response.getheader('Location')), (302, url))
+            for key, value in response.getheaders():
+                if key.lower() == 'set-cookie':
+                    cookies.load(value)
+            http.request(
+                'GET',
+                url,
+                headers={'Cookie': '; '.join(c.OutputString(attrs=[]) for c in cookies.values())},
+            )
+            page = http.getresponse()
+            self.assertEqual(page.status, 200)
+            html = page.read().decode()
+            for result in (ALLOWED, USED):
+                if f'<span data-testid="admission-result">{result}</span>' in html:
+                    return result
+            self.fail('Missing admission result')
+        finally:
+            http.close()
+
     def test_a25_ten_simultaneous_http_posts_two_owner_sessions(self):
         self.enterContext(operation_hooks())
         owner = fixture_factory('organizer')
@@ -146,51 +185,9 @@ class AdmissionRaceTests(LiveServerTestCase):
                 client.get(url)
             start = Barrier(10)
 
-            def post(index):
-                cookies = SimpleCookie()
-                for key, morsel in sessions[index % 2].cookies.items():
-                    cookies[key] = morsel.value
-                fields = urlencode(
-                    {'code': ticket.code, 'csrfmiddlewaretoken': cookies['csrftoken'].value}
-                )
-                host = urlsplit(self.live_server_url)
-                http = HTTPConnection(host.hostname, host.port, timeout=15)
-                try:
-                    start.wait(10)
-                    http.request(
-                        'POST',
-                        url + 'entrada/',
-                        fields,
-                        {
-                            'Cookie': '; '.join(c.OutputString(attrs=[]) for c in cookies.values()),
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                    )
-                    response = http.getresponse()
-                    response.read()
-                    self.assertEqual((response.status, response.getheader('Location')), (302, url))
-                    for key, value in response.getheaders():
-                        if key.lower() == 'set-cookie':
-                            cookies.load(value)
-                    http.request(
-                        'GET',
-                        url,
-                        headers={
-                            'Cookie': '; '.join(c.OutputString(attrs=[]) for c in cookies.values())
-                        },
-                    )
-                    page = http.getresponse()
-                    self.assertEqual(page.status, 200)
-                    html = page.read().decode()
-                    for result in (ALLOWED, USED):
-                        if f'<span data-testid="admission-result">{result}</span>' in html:
-                            return result
-                    self.fail('Missing admission result')
-                finally:
-                    http.close()
-
             with ThreadPoolExecutor(max_workers=10) as pool:
-                results = Counter(pool.map(post, range(10)))
+                post = partial(self.post, start=start, url=url, ticket=ticket)
+                results = Counter(pool.map(post, sessions * 5))
             self.assertEqual(results, {ALLOWED: 1, USED: 9})
             ticket.refresh_from_db()
             self.assertIsNotNone(ticket.checked_in_at)
