@@ -79,14 +79,14 @@
     },
     {
       "id": "F07",
-      "status": "planned",
+      "status": "implementing",
       "wave": 5,
-      "branch": null,
+      "branch": "feature/f07-operations",
       "implementationCommit": null,
       "mergedCommit": null,
       "pr": null,
       "latestEvaluation": null,
-      "implementerSession": null,
+      "implementerSession": "/root/f07_implementer",
       "integratedRequired": true
     }
   ]
