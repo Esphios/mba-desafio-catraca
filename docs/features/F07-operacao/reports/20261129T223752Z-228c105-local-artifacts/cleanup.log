@@ -1,0 +1,24 @@
+ Container catraca-f07-local-eval-web-1 Stopping 
+ Container catraca-f07-local-eval-worker-1 Stopping 
+ Container catraca-f07-local-eval-worker-1 Stopped 
+ Container catraca-f07-local-eval-worker-1 Removing 
+ Container catraca-f07-local-eval-worker-1 Removed 
+ Container catraca-f07-local-eval-web-1 Stopped 
+ Container catraca-f07-local-eval-web-1 Removing 
+ Container catraca-f07-local-eval-web-1 Removed 
+ Container catraca-f07-local-eval-bootstrap-1 Stopping 
+ Container catraca-f07-local-eval-bootstrap-1 Stopped 
+ Container catraca-f07-local-eval-bootstrap-1 Removing 
+ Container catraca-f07-local-eval-bootstrap-1 Removed 
+ Container catraca-f07-local-eval-db-1 Stopping 
+ Container catraca-f07-local-eval-db-1 Stopped 
+ Container catraca-f07-local-eval-db-1 Removing 
+ Container catraca-f07-local-eval-db-1 Removed 
+ Network catraca-f07-local-eval_default Removing 
+ Network catraca-f07-local-eval_default Removed 
+Catraca project catraca-f07-local-eval stopped; data volume preserved.
+bin_down_exit=0
+runtime_containers=0
+runtime_listener=absent
+preserved_volume=catraca-f07-local-eval_db_data
+gate_project=catraca-gate-1795991428-9178-267 residual_containers=0 residual_volumes=0 residual_networks=0

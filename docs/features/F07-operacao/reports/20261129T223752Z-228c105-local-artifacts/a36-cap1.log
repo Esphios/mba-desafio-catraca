@@ -1,0 +1,16 @@
+ Container catraca-f07-local-eval-worker-1 Stopping 
+ Container catraca-f07-local-eval-worker-1 Stopped 
+9 objects imported automatically (use -v 2 for details).
+
+PostgreSQL=17.12 (Debian 17.12-1.pgdg12+1) profile=demo scale=1
+A36 cap=1 event=900e2c3e-4b76-4fd3-8f6b-7c4932121aed pairing=reserve cancellation_first=False lock_wait=observed outcome=pending job=queued final=[('cancelled', False)]
+A36 cap=1 event=663bedbd-cd3d-4e7d-8fd6-55b32c80d02c pairing=reserve cancellation_first=True lock_wait=observed outcome=event_not_available job=None final=[]
+A36 cap=1 event=13aa952b-0555-4672-9710-eb7bda5c64a8 pairing=finalize_approved cancellation_first=False lock_wait=observed outcome=applied job=done final=[('refunded', False)]
+A36 cap=1 event=ef653866-8874-4941-bb63-e4d8b8957319 pairing=finalize_approved cancellation_first=True lock_wait=observed outcome=ignored job=ignored final=[('cancelled', False)]
+A36 cap=1 event=7f41d5a6-b4d8-4330-959f-b1bb414a9905 pairing=finalize_declined cancellation_first=False lock_wait=observed outcome=applied job=done final=[('declined', False)]
+A36 cap=1 event=a0608e10-c642-4696-b697-1541ab5925e5 pairing=finalize_declined cancellation_first=True lock_wait=observed outcome=ignored job=ignored final=[('cancelled', False)]
+A36 cap=1 event=4f0abf32-7d67-486f-96b8-ce54b79a319d pairing=checkin cancellation_first=False lock_wait=observed outcome=Entrada liberada job=None final=[('refunded', True)]
+A36 cap=1 event=6260825d-057a-469b-9887-c32cf6f415d8 pairing=checkin cancellation_first=True lock_wait=observed outcome=Evento cancelado job=None final=[('refunded', False)]
+ Container catraca-f07-local-eval-worker-1 Starting 
+ Container catraca-f07-local-eval-worker-1 Started 
+probe_exit=0 worker_restart_exit=0
