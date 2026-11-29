@@ -67,11 +67,11 @@
     },
     {
       "id": "F06",
-      "status": "local_pass",
+      "status": "merged_local",
       "wave": 5,
       "branch": "feature/f06-partner-api",
       "implementationCommit": "2c6bced228ce53694a2c93557056aa7fd2f0a6cb",
-      "mergedCommit": null,
+      "mergedCommit": "e569b60894a6eda23fb9a4b0c1bcc70070fa7883",
       "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/6",
       "latestEvaluation": "docs/features/F06-parceiros/reports/20261129T223323Z-2c6bced-local.json",
       "implementerSession": "/root/f06_implementer",
