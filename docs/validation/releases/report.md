@@ -38,13 +38,17 @@ HTTP e o simulador padrão com escala 1. [Saída dos 18 passos](6603c82-public/f
 
 | Feature | Fase mais recente | SHA avaliado e relatório | Merge |
 | --- | --- | --- | --- |
-| F01 | local | [0dc9b0b](../../features/F01-fundacao/reports/20261128T130247Z-0dc9b0b-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/1) |
-| F02 | local | [8048f23](../../features/F02-identidade/reports/20261128T133708Z-8048f23-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/2) |
-| F03 | local | [7c63e4e](../../features/F03-eventos/reports/20261128T154823Z-7c63e4e-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/3) |
-| F04 | local | [421626f](../../features/F04-transacoes/reports/20261129T022747Z-421626f-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/4) |
-| F05 | local | [d81c4db](../../features/F05-participante/reports/20261129T222943Z-d81c4db-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/5) |
-| F06 | integrated | [14f5226](../../features/F06-parceiros/reports/20261130T033502Z-14f5226-integrated.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/6) |
-| F07 | integrated | [14f5226](../../features/F07-operacao/reports/20261130T033426Z-14f5226-integrated.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/7) |
+| F01 | local | [0dc9b0b](https://github.com/Esphios/mba-desafio-catraca/blob/6603c827afcc3628693330eb915606667af8c9b1/docs/features/F01-fundacao/reports/20261128T130247Z-0dc9b0b-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/1) |
+| F02 | local | [8048f23](https://github.com/Esphios/mba-desafio-catraca/blob/6603c827afcc3628693330eb915606667af8c9b1/docs/features/F02-identidade/reports/20261128T133708Z-8048f23-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/2) |
+| F03 | local | [7c63e4e](https://github.com/Esphios/mba-desafio-catraca/blob/6603c827afcc3628693330eb915606667af8c9b1/docs/features/F03-eventos/reports/20261128T154823Z-7c63e4e-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/3) |
+| F04 | local | [421626f](https://github.com/Esphios/mba-desafio-catraca/blob/6603c827afcc3628693330eb915606667af8c9b1/docs/features/F04-transacoes/reports/20261129T022747Z-421626f-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/4) |
+| F05 | local | [d81c4db](https://github.com/Esphios/mba-desafio-catraca/blob/6603c827afcc3628693330eb915606667af8c9b1/docs/features/F05-participante/reports/20261129T222943Z-d81c4db-local.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/5) |
+| F06 | integrated | [14f5226](https://github.com/Esphios/mba-desafio-catraca/blob/6603c827afcc3628693330eb915606667af8c9b1/docs/features/F06-parceiros/reports/20261130T033502Z-14f5226-integrated.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/6) |
+| F07 | integrated | [14f5226](https://github.com/Esphios/mba-desafio-catraca/blob/6603c827afcc3628693330eb915606667af8c9b1/docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated.md) | [PR](https://github.com/Esphios/mba-desafio-catraca/pull/7) |
 
 O smoke de arquitetura executado neste ambiente cobriu linux/amd64.
 O smoke opcional ARM64 ficou pendente no daemon local.
+
+A primeira repetição do gate após a publicação deste relatório falhou
+na checagem de links do teste de baseline em ef1af60. Os links para as
+avaliações agora apontam ao SHA público que contém os relatórios.
