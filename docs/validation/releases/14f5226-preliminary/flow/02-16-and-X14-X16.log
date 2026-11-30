@@ -1,0 +1,20 @@
+2: draft hidden after logout
+3: past rejected
+4: published
+5: web pending and confirmed, panel incremented
+6: partner pending consumes last seat
+7: catalog sold out before slow decline
+8: decline freed seat
+9: historical revenue correct
+10: check-in cases
+11: owner isolation and foreign code
+12: cancel submitted before slow payment
+13: cancel propagated and direct edit rejected
+14: late result and direct check-in left cancellation intact
+15: concurrency verified
+15: concurrency verified
+16: API negative cases
+X14: web purchase checked in and visible as refunded
+X15: partner purchase checked in and readable after refund
+X16: one mixed-channel purchase and session-based ticket ownership
+PASS steps 2–16 and X14–X16. Lifecycle and repository checks run outside this probe.

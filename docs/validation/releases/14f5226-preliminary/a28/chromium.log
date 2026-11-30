@@ -1,0 +1,44 @@
+9 objects imported automatically (use -v 2 for details).
+
+Default project wiring: ('config.urls', 'operations.management.management_snapshot', 'operations.views.MANAGEMENT_PARTIAL', 'operations.urls')
+Creating test database for alias 'default' ('test_catraca')...
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: catalog, catraca_platform, messages, operations, participant, partner
+  Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_enforce_canonical_email... OK
+  Applying accounts.0003_normalize_legacy_emails... OK
+  Applying coredata.0001_initial... OK
+  Applying sessions.0001_initial...test_a28_management_access_and_direct_posts (tests.probe_operations_browser.ManagementBrowserProbe.test_a28_management_access_and_direct_posts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.867s
+
+OK
+Destroying test database for alias 'default' ('test_catraca')...
+ OK
+System check identified no issues (0 silenced).
+A28/X11/X12 Chromium 159.0.8154.6
+A28 browser session=organizer-b GET=404 POST=404
+A28 browser session=participant GET=403 POST=403
+A28 browser session=anonymous GET=200 POST=403
+A28 browser session=owner GET=200 POST=owner actions completed

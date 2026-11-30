@@ -1,0 +1,191 @@
+ Network catraca-w6-integration-24439_default Creating 
+ Network catraca-w6-integration-24439_default Creating 
+ Volume catraca-w6-integration-24439_db_data Creating 
+ Volume catraca-w6-integration-24439_db_data Creating 
+ Volume catraca-w6-integration-24439_db_data Created 
+ Volume catraca-w6-integration-24439_db_data Created 
+ Network catraca-w6-integration-24439_default Created 
+ Network catraca-w6-integration-24439_default Created 
+ Container catraca-w6-integration-24439-db-1 Creating 
+ Container catraca-w6-integration-24439-db-1 Created 
+ Container catraca-w6-integration-24439-db-1 Starting 
+ Container catraca-w6-integration-24439-db-1 Started 
+ Container catraca-w6-integration-24439-db-1 Waiting 
+ Container catraca-w6-integration-24439-db-1 Healthy 
+ Image catraca-w6-integration-24439-bootstrap Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 612B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 387.77kB 0.0s done
+#6 DONE 0.0s
+
+#7 [base 3/7] COPY requirements.lock ./
+#7 CACHED
+
+#8 [base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#8 CACHED
+
+#9 [base 2/7] WORKDIR /srv/catraca
+#9 CACHED
+
+#10 [base 5/7] COPY app/ ./app/
+#10 CACHED
+
+#11 [base 6/7] COPY pyproject.toml ./
+#11 CACHED
+
+#12 [base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:1eb0ed5a65fa5fd51af440b0a60daca67c5a149c5bfe30ab66fd0ad88d750908 0.0s done
+#13 exporting config sha256:cc3208da8643da9c70f3f099edc61e244a24513efc8f61d335dbf02040d510aa
+#13 exporting config sha256:cc3208da8643da9c70f3f099edc61e244a24513efc8f61d335dbf02040d510aa 0.0s done
+#13 exporting attestation manifest sha256:21bdf8a2fb36720b886231814ac046496a9ccc4b96aa69c3d2a80376e563f998 0.0s done
+#13 exporting manifest list sha256:a18a4ae9ae18d3da2bcbe545a5a4d55133441c4b3fa02fcd9c0d054402233758 0.0s done
+#13 naming to docker.io/library/catraca-w6-integration-24439-bootstrap:latest done
+#13 unpacking to docker.io/library/catraca-w6-integration-24439-bootstrap:latest done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-w6-integration-24439-bootstrap Built 
+ Container catraca-w6-integration-24439-bootstrap-1 Creating 
+ Container catraca-w6-integration-24439-bootstrap-1 Created 
+Attaching to bootstrap-1
+ Container catraca-w6-integration-24439-bootstrap-1 Starting 
+ Container catraca-w6-integration-24439-bootstrap-1 Started 
+bootstrap-1  | Operations to perform:
+bootstrap-1  |   Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+bootstrap-1  | Running migrations:
+bootstrap-1  |   Applying contenttypes.0001_initial... OK
+bootstrap-1  |   Applying contenttypes.0002_remove_content_type_name... OK
+bootstrap-1  |   Applying auth.0001_initial... OK
+bootstrap-1  |   Applying auth.0002_alter_permission_name_max_length... OK
+bootstrap-1  |   Applying auth.0003_alter_user_email_max_length... OK
+bootstrap-1  |   Applying auth.0004_alter_user_username_opts... OK
+bootstrap-1  |   Applying auth.0005_alter_user_last_login_null... OK
+bootstrap-1  |   Applying auth.0006_require_contenttypes_0002... OK
+bootstrap-1  |   Applying auth.0007_alter_validators_add_error_messages... OK
+bootstrap-1  |   Applying auth.0008_alter_user_username_max_length... OK
+bootstrap-1  |   Applying auth.0009_alter_user_last_name_max_length... OK
+bootstrap-1  |   Applying auth.0010_alter_group_name_max_length... OK
+bootstrap-1  |   Applying auth.0011_update_proxy_permissions... OK
+bootstrap-1  |   Applying auth.0012_alter_user_first_name_max_length... OK
+bootstrap-1  |   Applying accounts.0001_initial... OK
+bootstrap-1  |   Applying accounts.0002_enforce_canonical_email... OK
+bootstrap-1  |   Applying accounts.0003_normalize_legacy_emails... OK
+bootstrap-1  |   Applying coredata.0001_initial... OK
+bootstrap-1  |   Applying sessions.0001_initial... OK
+bootstrap-1  | Seed ready: 3 identities (3 created).
+bootstrap-1  | Runtime database role ready with DML-only grants.
+[Kbootstrap-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container catraca-w6-integration-24439-bootstrap-1 Stopping 
+ Container catraca-w6-integration-24439-bootstrap-1 Stopped 
+ Image catraca-w6-integration-24439-web Building 
+ Image catraca-w6-integration-24439-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.10kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [worker internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 DONE 0.0s
+
+#6 [worker base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#6 DONE 0.0s
+
+#5 [web internal] load build context
+#5 transferring context: 6.58kB 0.0s done
+#5 DONE 0.0s
+
+#7 [web base 3/7] COPY requirements.lock ./
+#7 CACHED
+
+#8 [web base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#8 CACHED
+
+#9 [web base 5/7] COPY app/ ./app/
+#9 CACHED
+
+#10 [web base 6/7] COPY pyproject.toml ./
+#10 CACHED
+
+#11 [web base 2/7] WORKDIR /srv/catraca
+#11 CACHED
+
+#12 [web base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 [worker] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:438e7ec62dd8a852019030d8da9b6ec791ebfa9c6ee2c0920b7e3e82899f0f62 0.0s done
+#13 exporting config sha256:2eb44e52268efbdd7b042c642c7a04aa83aff481325ae16f66ac87e6719c01e8 0.0s done
+#13 exporting attestation manifest sha256:ff1be67cf57a6b6648ef541d072e2e704319370698b44a5930726e4725aa9b3b
+#13 exporting attestation manifest sha256:ff1be67cf57a6b6648ef541d072e2e704319370698b44a5930726e4725aa9b3b 0.0s done
+#13 exporting manifest list sha256:8729eaa41dd48881ca6c6ce46a95f5a6bb3662be5a1888d985a6c61d3dc880b6 0.0s done
+#13 naming to docker.io/library/catraca-w6-integration-24439-worker:latest done
+#13 unpacking to docker.io/library/catraca-w6-integration-24439-worker:latest 0.0s done
+#13 DONE 0.2s
+
+#14 [web] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:8a009c26abed0157a2f71026f96d460cf3dd0629e0a1bd5d4b7f431450f3427d 0.0s done
+#14 exporting config sha256:12ea14a46201cbb5b1f547bb5d4983ae7908c1f2cfd186fa79743dbc64db8b67 0.0s done
+#14 exporting attestation manifest sha256:ee7dd348d3c6e727452165f521d641f1b111b13759811bc239177cece1a07378 0.0s done
+#14 exporting manifest list sha256:7ea489cd373d244717430d92503c819bdb2a6e72088c52bb9d13e73a54ded388 0.0s done
+#14 naming to docker.io/library/catraca-w6-integration-24439-web:latest done
+#14 unpacking to docker.io/library/catraca-w6-integration-24439-web:latest 0.0s done
+#14 DONE 0.2s
+
+#15 [worker] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [web] resolving provenance for metadata file
+#16 DONE 0.0s
+ Image catraca-w6-integration-24439-worker Built 
+ Image catraca-w6-integration-24439-web Built 
+ Container catraca-w6-integration-24439-worker-1 Creating 
+ Container catraca-w6-integration-24439-web-1 Creating 
+ Container catraca-w6-integration-24439-web-1 Created 
+ Container catraca-w6-integration-24439-worker-1 Created 
+ Container catraca-w6-integration-24439-web-1 Starting 
+ Container catraca-w6-integration-24439-worker-1 Starting 
+ Container catraca-w6-integration-24439-web-1 Started 
+ Container catraca-w6-integration-24439-worker-1 Started 
+ Container catraca-w6-integration-24439-worker-1 Waiting 
+ Container catraca-w6-integration-24439-web-1 Waiting 
+ Container catraca-w6-integration-24439-web-1 Healthy 
+ Container catraca-w6-integration-24439-worker-1 Healthy 
+Catraca ready at http://127.0.0.1:18104 (project catraca-w6-integration-24439).

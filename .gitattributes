@@ -17,3 +17,5 @@
 *.png binary
 
 docs/features/**/reports/**/*.log -text
+
+docs/validation/releases/**/*.log -text
