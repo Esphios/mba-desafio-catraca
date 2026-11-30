@@ -1,0 +1,114 @@
+2026-11-30T03:31:00Z
+Command: Docker browser target, clone mounted read-only; python manage.py shell -i python; run the named tracked tests with capacity-one fixture data and integrated defaults.
+9 objects imported automatically (use -v 2 for details).
+
+Found 3 test(s).
+Creating test database for alias 'default' ('test_catraca')...
+Operations to perform:
+  Synchronize unmigrated apps: catalog, catraca_platform, messages, operations, participant, partner
+  Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_enforce_canonical_email... OK
+  Applying accounts.0003_normalize_legacy_emails... OK
+  Applying coredata.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_a36_admit_cancel_http_in_both_observed_lock_orders (tests.test_operations_admission.AdmissionRaceTests.test_a36_admit_cancel_http_in_both_observed_lock_orders) ... A36 event=8ba30514-d99f-4a02-8429-f19993d042d4 status_write=cancelled capacity=1
+A36 event=8ba30514-d99f-4a02-8429-f19993d042d4 cancel_first=True wait_chain=92642->92643 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=f261472d-71c6-4f17-a22d-526feee1713a status_write=cancelled capacity=1
+A36 event=f261472d-71c6-4f17-a22d-526feee1713a cancel_first=False wait_chain=92646->92647 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=25c53c73-e5d4-4434-8bd6-e55cd980f2e4 status_write=cancelled capacity=1
+A36 event=25c53c73-e5d4-4434-8bd6-e55cd980f2e4 cancel_first=True wait_chain=92651->92652 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=d4cfa8bb-8ace-46d5-8850-0e6b8d99a224 status_write=cancelled capacity=1
+A36 event=d4cfa8bb-8ace-46d5-8850-0e6b8d99a224 cancel_first=False wait_chain=92655->92656 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=1bc8d0b4-210b-402b-a203-8983e3f26911 status_write=cancelled capacity=1
+A36 event=1bc8d0b4-210b-402b-a203-8983e3f26911 cancel_first=True wait_chain=92659->92660 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=29cdf6fc-0074-4763-bd02-060453dcfef9 status_write=cancelled capacity=1
+A36 event=29cdf6fc-0074-4763-bd02-060453dcfef9 cancel_first=False wait_chain=92663->92664 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=c1960b68-0773-4402-bb4c-bbf073f6f42c status_write=cancelled capacity=1
+A36 event=c1960b68-0773-4402-bb4c-bbf073f6f42c cancel_first=True wait_chain=92669->92670 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=827ff76f-2de1-4ce7-969b-fa79b9a9e2cc status_write=cancelled capacity=1
+A36 event=827ff76f-2de1-4ce7-969b-fa79b9a9e2cc cancel_first=False wait_chain=92673->92674 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=61544cbb-ced1-4a88-9e7c-3a76b8285c47 status_write=cancelled capacity=1
+A36 event=61544cbb-ced1-4a88-9e7c-3a76b8285c47 cancel_first=True wait_chain=92677->92678 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=aed549f5-60ee-43f9-9b35-9fc1a09e0bb6 status_write=cancelled capacity=1
+A36 event=aed549f5-60ee-43f9-9b35-9fc1a09e0bb6 cancel_first=False wait_chain=92682->92683 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+ok
+test_a26_reserve_and_cancel_in_both_observed_lock_orders (tests.test_operations_cancellation.CancellationTransactionTests.test_a26_reserve_and_cancel_in_both_observed_lock_orders) ... A36 event=0f59ccf0-c67d-4826-b638-7597fcca36b8 status_write=cancelled capacity=1
+A36 PostgreSQL FOR UPDATE wait observed; reserve ticket=3ada180f-fe3f-4c3e-8a50-2e44a8863991 then cancel_event=cancelled
+A36 event=e2a10498-a9f8-4e03-a08e-9dc45cb6d5c4 status_write=cancelled capacity=1
+A36 PostgreSQL FOR UPDATE wait observed; cancel_event=cancelled then reserve=event_not_available
+ok
+test_a26_gateway_and_cancel_in_both_observed_lock_orders (tests.test_operations_cancellation.CancellationTransactionTests.test_a26_gateway_and_cancel_in_both_observed_lock_orders) ... A36 event=2a468e43-fd9d-4d53-8821-f690c32b103d status_write=cancelled capacity=1
+A36 PostgreSQL FOR UPDATE wait observed; resolve_due=applied then cancel_event=cancelled
+A36 event=257708e0-9628-4d81-9614-6e2df1530ea3 status_write=cancelled capacity=1
+A36 PostgreSQL FOR UPDATE wait observed; cancel_event=cancelled then resolve_due=ignored
+A36 event=50a8d91d-2309-4d88-b770-4586083c068a status_write=cancelled capacity=1
+A36 PostgreSQL FOR UPDATE wait observed; resolve_due=applied then cancel_event=cancelled
+A36 event=3e86ba9b-de25-4c8f-97de-82a2c041e028 status_write=cancelled capacity=1
+A36 PostgreSQL FOR UPDATE wait observed; cancel_event=cancelled then resolve_due=ignored
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.539s
+
+OK
+Destroying test database for alias 'default' ('test_catraca')...
+Creating test database for alias 'default' ('test_catraca')...
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: catalog, catraca_platform, messages, operations, participant, partner
+  Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_enforce_canonical_email... OK
+  Applying accounts.0003_normalize_legacy_emails... OK
+  Applying coredata.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_a27_mixed_channels_and_frozen_prices_before_and_after_cancellation (tests.test_operations_management.ManagementTests.test_a27_mixed_channels_and_frozen_prices_before_and_after_cancellation) ... A27 event=daf6d50d-dbe6-4dad-b59d-4bbe17ed5922 capacity=3 metrics=[('confirmed', '3'), ('pending', '0'), ('checkins', '1'), ('available', '0'), ('revenue', 'R$ 350,00'), ('refunded', '0')]
+A27 event=daf6d50d-dbe6-4dad-b59d-4bbe17ed5922 capacity=3 metrics=[('confirmed', '0'), ('pending', '0'), ('checkins', '0'), ('available', '0'), ('revenue', 'R$ 0,00'), ('refunded', '3')]
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.071s
+
+OK
+Destroying test database for alias 'default' ('test_catraca')...
+
+exit=0

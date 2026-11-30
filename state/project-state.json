@@ -79,13 +79,13 @@
     },
     {
       "id": "F07",
-      "status": "merged_local",
+      "status": "completed",
       "wave": 5,
       "branch": "feature/f07-operations",
       "implementationCommit": "228c10567289f2cb27660bf056817a04d84e48aa",
       "mergedCommit": "20ca0232b85e8a2808dc1268c236c4311c71cf99",
       "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/7",
-      "latestEvaluation": "docs/features/F07-operacao/reports/20261129T223752Z-228c105-local.json",
+      "latestEvaluation": "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated.json",
       "implementerSession": "/root/f07_implementer",
       "integratedRequired": true
     }

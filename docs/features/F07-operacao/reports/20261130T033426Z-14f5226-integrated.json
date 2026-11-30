@@ -1,0 +1,95 @@
+{
+  "feature": "F07",
+  "phase": "integrated",
+  "date": "2026-11-30T03:34:26Z",
+  "commit": "14f5226346e323c658c815314856f23cb378d952",
+  "branch": "main",
+  "baseCommit": "1b78d6117d4858153c858d2eafeb7bf622846ce9",
+  "tool": "Codex (API), WSL Ubuntu, Docker Compose e Playwright Chromium",
+  "model": "gpt-6.2-sol (high)",
+  "evaluatorSession": "/root/f07_integrated_evaluator",
+  "implementerSession": "/root/f07_implementer",
+  "clean": true,
+  "verdict": "PASS",
+  "items": [
+    {
+      "id": "C-F07-A25",
+      "verdict": "PASS",
+      "evidence": "Os cinco textos exatos passaram para código ausente/de outro evento, evento cancelado, ingresso não confirmado, confirmado já usado e confirmado livre. Em cancelado, código inválido teve precedência e o formulário ficou oculto. Duas rodadas de dez POSTs simultâneos em duas sessões do dono deram 1 “Entrada liberada” e 9 “Ingresso já utilizado” cada, com timestamp preservado. Ingressos pending, declined, cancelled e refunded e código do outro evento ficaram intactos. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/gate.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/observations.json."
+    },
+    {
+      "id": "C-F07-A26",
+      "verdict": "PASS",
+      "evidence": "No teste com worker e cartões 0001, 0002 e 0003, fast confirmado passou a refunded, slow pending a cancelled e declined permaneceu. A leitura confirmou os efeitos em 0,022 s e o job lento ficou ignored na rechecagem de 45,033 s. Draft e repetição foram recusados, edição e republicação retornaram 409. No fluxo real, cancelamento enviado 3.341 s após a reserva lenta, estados visíveis em 0.667 s e preservados após 45.322 s. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/gate.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a36-cap1-a27.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/observations.json, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/14-cancelled.png."
+    },
+    {
+      "id": "C-F07-A27",
+      "verdict": "PASS",
+      "evidence": "Capacidade 3 e preços congelados 10.000, 10.000 e 15.000 centavos. HTML apresentou 3/0/1/0/R$ 350,00/0 antes e 0/0/0/0/R$ 0,00/3 depois. Declined do próprio evento e refunded de outro evento serviram de controles de agregação. O HTML de gestão usou uma instrução para evento e tickets. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a36-cap1-a27.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/gate.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/09-panel.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/x14-reload.log."
+    },
+    {
+      "id": "C-F07-A28",
+      "verdict": "PASS",
+      "evidence": "Chromium na URL completa com config.urls e hooks integrados. A recebeu 200, registrou a entrada e cancelou, com ticket refunded e timestamp preservado. B recebeu 404 nos GET e POST, P recebeu 403 nos GET e POST, e o visitante foi ao login e recebeu 403 nos POST. A página final de login retornou 200. POSTs diretos incluíam CSRF e respostas negadas omitiram evento, código e métricas. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/organizer-b.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/participant.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/anonymous.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/owner-admitted.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/owner-cancelled.png."
+    },
+    {
+      "id": "C-F07-A35",
+      "verdict": "PASS",
+      "evidence": "Duas barreiras intercalaram as leituras com commits de edição/check-in e de cancelamento. Os únicos snapshots observados foram os três completos do oráculo, publicados com capacidade 3 e 5 e cancelado com capacidade 5. Fixture de sobrelotação ou evento cancelado com ocupantes produziu InventoryInvariantError. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/gate.log."
+    },
+    {
+      "id": "C-F07-A36",
+      "verdict": "PASS",
+      "evidence": "Com capacidade 1 e conexões PostgreSQL independentes, foram observadas esperas em FOR UPDATE. Reserva antes do cancelamento terminou cancelled e, depois dele, deu event_not_available. Finalização antes preservou declined ou gerou refunded e, depois, teve job ignored. Em dez disputas HTTP, cancelamento primeiro bloqueou a entrada, check-in primeiro liberou e preservou o timestamp no estorno. Foram verificados estados terminais, zero pending/confirmed e ausência de deadlock ou 5xx. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a36-cap1-a27.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/gate.log."
+    },
+    {
+      "id": "C-F07-X11",
+      "verdict": "PASS",
+      "evidence": "B tentou POST direto de entrada e cancelamento com CSRF, código do ticket e owner_id de A. Ambos retornaram 404 genérico, com respostas sem código, nome ou métricas. A ainda pôde registrar a primeira entrada e cancelar o mesmo evento. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/organizer-b.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/owner-admitted.png."
+    },
+    {
+      "id": "C-F07-X12",
+      "verdict": "PASS",
+      "evidence": "A cancelou evento publicado pela página de gestão e os POSTs diretos de editar e publicar voltaram 409. A mesma URL recarregou em estado cancelado com nome, capacidade e preço intactos. Catálogo e detalhe excluíram o evento. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/owner-cancelled.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/observations.json, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/x14-reload.log."
+    },
+    {
+      "id": "C-F07-X13",
+      "verdict": "PASS",
+      "evidence": "O fast confirmado foi admitido, rendia o preço congelado de 1.000 centavos após a edição para 2.500, e terminou refunded com checked_in preservado. Slow 0003 terminou cancelled e o job ficou ignored. Painel recarregado apresentou 0/0/0/0/R$ 0,00/1. No fluxo real, cancelamento enviado 3.341 s após a reserva lenta, estados visíveis em 0.667 s e preservados após 45.322 s. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/gate.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/observations.json, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/14-cancelled.png."
+    },
+    {
+      "id": "C-F07-X14",
+      "verdict": "PASS",
+      "evidence": "Compra web passou de pendente a confirmado em 3.277 s, apareceu no painel e permitiu entrada. Após cancelar, a vitrine excluiu o evento e o detalhe público deu 404. Gestão e Meus ingressos retornaram 200 nos reloads, exibindo painel 0/0/0/0/R$ 0,00/3 e o mesmo ingresso estornado. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/observations.json, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/05-ticket.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/x14-web-refunded.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/x14-management-reloaded.png, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/x14-reload.log."
+    },
+    {
+      "id": "C-F07-X15",
+      "verdict": "PASS",
+      "evidence": "POST de parceiro retornou 202, o confirmado zerou a vaga e o painel contou 1 com receita R$ 20,00. Check-in na gestão tornou checkedIn=true. Cancelar retirou o evento da lista, novo POST retornou 404 event_not_available, GET do mesmo ticket continuou 200 refunded com checkedIn=true e o painel mostrou 0/0/0/0/R$ 0,00/1. Evidência em docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated.log, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/observations.json, docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/x15-partner-refunded.png."
+    }
+  ],
+  "artifacts": {
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults.log": "2740b778656e7f770627cf9d3e32af1f323ac4dc1722c600677f26d69492c398",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/anonymous.png": "69eda9d2fac47cc0d93aafadaa29a3c3a71790e69d8a7bb5d288e7743ba94edf",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/organizer-b.png": "516f1f5ccdc1b6c9887806a7df8c5df304d5430087252e203578ce213c1eb6ff",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/owner-admitted.png": "dcb3a03b9ab94b5d95f136a2775d2f927027e6c9cc19dcd8ba47399c4a84a7fe",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/owner-cancelled.png": "ad4693d8c04b5329e9e0937a1f7512608303fd7cfcd0561b1d961c30f8118b11",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a28-defaults/participant.png": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a36-cap1-a27.log": "2db53848ea01ff02e2efe57311cbf6bcc77d0f15831d5b672f86e35d64158776",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/a36-cap1-attempt-01.log": "209142d98db1d125081717d4da0c81d616e434bf920b1397b3e7c06781db844c",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/browser-build.log": "606746ce44cc0dd02891c0b06205a76faa7f74aba9bdcac4155e2841c23ddcd6",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/cleanup.log": "e83d3279178c0642e83bf9329de9307a24a2d5a05b999928e3dce05c79b52e0c",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/gate.log": "61f44a19896eaf7cb20f3ca300d926040a64b6a225fc8b2ac94a80bd5de43f1b",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated.log": "d75463e823fc00acbe7f7c9c7827d766ffc00ce99eaf4f7b26a0efd1a9af5e4e",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/05-ticket.png": "35703081f5e769d39fca38b0c367a898f140234992a4de8a52ce49045d172bc4",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/09-panel.png": "75ffe576a7f47d04ec4a14d2e58578ce72336cc435dc11acf78e0beb63faf2a6",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/14-cancelled.png": "6d2f5ea9a63148429309d113b89e33867b3b03bcb99c693c24a52a4837d306e2",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/observations.json": "7d9b985d254eca5fd3d5dea1db983262fc878b9e2c5174ed3c657e955b9b5328",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/x14-management-reloaded.png": "b15cef82fd18a1cacd0902215efd9a4afd8aa073bb6b20a64ad068de92eff4ad",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/x14-web-refunded.png": "58f0aec81702f24ee1f289717c23cb0e8aed4668150f51f42b3296e647261efc",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/integrated/x15-partner-refunded.png": "a471409f094bd36dd7c835c031bce7d48b5647328bf1a8275d904fed6bf5a37f",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/provenance.log": "031d033d74077feaa1225b504137455c34e5354c8aca49779188c2af423ee014",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/up.log": "279dea6b646acf2a678462b61aa895a934f79e22c85d029ac402d2837bff81c1",
+    "docs/features/F07-operacao/reports/20261130T033426Z-14f5226-integrated-artifacts/x14-reload.log": "ec5f7a27c9f437a94a0697c0b60b8527325cfb1c7ab5600ca8d94f7da5f6e90a"
+  }
+}

@@ -1,0 +1,68 @@
+2026-11-30T03:30:15Z
+Command: docker run --rm --network catraca-w6-f07-eval_default -v checkout:/workspace:ro -w /workspace/app browser python manage.py shell -i python (embedded configuration, no source edits)
+9 objects imported automatically (use -v 2 for details).
+
+Found 2 test(s).
+Creating test database for alias 'default' ('test_catraca')...
+Operations to perform:
+  Synchronize unmigrated apps: catalog, catraca_platform, messages, operations, participant, partner
+  Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_enforce_canonical_email... OK
+  Applying accounts.0003_normalize_legacy_emails... OK
+  Applying coredata.0001_initial... OK
+  Applying sessions.0001_initial... OK
+CancellationRaceTests (unittest.loader._FailedTest.CancellationRaceTests) ... System check identified no issues (0 silenced).
+ERROR
+test_a36_admit_cancel_http_in_both_observed_lock_orders (tests.test_operations_admission.AdmissionRaceTests.test_a36_admit_cancel_http_in_both_observed_lock_orders) ... A36 event=c0dc1b84-2549-4f54-b9d2-ddaf22694bf3 final=cancelled capacity=1
+A36 event=c0dc1b84-2549-4f54-b9d2-ddaf22694bf3 cancel_first=True wait_chain=92290->92291 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=bef9ea9a-1ef5-483a-b77d-5f0b5712cd81 final=cancelled capacity=1
+A36 event=bef9ea9a-1ef5-483a-b77d-5f0b5712cd81 cancel_first=False wait_chain=92294->92295 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=07df0c56-40c0-485b-87d3-bcc772dd8576 final=cancelled capacity=1
+A36 event=07df0c56-40c0-485b-87d3-bcc772dd8576 cancel_first=True wait_chain=92298->92300 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=e0c2ecb9-9b85-4b48-831b-a1f55c8d6538 final=cancelled capacity=1
+A36 event=e0c2ecb9-9b85-4b48-831b-a1f55c8d6538 cancel_first=False wait_chain=92311->92312 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=ead1b989-b207-4470-b9c7-2cdd49cd5ddb final=cancelled capacity=1
+A36 event=ead1b989-b207-4470-b9c7-2cdd49cd5ddb cancel_first=True wait_chain=92315->92316 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=d5c1975f-f7c1-483e-94c5-ce7a29507520 final=cancelled capacity=1
+A36 event=d5c1975f-f7c1-483e-94c5-ce7a29507520 cancel_first=False wait_chain=92319->92320 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=5fd07630-169b-43b2-85db-41e1778fcf92 final=cancelled capacity=1
+A36 event=5fd07630-169b-43b2-85db-41e1778fcf92 cancel_first=True wait_chain=92323->92324 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=8ff51081-51af-4c0b-a563-e08f22ac5ca3 final=cancelled capacity=1
+A36 event=8ff51081-51af-4c0b-a563-e08f22ac5ca3 cancel_first=False wait_chain=92327->92328 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+A36 event=ffb5ff44-b3ea-415f-81f3-3134f9a8626c final=cancelled capacity=1
+A36 event=ffb5ff44-b3ea-415f-81f3-3134f9a8626c cancel_first=True wait_chain=92331->92333 POST=302/302 GET=200/200 outcome=Evento cancelado refunded=1 checked_in=False
+A36 event=bbace0a8-176d-4cae-b98a-c1f040b4bbc9 final=cancelled capacity=1
+A36 event=bbace0a8-176d-4cae-b98a-c1f040b4bbc9 cancel_first=False wait_chain=92336->92337 POST=302/302 GET=200/200 outcome=Entrada liberada refunded=1 checked_in=True
+ok
+
+======================================================================
+ERROR: CancellationRaceTests (unittest.loader._FailedTest.CancellationRaceTests)
+----------------------------------------------------------------------
+AttributeError: module 'tests.test_operations_cancellation' has no attribute 'CancellationRaceTests'. Did you mean: 'CancellationWebTests'?
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.737s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('test_catraca')...
+
+exit=1

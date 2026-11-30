@@ -1,0 +1,27 @@
+2026-11-29T22:54:53Z
+https://github.com/Esphios/mba-desafio-catraca.git
+main
+14f5226346e323c658c815314856f23cb378d952
+14f5226346e323c658c815314856f23cb378d952
+false
+commit 14f5226346e323c658c815314856f23cb378d952
+Author:     [identidade redigida]
+AuthorDate: Sun Nov 29 19:49:48 2026 -0300
+Commit:     [identidade redigida]
+CommitDate: Sun Nov 29 19:49:48 2026 -0300
+
+    Exercise standalone hooks and the integrated management panel
+ancestor=9d549edf1956b5846f49510568b3e339e89eda80
+ancestor=4aff2c2141528caad511c12100720fb395252a91
+ancestor=dbd5233006bad6058a643a6f6cc516fb74ad5d4d
+ancestor=58321ec60f414255d50bd2fe603d16c0c945f707
+ancestor=83e4130f3c9359651994b97acb1c59e69c09e63d
+ancestor=2440bb5ba6d5a8476b90e4754a486af5fc58a19d
+ancestor=e569b60894a6eda23fb9a4b0c1bcc70070fa7883
+ancestor=20ca0232b85e8a2808dc1268c236c4311c71cf99
+14f5226 Exercise standalone hooks and the integrated management panel
+ app/tests/test_catalog_management.py | 10 ++++++++--
+ app/tests/test_foundation_ports.py   |  3 ++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+Docker Compose version v5.6.1
+clean=true project=catraca-w6-f07-eval port=18107 profile=demo scale=1
