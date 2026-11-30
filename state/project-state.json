@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "baseline": "approved",
   "baselineCommit": "9d549edf1956b5846f49510568b3e339e89eda80",
-  "releaseStatus": "planned",
+  "releaseStatus": "completed",
   "currentWave": 6,
   "features": [
     {
