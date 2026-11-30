@@ -1,0 +1,77 @@
+{
+  "project": "Esphios/mba-desafio-catraca",
+  "sha": "6603c827afcc3628693330eb915606667af8c9b1",
+  "prs": {
+    "F01": {
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/1",
+      "merge": "4aff2c2141528caad511c12100720fb395252a91",
+      "merged_at": "2026-11-28T13:04:18Z"
+    },
+    "F02": {
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/2",
+      "merge": "dbd5233006bad6058a643a6f6cc516fb74ad5d4d",
+      "merged_at": "2026-11-28T13:38:41Z"
+    },
+    "F03": {
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/3",
+      "merge": "58321ec60f414255d50bd2fe603d16c0c945f707",
+      "merged_at": "2026-11-28T15:49:34Z"
+    },
+    "F04": {
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/4",
+      "merge": "83e4130f3c9359651994b97acb1c59e69c09e63d",
+      "merged_at": "2026-11-29T02:28:49Z"
+    },
+    "F05": {
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/5",
+      "merge": "2440bb5ba6d5a8476b90e4754a486af5fc58a19d",
+      "merged_at": "2026-11-29T22:39:17Z",
+      "first": {
+        "sha": "7ff151e1a880811387ae6849e514b0170aeb186b",
+        "utc": "2026-11-29T02:35:04Z"
+      },
+      "first_material": {
+        "sha": "aad4f4c3ccd0ad8f6356d25efd7baf0b593f1822",
+        "utc": "2026-11-29T02:39:58Z"
+      },
+      "last": {
+        "sha": "d8372777038b0afcc60e52b302a2e94af0c8d87a",
+        "utc": "2026-11-29T22:37:22Z"
+      }
+    },
+    "F06": {
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/6",
+      "merge": "e569b60894a6eda23fb9a4b0c1bcc70070fa7883",
+      "merged_at": "2026-11-29T22:36:22Z",
+      "first": {
+        "sha": "115324d7c966d80e4ef74b177ca577cdb2151058",
+        "utc": "2026-11-29T02:35:04Z"
+      },
+      "first_material": {
+        "sha": "2cbfbc65e97d328104f20389f3e70ddd2baffc04",
+        "utc": "2026-11-29T02:41:28Z"
+      },
+      "last": {
+        "sha": "f15f2be96499423526753c49edb66de1aea83750",
+        "utc": "2026-11-29T22:35:39Z"
+      }
+    },
+    "F07": {
+      "pr": "https://github.com/Esphios/mba-desafio-catraca/pull/7",
+      "merge": "20ca0232b85e8a2808dc1268c236c4311c71cf99",
+      "merged_at": "2026-11-29T22:42:00Z",
+      "first": {
+        "sha": "e9e875951b0d89a9eb4f9052225695693b9a3351",
+        "utc": "2026-11-29T02:35:05Z"
+      },
+      "first_material": {
+        "sha": "2dce6360ea0f90dd0c43ccf89a9500014e97911f",
+        "utc": "2026-11-29T02:39:03Z"
+      },
+      "last": {
+        "sha": "f161bd3d6c59f43e759279318bd4b02e89a9d47a",
+        "utc": "2026-11-29T22:38:18Z"
+      }
+    }
+  }
+}

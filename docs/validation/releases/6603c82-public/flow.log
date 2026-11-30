@@ -1,0 +1,13 @@
+Flow evidence: /home/eduar/work/catraca/evidence/catraca-flow.5Is6VL
+PASS 01-start
+PASS browser-build
+PASS 02-16-and-X14-X16
+PASS 17-release-gates
+PASS 17-down
+PASS 17-stopped-port-and-containers
+PASS 17-restart
+PASS 17-seed-login
+PASS history-build
+PASS 18-github-history
+PASS public release flow steps 1–18 and X14–X16.
+Flow exit=0. Evidence: /home/eduar/work/catraca/evidence/catraca-flow.5Is6VL

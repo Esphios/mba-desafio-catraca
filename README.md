@@ -73,7 +73,8 @@ e-mail canônico e preserva contas que não pertencem a ela.
 - Participantes consultam eventos publicados na vitrine, criam conta, compram
   e acompanham o pagamento em **Meus ingressos**.
 - Organizadores criam, editam e publicam seus eventos em **Meus eventos**.
-  A gestão do evento reúne lotação, receita, check-in e cancelamento.
+  Abra /gestao/eventos/ após entrar como organizador. A gestão do evento reúne
+  lotação, receita, check-in e cancelamento.
 - Parceiros consultam eventos, solicitam compras e acompanham ingressos pelas
   rotas do [OpenAPI](docs/interfaces/partner.openapi.json).
 - Cartões sintéticos com finais 0001 e 0002 liquidam rápido, respectivamente
@@ -101,3 +102,5 @@ e do último commit material de implementação ou testes de cada feature.
 | F05 | aad4f4c · 2026-11-29 02:39:58 UTC | d81c4db · 2026-11-29 22:27:48 UTC |
 | F06 | 2cbfbc6 · 2026-11-29 02:41:28 UTC | 2c6bced · 2026-11-29 13:00:57 UTC |
 | F07 | 2dce636 · 2026-11-29 02:39:03 UTC | 228c105 · 2026-11-29 22:24:54 UTC |
+
+[Relatório de release e evidências](docs/validation/releases/report.md)

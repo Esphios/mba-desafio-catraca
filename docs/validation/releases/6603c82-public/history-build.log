@@ -1,0 +1,58 @@
+ Image catraca-flow-1796009780-40208-2122-test Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 606B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 6.58kB done
+#6 DONE 0.0s
+
+#7 [base 5/7] COPY app/ ./app/
+#7 CACHED
+
+#8 [base 6/7] COPY pyproject.toml ./
+#8 CACHED
+
+#9 [base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#9 CACHED
+
+#10 [base 7/7] WORKDIR /srv/catraca/app
+#10 CACHED
+
+#11 [base 2/7] WORKDIR /srv/catraca
+#11 CACHED
+
+#12 [base 3/7] COPY requirements.lock ./
+#12 CACHED
+
+#13 [test 1/1] RUN apt-get update     && apt-get install --yes --no-install-recommends git=1:2.39.5-0+deb12u3     && rm -rf /var/lib/apt/lists/*
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:ccc91870fb7c16d6bb91f4db3e367bb7d34dd879b3caef9dec1b69e05f86f451 0.0s done
+#14 exporting config sha256:f32fcb479650a133560dc4ec3a9cd6c2112715f9c394254cd916c3be2b4e1656 0.0s done
+#14 exporting attestation manifest sha256:74cee2e5e67dacc757010887691bd03edfb298ba184ce5d1bd577b584dc72931 0.0s done
+#14 exporting manifest list sha256:9c03d9c644c12b1956962bd507b211cfa32c8a7f4428b1abff250a966116a42f 0.0s done
+#14 naming to docker.io/library/catraca-flow-1796009780-40208-2122-test:latest done
+#14 unpacking to docker.io/library/catraca-flow-1796009780-40208-2122-test:latest done
+#14 DONE 0.1s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image catraca-flow-1796009780-40208-2122-test Built 
