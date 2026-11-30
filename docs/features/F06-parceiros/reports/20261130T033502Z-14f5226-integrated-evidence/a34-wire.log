@@ -1,0 +1,31 @@
+project=catraca-w6-f06-fixtures loopback_port=18116 available=186c712c-b60f-400c-ba9f-da077e28a885 sold_out=9fabc636-8599-40c4-a967-23125499773d
+columns=tickets|jobs|available-event-tickets|sold-out-event-tickets
+before=20|20|0|1
+A34 same JSON plus one whitespace byte: content-length 16384 -> 404, 16385 -> 422
+A34 same JSON plus one whitespace byte: chunked 16384 -> 404, 16385 -> 422
+A34 same JSON plus one whitespace byte: content-length 16384 -> 409, 16385 -> 422
+A34 same JSON plus one whitespace byte: chunked 16384 -> 409, 16385 -> 422
+after_boundary=20|20|0|1
+A34 missing: key_fields=0 body_sent=0 HTTP 401
+A34 invalid: key_fields=1 body_sent=0 HTTP 401
+A34 duplicate identical: key_fields=2 body_sent=0 HTTP 401
+A34 duplicate mixed case: key_fields=2 body_sent=0 HTTP 401
+A34 duplicate coalesces to valid key: key_fields=2 body_sent=0 HTTP 401
+A34 missing event, content-length: 16384 bytes HTTP 404, 16385 bytes HTTP 422
+A34 missing event, chunked: 16384 bytes HTTP 404, 16385 bytes HTTP 422
+A34 sold-out event, content-length: 16384 bytes HTTP 409, 16385 bytes HTTP 422
+A34 sold-out event, chunked: 16384 bytes HTTP 409, 16385 bytes HTTP 422
+A34 oversized prefix: body_sent=16385 body_declared=49152 HTTP 422
+A34 truncated JSON: HTTP 422 for missing and sold-out events
+A34 null: HTTP 422 for missing and sold-out events
+A34 array: HTTP 422 for missing and sold-out events
+A34 invalid UTF-8: HTTP 422 for missing and sold-out events
+A34 missing email: HTTP 422 for missing and sold-out events
+A34 invalid email: HTTP 422 for missing and sold-out events
+A34 canonical email too long: HTTP 422 for missing and sold-out events
+A34 non-ASCII card: HTTP 422 for missing and sold-out events
+A34 numeric card: HTTP 422 for missing and sold-out events
+A34 wrong content type: HTTP 422 for missing and sold-out events
+A34 single key and extra fields: 16384 bytes HTTP 202
+after_wire_probe=21|21|1|1
+Only the expected 202 added one ticket and one job.

@@ -1,0 +1,146 @@
+[
+  {
+    "step": 2,
+    "utc": "2026-11-29T22:55:48.890286+00:00",
+    "result": "draft hidden after logout",
+    "event": "d13b0171-78a4-45a7-a862-bd956f99790a"
+  },
+  {
+    "step": 3,
+    "utc": "2026-11-29T22:55:51.369465+00:00",
+    "result": "past rejected"
+  },
+  {
+    "step": 4,
+    "utc": "2026-11-29T22:55:51.772277+00:00",
+    "result": "published",
+    "event": "d13b0171-78a4-45a7-a862-bd956f99790a",
+    "available_seats": 2,
+    "price_cents": 10000
+  },
+  {
+    "step": 5,
+    "utc": "2026-11-29T22:55:59.822977+00:00",
+    "result": "web pending and confirmed, panel incremented",
+    "code": "Y3MTVQMNDA9H",
+    "confirmation_elapsed_s": 3.535367552000025
+  },
+  {
+    "step": 6,
+    "utc": "2026-11-29T22:56:00.047664+00:00",
+    "result": "partner pending consumes last seat",
+    "ticket": "5e344b83-2eef-44e5-b4e7-f9cc1065350a",
+    "code": "GMVKD2PHTYOI",
+    "observed_elapsed_s": 0.2243076539998583
+  },
+  {
+    "step": 7,
+    "utc": "2026-11-29T22:56:00.249229+00:00",
+    "result": "catalog sold out before slow decline",
+    "status": 409,
+    "elapsed_s": 0.4258710770000107
+  },
+  {
+    "step": 8,
+    "utc": "2026-11-29T22:56:48.145979+00:00",
+    "result": "decline freed seat",
+    "ticket": "a6fe4dfc-2144-4938-b862-da18fe30c946",
+    "code": "0RB9ARRQPF4Z",
+    "decline_recheck_s": 45.13609420700004,
+    "confirmation_elapsed_s": 3.190855789000125
+  },
+  {
+    "step": 9,
+    "utc": "2026-11-29T22:56:52.370319+00:00",
+    "result": "historical revenue correct",
+    "ticket": "1643337d-6697-49bf-a7df-640053718d98",
+    "code": "BIBP1U8YKFYL",
+    "revenue_cents": 35000
+  },
+  {
+    "step": 10,
+    "utc": "2026-11-29T22:56:53.458719+00:00",
+    "result": "check-in cases"
+  },
+  {
+    "step": 11,
+    "utc": "2026-11-29T22:56:57.647838+00:00",
+    "result": "owner isolation and foreign code",
+    "event": "ac7eacac-e3e1-4c7d-bb60-999045a99dd6",
+    "ticket": "9237e852-5e83-4940-9be0-6f1e4ec5711b",
+    "code": "IRS7SRDJZMF3"
+  },
+  {
+    "step": 12,
+    "utc": "2026-11-29T22:57:01.548825+00:00",
+    "result": "cancel submitted before slow payment",
+    "event": "0ab12ecb-a917-45de-8361-934047a0fc4b",
+    "slow_ticket": "2b667e73-a8df-4a39-b1c3-8fdc4aedad60",
+    "slow_code": "ALO4WIX1F1ES",
+    "fast_ticket": "01ed47d7-9f01-4544-bbec-0aab1fa4285d",
+    "fast_code": "C7ZZMQ6DRER1",
+    "cancel_elapsed_s": 3.380384260000028
+  },
+  {
+    "step": 13,
+    "utc": "2026-11-29T22:57:01.961320+00:00",
+    "result": "cancel propagated and direct edit rejected",
+    "edit_status": 409,
+    "propagation_s": 0.3997547349999877
+  },
+  {
+    "step": 14,
+    "utc": "2026-11-29T22:57:43.446813+00:00",
+    "result": "late result and direct check-in left cancellation intact",
+    "elapsed_s": 45.4101241190001
+  },
+  {
+    "step": 15,
+    "utc": "2026-11-29T22:57:47.829044+00:00",
+    "result": "concurrency verified",
+    "event": "ea093998-916d-42b1-8efc-54b5a3bb74f7",
+    "accepted": 5,
+    "sold_out": 25,
+    "panel_elapsed_s": 4.002812546999849
+  },
+  {
+    "step": 15,
+    "utc": "2026-11-29T22:57:51.963072+00:00",
+    "result": "concurrency verified",
+    "event": "7aba6213-e885-471d-aeb0-514244b74feb",
+    "accepted": 5,
+    "sold_out": 25,
+    "panel_elapsed_s": 3.721132047000083
+  },
+  {
+    "step": 16,
+    "utc": "2026-11-29T22:57:52.291764+00:00",
+    "result": "API negative cases"
+  },
+  {
+    "step": "X14",
+    "utc": "2026-11-29T22:57:53.079567+00:00",
+    "result": "web purchase checked in and visible as refunded",
+    "event": "d13b0171-78a4-45a7-a862-bd956f99790a",
+    "code": "Y3MTVQMNDA9H",
+    "ticket": "095e18c5-7a05-4bd9-ba1e-85ab4430547c"
+  },
+  {
+    "step": "X15",
+    "utc": "2026-11-29T22:57:54.056619+00:00",
+    "result": "partner purchase checked in and readable after refund",
+    "event": "ac7eacac-e3e1-4c7d-bb60-999045a99dd6",
+    "ticket": "9237e852-5e83-4940-9be0-6f1e4ec5711b",
+    "code": "IRS7SRDJZMF3"
+  },
+  {
+    "step": "X16",
+    "utc": "2026-11-29T22:58:01.667182+00:00",
+    "result": "one mixed-channel purchase and session-based ticket ownership",
+    "event": "5a760e00-fe39-416c-9c24-4add5ec82be9",
+    "web_status": 409,
+    "api_status": 202,
+    "web_ticket": "095e18c5-7a05-4bd9-ba1e-85ab4430547c",
+    "partner_ticket_same_email": "ed13a7ed-1d81-410f-84ee-c509babb159e"
+  }
+]

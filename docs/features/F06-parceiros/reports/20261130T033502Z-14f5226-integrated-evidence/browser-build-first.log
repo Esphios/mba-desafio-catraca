@@ -1,0 +1,65 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 947B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for mcr.microsoft.com/playwright/python:v1.65.2-noble@sha256:38dd67fc654b56b3cba611e4c8eb71cd33750e1cd29eea2a5dc00b484817a75f
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 76B 0.0s done
+#4 DONE 0.3s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [browser 1/2] FROM mcr.microsoft.com/playwright/python:v1.65.2-noble@sha256:38dd67fc654b56b3cba611e4c8eb71cd33750e1cd29eea2a5dc00b484817a75f
+#6 resolve mcr.microsoft.com/playwright/python:v1.65.2-noble@sha256:38dd67fc654b56b3cba611e4c8eb71cd33750e1cd29eea2a5dc00b484817a75f 0.1s done
+#6 DONE 0.1s
+
+#7 [base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 387.77kB 0.1s done
+#5 DONE 0.1s
+
+#8 [base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#8 CACHED
+
+#9 [base 5/7] COPY app/ ./app/
+#9 CACHED
+
+#10 [base 6/7] COPY pyproject.toml ./
+#10 CACHED
+
+#11 [base 7/7] WORKDIR /srv/catraca/app
+#11 CACHED
+
+#12 [base 2/7] WORKDIR /srv/catraca
+#12 CACHED
+
+#13 [base 3/7] COPY requirements.lock ./
+#13 CACHED
+
+#14 [browser 2/2] COPY --from=base /usr/local/lib/python3.12/site-packages /opt/catraca-browser
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:ab32a1a7a81a0643885337a78c20de09303fb2d52e4e2c748ed968727188003f done
+#15 exporting config sha256:c367a61ddf2f112c5999484344c94d73f1fcbf5ca9fa2afb5a133eeb121f07ff done
+#15 exporting attestation manifest sha256:1d4d76312c12f77f93c2a978d00b7f0e9bd7981f7cce1afaf48351a46366fce4 0.0s done
+#15 exporting manifest list sha256:672642a6e3f982662c34305467eb8016112b5c066ad5a224482473d0c5189b7a
+#15 exporting manifest list sha256:672642a6e3f982662c34305467eb8016112b5c066ad5a224482473d0c5189b7a 0.0s done
+#15 naming to docker.io/library/catraca-w6-f06-eval-browser:latest done
+#15 unpacking to docker.io/library/catraca-w6-f06-eval-browser:latest 0.0s done
+#15 DONE 0.2s
+exit=

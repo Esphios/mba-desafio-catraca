@@ -1,0 +1,194 @@
+ Network catraca-w6-f06-eval_default Creating 
+ Volume catraca-w6-f06-eval_db_data Creating 
+ Network catraca-w6-f06-eval_default Creating 
+ Volume catraca-w6-f06-eval_db_data Creating 
+ Volume catraca-w6-f06-eval_db_data Created 
+ Volume catraca-w6-f06-eval_db_data Created 
+ Network catraca-w6-f06-eval_default Created 
+ Network catraca-w6-f06-eval_default Created 
+ Container catraca-w6-f06-eval-db-1 Creating 
+ Container catraca-w6-f06-eval-db-1 Created 
+ Container catraca-w6-f06-eval-db-1 Starting 
+ Container catraca-w6-f06-eval-db-1 Started 
+ Container catraca-w6-f06-eval-db-1 Waiting 
+ Container catraca-w6-f06-eval-db-1 Healthy 
+ Image catraca-w6-f06-eval-bootstrap Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 576B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 76B 0.0s done
+#4 DONE 0.1s
+
+#5 [base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 6.58kB 0.0s done
+#6 DONE 0.0s
+
+#7 [base 5/7] COPY app/ ./app/
+#7 CACHED
+
+#8 [base 6/7] COPY pyproject.toml ./
+#8 CACHED
+
+#9 [base 2/7] WORKDIR /srv/catraca
+#9 CACHED
+
+#10 [base 3/7] COPY requirements.lock ./
+#10 CACHED
+
+#11 [base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#11 CACHED
+
+#12 [base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:daeaa2728a82c2dc1d29e7f43a80579fd45a361645a61b9614f5783e04e70ff9 0.0s done
+#13 exporting config sha256:a9e485ac6c662c95929b9ba4441895b91779f54a2c4a8edba4b2a86b2de744e3 0.0s done
+#13 exporting attestation manifest sha256:0976e74e681bf0ca509218aabf32699b82699884a323f6f6d13b004eb800a772 0.0s done
+#13 exporting manifest list sha256:a1284dcb69c6b02de1a9498a74f96a81d7a7edd7f376f0410a6f1b8b7ce545a1
+#13 exporting manifest list sha256:a1284dcb69c6b02de1a9498a74f96a81d7a7edd7f376f0410a6f1b8b7ce545a1 0.0s done
+#13 naming to docker.io/library/catraca-w6-f06-eval-bootstrap:latest done
+#13 unpacking to docker.io/library/catraca-w6-f06-eval-bootstrap:latest 0.0s done
+#13 DONE 0.3s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-w6-f06-eval-bootstrap Built 
+ Container catraca-w6-f06-eval-bootstrap-1 Creating 
+ Container catraca-w6-f06-eval-bootstrap-1 Created 
+Attaching to bootstrap-1
+ Container catraca-w6-f06-eval-bootstrap-1 Starting 
+ Container catraca-w6-f06-eval-bootstrap-1 Started 
+bootstrap-1  | Operations to perform:
+bootstrap-1  |   Apply all migrations: accounts, auth, contenttypes, coredata, sessions
+bootstrap-1  | Running migrations:
+bootstrap-1  |   Applying contenttypes.0001_initial... OK
+bootstrap-1  |   Applying contenttypes.0002_remove_content_type_name... OK
+bootstrap-1  |   Applying auth.0001_initial... OK
+bootstrap-1  |   Applying auth.0002_alter_permission_name_max_length... OK
+bootstrap-1  |   Applying auth.0003_alter_user_email_max_length... OK
+bootstrap-1  |   Applying auth.0004_alter_user_username_opts... OK
+bootstrap-1  |   Applying auth.0005_alter_user_last_login_null... OK
+bootstrap-1  |   Applying auth.0006_require_contenttypes_0002... OK
+bootstrap-1  |   Applying auth.0007_alter_validators_add_error_messages... OK
+bootstrap-1  |   Applying auth.0008_alter_user_username_max_length... OK
+bootstrap-1  |   Applying auth.0009_alter_user_last_name_max_length... OK
+bootstrap-1  |   Applying auth.0010_alter_group_name_max_length... OK
+bootstrap-1  |   Applying auth.0011_update_proxy_permissions... OK
+bootstrap-1  |   Applying auth.0012_alter_user_first_name_max_length... OK
+bootstrap-1  |   Applying accounts.0001_initial... OK
+bootstrap-1  |   Applying accounts.0002_enforce_canonical_email... OK
+bootstrap-1  |   Applying accounts.0003_normalize_legacy_emails... OK
+bootstrap-1  |   Applying coredata.0001_initial... OK
+bootstrap-1  |   Applying sessions.0001_initial... OK
+bootstrap-1  | Seed ready: 3 identities (3 created).
+bootstrap-1  | Runtime database role ready with DML-only grants.
+
+[Kbootstrap-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container catraca-w6-f06-eval-bootstrap-1 Stopping 
+ Container catraca-w6-f06-eval-bootstrap-1 Stopped 
+ Image catraca-w6-f06-eval-web Building 
+ Image catraca-w6-f06-eval-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.03kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 947B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 0.1s
+
+#4 [web internal] load .dockerignore
+#4 transferring context: 76B done
+#4 DONE 0.0s
+
+#5 [worker internal] load build context
+#5 DONE 0.0s
+
+#6 [worker base 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.1s done
+#6 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.1s done
+#6 DONE 0.1s
+
+#5 [web internal] load build context
+#5 transferring context: 6.58kB 0.0s done
+#5 DONE 0.0s
+
+#7 [worker base 2/7] WORKDIR /srv/catraca
+#7 CACHED
+
+#8 [worker base 4/7] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#8 CACHED
+
+#9 [worker base 5/7] COPY app/ ./app/
+#9 CACHED
+
+#10 [worker base 6/7] COPY pyproject.toml ./
+#10 CACHED
+
+#11 [worker base 3/7] COPY requirements.lock ./
+#11 CACHED
+
+#12 [worker base 7/7] WORKDIR /srv/catraca/app
+#12 CACHED
+
+#13 [web] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:a726dd23034427b0b9db51f5ca155b355caabb7352bccc1d5c4906321cdb7bf8 0.1s done
+#13 exporting config sha256:cff7a57f952857203c23a88034c36da541b7823efeadf1d7f2ea712e7765d2be
+#13 exporting config sha256:cff7a57f952857203c23a88034c36da541b7823efeadf1d7f2ea712e7765d2be 0.1s done
+#13 exporting attestation manifest sha256:357fc354a94f6e0b80fff8c64abffff6af0f905b04ce87b3c9fda793d5d88a77 0.0s done
+#13 exporting manifest list sha256:71cee1c9ec242048ed3e22416bb80ca5f9905aabd9d2bd15ef0ab51d7856831a 0.0s done
+#13 naming to docker.io/library/catraca-w6-f06-eval-web:latest
+#13 naming to docker.io/library/catraca-w6-f06-eval-web:latest done
+#13 unpacking to docker.io/library/catraca-w6-f06-eval-web:latest 0.0s done
+#13 DONE 0.4s
+
+#14 [worker] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:8c6290f84562bf244078a36f68ba7e9387ddf05a2dee4a147ca44f2aba954f0f 0.1s done
+#14 exporting config sha256:061da5cbb8ccf856c75cbd36946629b4fdb9be5229fac2115817039a63b34c04 0.1s done
+#14 exporting attestation manifest sha256:9d39894344185e4a0e6d27bbad89a1893558e7e6e30a26d4d2a1b91cb388e76c 0.0s done
+#14 exporting manifest list sha256:d87e41202831d51f090052fef32d7ef250552337f87d28b479b7a2b3fe774549 0.0s done
+#14 naming to docker.io/library/catraca-w6-f06-eval-worker:latest done
+#14 unpacking to docker.io/library/catraca-w6-f06-eval-worker:latest 0.0s done
+#14 DONE 0.5s
+
+#15 [web] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [worker] resolving provenance for metadata file
+#16 DONE 0.0s
+ Image catraca-w6-f06-eval-worker Built 
+ Image catraca-w6-f06-eval-web Built 
+ Container catraca-w6-f06-eval-worker-1 Creating 
+ Container catraca-w6-f06-eval-web-1 Creating 
+ Container catraca-w6-f06-eval-web-1 Created 
+ Container catraca-w6-f06-eval-worker-1 Created 
+ Container catraca-w6-f06-eval-worker-1 Starting 
+ Container catraca-w6-f06-eval-web-1 Starting 
+ Container catraca-w6-f06-eval-worker-1 Started 
+ Container catraca-w6-f06-eval-web-1 Started 
+ Container catraca-w6-f06-eval-web-1 Waiting 
+ Container catraca-w6-f06-eval-worker-1 Waiting 
+ Container catraca-w6-f06-eval-web-1 Healthy 
+ Container catraca-w6-f06-eval-worker-1 Healthy 
+Catraca ready at http://127.0.0.1:18106 (project catraca-w6-f06-eval).
+exit=

@@ -1,0 +1,384 @@
+import datetime as dt
+import http.client as http
+import http.cookiejar
+import io
+import json
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from threading import Barrier
+from uuid import uuid4
+
+import django
+from accounts.access import require_organizer
+from catalog import services as catalog
+from coredata.models import Event, PaymentJob, Ticket
+from django.conf import settings
+from django.core.wsgi import get_wsgi_application
+from django.db import connection
+from jsonschema import Draft202012Validator
+from ledger import services as ledger
+from tests.fixtures import fixture_factory
+
+KEY = settings.CAT_PARTNER_KEY
+CARD = '[REDACTED_CARD_0001]'
+BUY = {'buyerEmail': ' Buyer@Example.test ', 'cardNumber': CARD}
+NONCE = uuid4().hex[:8]
+BASE = '/api/partner'
+EVENTS = '/events'
+PURCHASE = '/events/{eventId}/purchases'
+TICKET = '/tickets/{ticketId}'
+ORIGIN = 'http://127.0.0.1:8000'
+SCHEMA = json.loads(Path('/tmp/f06-openapi.json').read_text())['paths']
+FORMATS = Draft202012Validator.FORMAT_CHECKER
+MISSING = str(uuid4())
+DEFAULT = object()
+
+
+def emit(item, observation, **fields):
+    print(json.dumps({'item': item, 'observation': observation, **fields}), flush=True)
+
+
+def verify_schema(path, method, status, body):
+    contract = SCHEMA[BASE + path][method.lower()]['responses'][str(status)]
+    schema = contract['content']['application/json']['schema']
+    Draft202012Validator(schema, format_checker=FORMATS).validate(body)
+
+
+def request(path, method='GET', body=None, key=DEFAULT, timeout=5):
+    headers = {'Connection': 'close'}
+    if key is DEFAULT:
+        key = KEY
+    if key is not None:
+        headers['X-Api-Key'] = key
+    if body is not None:
+        headers['Content-Type'] = 'application/json'
+        if not isinstance(body, bytes):
+            body = json.dumps(body).encode()
+    client = http.HTTPConnection('127.0.0.1', 8000, timeout=timeout)
+    try:
+        client.request(method, BASE + path, body=body, headers=headers)
+        response = client.getresponse()
+        assert response.getheader('Location') is None, (method, path, response.status)
+        assert response.getheader('Content-Type') == 'application/json', (method, path, response.status)
+        return response.status, json.loads(response.read())
+    finally:
+        client.close()
+
+
+def catalog_rows():
+    status, body = request(EVENTS)
+    assert status == 200
+    verify_schema(EVENTS, 'GET', status, body)
+    return {row['id']: row for row in body}
+
+
+def assert_error(item, label, expected, code, route, method='GET', body=None, key=DEFAULT):
+    status, payload = request(route, method, body, key)
+    emit(item, label, method=method, status=status, response=payload)
+    assert (status, payload) == (expected, {'error': code})
+
+
+def create(label, capacity=5, status=Event.Status.PUBLISHED):
+    return fixture_factory('event', owner=owner, name=f'F06-{label}-{NONCE}',
+                           capacity=capacity, status=status)
+
+
+def buy(event_id, buyer=BUY):
+    return request(f'/events/{event_id}/purchases', 'POST', buyer)
+
+
+def accepted(body):
+    verify_schema(PURCHASE, 'POST', 202, body)
+    return body
+
+
+def ticket_projection(row):
+    return {'ticketId': str(row.pk), 'eventId': str(row.event_id), 'status': row.status,
+            'code': row.code, 'checkedIn': row.checked_in_at is not None}
+
+
+def inspect_ticket(ticket_id):
+    status, payload = request(f'/tickets/{ticket_id}')
+    assert status == 200
+    verify_schema(TICKET, 'GET', status, payload)
+    return payload
+
+
+def wait_confirmed(ids, expected_event, started, seconds):
+    deadline = started + seconds
+    outstanding = set(ids)
+    evidence = {}
+    while outstanding and time.monotonic() < deadline:
+        for ticket_id in list(outstanding):
+            observed = inspect_ticket(ticket_id)
+            assert observed['eventId'] == str(expected_event)
+            assert observed['status'] in ('pending', 'confirmed')
+            if observed['status'] == 'confirmed':
+                evidence[ticket_id] = observed | {'observed_s': round(time.monotonic() - started, 3)}
+                outstanding.remove(ticket_id)
+        if outstanding:
+            time.sleep(0.1)
+    assert not outstanding and time.monotonic() <= deadline, (len(outstanding), seconds)
+    return evidence
+
+
+def burst(event, attempts, slots, concurrent_web=None):
+    count = attempts + int(concurrent_web is not None)
+    barrier = Barrier(count, timeout=8)
+    def one(i):
+        barrier.wait()
+        start = time.monotonic()
+        return start, buy(event.pk, BUY | {'buyerEmail': f'[REDACTED_EMAIL]'})
+    with ThreadPoolExecutor(max_workers=count) as pool:
+        posts = [pool.submit(one, i) for i in range(attempts)]
+        web = pool.submit(concurrent_web, barrier) if concurrent_web is not None else None
+        results = [future.result() for future in posts]
+        if web is not None:
+            assert web.result() == (302, '/meus-ingressos/')
+    counts = Counter(status for _, (status, _) in results)
+    assert counts == {202: slots, 409: attempts - slots}, dict(counts)
+    by_id = {}
+    for _, (status, payload) in results:
+        if status == 409:
+            assert payload == {'error': 'sold_out'}
+        else:
+            accepted(payload)
+            assert payload['ticketId'] not in by_id
+            by_id[payload['ticketId']] = payload['code']
+    assert len(set(by_id.values())) == slots
+    assert catalog_rows()[str(event.pk)]['availableSeats'] == 0
+    return dict(counts), by_id, min(begin for begin, _ in results)
+
+
+class RejectRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args, **_kwargs):
+        return None
+
+
+def web_probe(event):
+    client = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), RejectRedirect())
+    pattern = rb'name="csrfmiddlewaretoken" value="([^"]+)"'
+    def token(page):
+        with client.open(ORIGIN + page, timeout=5) as reply:
+            match = re.search(pattern, reply.read())
+        assert match, page
+        return match.group(1).decode()
+    def post(page, fields):
+        body = urllib.parse.urlencode(fields).encode()
+        try:
+            response = client.open(ORIGIN + page, data=body, timeout=8)
+        except urllib.error.HTTPError as exc:
+            response = exc
+        with response:
+            return response.status, response.headers.get('Location')
+    sign_in = '/conta/entrar/'
+    assert post(sign_in, {'email': '[REDACTED_EMAIL]', 'password': '[REDACTED_PASSWORD]',
+                          'csrfmiddlewaretoken': token(sign_in)})[0] == 302
+    page = f'/eventos/{event.pk}/'
+    with client.open(ORIGIN + page, timeout=5) as reply:
+        rendered = reply.read()
+    card_form = re.search(rb'<form [^>]*action="([^"]+)"[^>]*>(?:(?!</form>).)*name="card_number"',
+                          rendered, re.S)
+    assert card_form, 'participant purchase form missing'
+    csrf = re.search(pattern, card_form.group()).group(1).decode()
+    purchase_path = urllib.parse.urljoin(page, card_form.group(1).decode())
+    def submit(barrier):
+        barrier.wait()
+        return post(purchase_path, {'csrfmiddlewaretoken': csrf, 'card_number': CARD})
+    return submit
+
+
+def run():
+    global owner
+    owner = fixture_factory('organizer')
+    participant = fixture_factory('participant')
+    available = create('available', capacity=3)
+    draft = create('draft', status=Event.Status.DRAFT)
+    cancelled = create('cancelled', status=Event.Status.CANCELLED)
+    sold = create('sold-out', capacity=1)
+    ledger.reserve(sold.pk, ledger.PartnerBuyer('[REDACTED_EMAIL]'), CARD)
+    listing = catalog_rows()
+    assert str(draft.pk) not in listing and str(cancelled.pk) not in listing
+    assert listing[str(available.pk)]['availableSeats'] == 3
+    assert listing[str(sold.pk)]['availableSeats'] == 0
+    emit('A21', 'GET 200, each item Draft202012 + OpenAPI FormatChecker (uuid, date-time, limits, fields)',
+         published=listing[str(available.pk)], sold_out=listing[str(sold.pk)],
+         draft_absent=str(draft.pk), cancelled_absent=str(cancelled.pk), validated_rows=len(listing))
+
+    before = (Ticket.objects.count(), PaymentJob.objects.count())
+    cases = (
+        ('missing key on invalid JSON and missing event', MISSING, b'{', None, 401, 'unauthorized'),
+        ('wrong key on invalid JSON and sold-out event', sold.pk, b'{', KEY + '-wrong', 401, 'unauthorized'),
+        ('invalid JSON and missing event', MISSING, b'{', DEFAULT, 422, 'invalid_request'),
+        ('invalid JSON and sold-out event', sold.pk, b'{', DEFAULT, 422, 'invalid_request'),
+        ('valid payload and draft event', draft.pk, BUY, DEFAULT, 404, 'event_not_available'),
+        ('valid payload and cancelled event', cancelled.pk, BUY, DEFAULT, 404, 'event_not_available'),
+        ('valid payload and missing event', MISSING, BUY, DEFAULT, 404, 'event_not_available'),
+        ('valid payload and sold-out event', sold.pk, BUY, DEFAULT, 409, 'sold_out'),
+    )
+    for label, event_id, body, auth, status, error in cases:
+        assert_error('A22', label, status, error, f'/events/{event_id}/purchases', 'POST', body, auth)
+    after_errors = (Ticket.objects.count(), PaymentJob.objects.count())
+    assert before == after_errors
+    status, payload = buy(available.pk)
+    assert status == 202
+    partner = accepted(payload)
+    after_valid = (Ticket.objects.count(), PaymentJob.objects.count())
+    assert after_valid == tuple(n + 1 for n in before)
+    emit('A22', 'valid purchase and no effects from errors', status=status, response=partner,
+         before=before, after_errors=after_errors, after_valid=after_valid)
+
+    web = ledger.reserve(available.pk, ledger.WebBuyer(participant.pk, participant.email), CARD)
+    for channel, ticket_id in [('web fixture via ledger', web.id), ('partner HTTP', partner['ticketId'])]:
+        projection = inspect_ticket(ticket_id)
+        row = Ticket.objects.get(pk=ticket_id)
+        assert projection == ticket_projection(row)
+        emit('A23', channel, status=200, response=projection)
+    for ticket_id in (MISSING, 'not-a-uuid'):
+        assert_error('A23', f'ticket {ticket_id}', 404, 'ticket_not_found', f'/tickets/{ticket_id}')
+    before_auth = (Ticket.objects.count(), PaymentJob.objects.count())
+    for label, auth in [('missing key', None), ('wrong key', KEY + '-wrong')]:
+        for route, method, body in [
+            (EVENTS, 'GET', None), (f'/events/{available.pk}/purchases', 'POST', b'{'),
+            (f'/tickets/{web.id}', 'GET', None),
+        ]:
+            assert_error('A23', f'{label} on {method} {route}', 401, 'unauthorized', route, method, body, auth)
+    assert before_auth == (Ticket.objects.count(), PaymentJob.objects.count())
+
+    for round_no in range(1, 3):
+        event = create(f'A24-{round_no}')
+        other = create(f'A24-background-web-{round_no}', capacity=1)
+        web_post = web_probe(other)
+        assert catalog_rows()[str(event.pk)]['availableSeats'] == 5
+        counts, ids, started = burst(event, 30, 5, web_post)
+        seen = wait_confirmed(ids, event.pk, started, 10)
+        assert all(payload['code'] == ids[ticket_id] for ticket_id, payload in seen.items())
+        assert Ticket.objects.filter(event=event, status=Ticket.Status.CONFIRMED).count() == 5
+        assert PaymentJob.objects.filter(ticket__event=event).count() == 5
+        assert Ticket.objects.filter(event=other, channel=Ticket.Channel.WEB).count() == 1
+        emit('A24', '30 independent HTTP connections released together; one real web POST on a separate event',
+             round=round_no, event=str(event.pk), background_web_event=str(other.pk), counts=counts,
+             price_cents=event.price_cents, capacity=event.capacity, available=0, confirmed=seen)
+
+    event = create('X09', capacity=2, status=Event.Status.DRAFT)
+    actor = require_organizer(owner)
+    identifier = str(event.pk)
+    assert identifier not in catalog_rows()
+    emit('X09', 'GET 200 before publish, draft absent', event=identifier)
+    published = catalog.publish_event(actor, event.pk)
+    projected = catalog_rows()[identifier]
+    assert (projected['priceCents'], projected['availableSeats']) == (1000, 2)
+    emit('X09', 'GET 200 after publish', response=projected)
+    status, bought = buy(event.pk)
+    assert status == 202
+    accepted(bought)
+    assert catalog_rows()[identifier]['availableSeats'] == 1
+    catalog.edit_event(actor, event.pk, catalog.EventEdit('F06 edited', event.venue,
+                        published.starts_at + dt.timedelta(hours=1), 4, 2500))
+    projected = catalog_rows()[identifier]
+    assert (projected['priceCents'], projected['availableSeats'], projected['name']) == (2500, 3, 'F06 edited')
+    historical_price = Ticket.objects.get(pk=bought['ticketId']).price_cents
+    assert historical_price == 1000
+    emit('X09', 'GET 200 after provider edit', response=projected, historical_price_cents=historical_price)
+    Event.objects.filter(pk=event.pk).update(status=Event.Status.CANCELLED)
+    assert identifier not in catalog_rows()
+    emit('X09', 'GET 200 after cancelled status fixture, event absent', event=identifier)
+
+    event = create('X10', capacity=3)
+    web = ledger.reserve(event.pk, ledger.WebBuyer(participant.pk, participant.email), CARD)
+    assert catalog_rows()[str(event.pk)]['availableSeats'] == 2
+    counts, acceptances, started = burst(event, 6, 2)
+    ids = acceptances | {str(web.id): web.code}
+    seen = wait_confirmed(ids, event.pk, started, 10)
+    ledger_rows = {str(row.pk): ticket_projection(row) for row in Ticket.objects.filter(event=event)}
+    ledger_jobs = list(PaymentJob.objects.filter(ticket__event=event).values_list('ticket_id', flat=True))
+    assert set(map(str, ledger_jobs)) == set(ledger_rows) == set(ids)
+    assert {value['code'] for value in ledger_rows.values()} == set(ids.values())
+    assert len(ids) == len(set(ids.values())) == 3
+    assert all(ledger_rows[ticket_id] == {k:v for k,v in payload.items() if k != 'observed_s'}
+               for ticket_id, payload in seen.items())
+    emit('X10', '6 HTTP requests released together, web fixture shares ledger and API query',
+         event=str(event.pk), responses=counts, available=0, web_ticket=str(web.id),
+         api=seen, ledger=ledger_rows, jobs=list(map(str, ledger_jobs)))
+
+    a34 = create('A34', capacity=10)
+    emit('A34', 'isolated fixture IDs for wire probe', available=str(a34.pk), sold_out=str(sold.pk))
+    run_wsgi(a34.pk, sold.pk)
+
+
+class Measure(io.BytesIO):
+    def __init__(self, payload):
+        super().__init__(payload)
+        self.calls = []
+
+    def read(self, size=-1):
+        data = super().read(size)
+        self.calls.append((size, len(data)))
+        return data
+
+
+def run_wsgi(available, sold):
+    app = get_wsgi_application()
+    valid = json.dumps(BUY, separators=(',', ':')).encode()
+    at_limit = valid.ljust(16384, b' ')
+    oversized = at_limit + b' '
+    before = (Ticket.objects.count(), PaymentJob.objects.count())
+
+    def measure(label, event, payload, key, expected_status, expected_read, terminated=False, guard=False):
+        stream = Measure(payload)
+        env = {'wsgi.input': stream, 'REQUEST_METHOD': 'POST', 'SERVER_NAME': 'localhost',
+               'SERVER_PORT': '8000', 'SERVER_PROTOCOL': 'HTTP/1.1', 'wsgi.url_scheme': 'http',
+               'PATH_INFO': f'/api/partner/events/{event}/purchases',
+               'CONTENT_TYPE': 'multipart/form-data; boundary=withheld' if guard else 'application/json'}
+        if terminated:
+            env['wsgi.input_terminated'] = True
+        else:
+            env['CONTENT_LENGTH'] = str(len(payload))
+        if key is not None:
+            env['HTTP_X_API_KEY'] = key
+        status, headers = [], []
+        def response(value, fields):
+            status.append(int(value.split()[0]))
+            headers.extend(fields)
+        result = app(env, response)
+        try:
+            content = json.loads(b''.join(result))
+        finally:
+            result.close()
+        assert expected_status == status[0]
+        assert dict(headers).get('Content-Type') == 'application/json'
+        assert dict(headers).get('Location') is None
+        assert stream.tell() == expected_read
+        assert len(stream.calls) == (1 if expected_read else 0)
+        reasons = {401: 'unauthorized', 404: 'event_not_available', 409: 'sold_out', 422: 'invalid_request'}
+        assert content == {'error': reasons[expected_status]}
+        emit('A34', label, framing='terminated' if terminated else 'content-length',
+             payload_bytes=len(payload), stream_read_calls=stream.calls,
+             bytes_read=stream.tell(), status=status[0], response=content)
+
+    for label, key in [('missing key', None), ('wrong key', KEY + '-wrong'),
+                       ('duplicate converted to absent by Gunicorn', None)]:
+        measure(label, available, b'{sentinel', key, 401, 0, guard=True)
+    for terminated in (False, True):
+        for event, status in ((MISSING, 404), (sold, 409)):
+            measure('authenticated exact limit', event, at_limit, KEY, status, 16384, terminated)
+            measure('authenticated cap plus one', event, oversized, KEY, 422, 16385, terminated)
+        measure('authenticated stream over cap', MISSING, oversized.ljust(32768, b' '),
+                KEY, 422, 16385, terminated)
+    after = (Ticket.objects.count(), PaymentJob.objects.count())
+    assert after == before
+    emit('A34', 'counts unchanged for WSGI negative cases', before=before, after=after)
+
+
+with connection.cursor() as cursor:
+    cursor.execute('select version()')
+    emit('runtime', 'PostgreSQL connection', version=cursor.fetchone()[0], django=django.get_version(),
+         gateway_scale=settings.CAT_GATEWAY_SCALE)
+run()

@@ -1,0 +1,12 @@
+failure: AssertionError
+Traceback (most recent call last):
+  File "/review/scripts/browser_release_probe.py", line 315, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/review/scripts/browser_release_probe.py", line 314, in main
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--web',required=True);p.add_argument('--api',required=True);p.add_argument('--key',required=True);p.add_argument('--evidence',required=True,help='New empty output path (must not exist)');p.add_argument('--integrated',action='store_true');p.add_argument('--verify-seeds',action='store_true');run(p.parse_args())
+                                                                                                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^
+  File "/review/scripts/browser_release_probe.py", line 306, in run
+    raise RuntimeError(f'Flow failed after step {last_step}: {type(exc).__name__}') from None
+RuntimeError: Flow failed after step 1: AssertionError
+exit=1

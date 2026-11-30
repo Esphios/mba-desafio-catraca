@@ -1,0 +1,13 @@
+[
+  {
+    "step": "failure",
+    "utc": "2026-11-29T22:55:14.917380+00:00",
+    "result": "AssertionError",
+    "after_step": 1,
+    "probe_lines": [
+      145,
+      74,
+      71
+    ]
+  }
+]

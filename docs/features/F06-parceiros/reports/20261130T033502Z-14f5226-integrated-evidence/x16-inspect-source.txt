@@ -1,0 +1,64 @@
+import json
+import os
+import urllib.request
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+origin = 'http://127.0.0.1:8000'
+evidence = Path('/evidence')
+observations = json.loads((evidence / 'browser-loopback/observations.json').read_text())
+mixed = next(row for row in observations if row['step'] == 'X16')
+recorded_web = next(row for row in observations if row['step'] == 'X14')
+headers = {'X-Api-Key': os.environ['F06_DEMO_KEY']}
+
+
+def read(path):
+    with urllib.request.urlopen(urllib.request.Request(origin + '/api/partner' + path, headers=headers), timeout=5) as reply:
+        assert reply.status == 200
+        return json.load(reply)
+
+
+listing = {item['id']: item for item in read('/events')}
+mixed_event = listing[mixed['event']]
+nonce = mixed_event['name'].removeprefix('X16-')
+partner = read('/tickets/' + mixed['partner_ticket_same_email'])
+web = read('/tickets/' + mixed['web_ticket'])
+isolated_event = listing[partner['eventId']]
+assert mixed_event['name'] == 'X16-' + nonce
+assert isolated_event['name'] == 'X16-isolation-' + nonce
+assert mixed_event['availableSeats'] == isolated_event['availableSeats'] == 0
+assert (mixed['web_status'], mixed['api_status']) == (409, 202)
+assert partner['status'] == 'confirmed'
+assert web == {'ticketId': recorded_web['ticket'], 'eventId': recorded_web['event'],
+               'code': recorded_web['code'], 'status': 'refunded', 'checkedIn': True}
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch()
+    page = browser.new_page()
+    page.goto(origin + '/conta/entrar/')
+    page.get_by_label('E-mail', exact=True).fill(f'person-{nonce}@example.test')
+    page.get_by_label('Senha', exact=True).fill(os.environ['F06_SYNTHETIC_PARTICIPANT_PASSWORD'])
+    page.get_by_role('button', name='Entrar', exact=True).click()
+    expect(page.get_by_role('button', name='Sair', exact=True)).to_be_visible()
+    page.goto(origin + '/meus-ingressos/')
+    expect(page.get_by_text(web['code'], exact=True)).to_be_visible()
+    assert page.get_by_text(partner['code'], exact=True).count() == 0
+    assert page.get_by_text(isolated_event['name'], exact=True).count() == 0
+    assert page.locator(f'[data-ticket-id="{partner["ticketId"]}"]').count() == 0
+    page.screenshot(path=str(evidence / 'x16-tickets-isolation.png'), full_page=True)
+    page.goto(origin + '/eventos/' + mixed['event'] + '/')
+    expect(page.get_by_test_id('sold-out')).to_have_text('Ingressos esgotados')
+    page.screenshot(path=str(evidence / 'x16-mixed-sold-out.png'), full_page=True)
+    browser.close()
+
+print(json.dumps({
+    'mixed': mixed,
+    'mixed_event_availability': mixed_event['availableSeats'],
+    'mixed_event_ui': 'Ingressos esgotados',
+    'original_web_ticket_visible_in_account': True,
+    'original_web_ticket_api': web,
+    'same_email_partner_ticket_api': partner,
+    'same_email_partner_ticket_visible_in_account': False,
+    'actions': 'HTTP GET and Chromium sign-in + navigation, no direct database access',
+}, ensure_ascii=False))

@@ -1,0 +1,45 @@
+project=catraca-w6-f06-eval command=bash bin/down
+ Container catraca-w6-f06-eval-web-1 Stopping 
+ Container catraca-w6-f06-eval-worker-1 Stopping 
+ Container catraca-w6-f06-eval-worker-1 Stopped 
+ Container catraca-w6-f06-eval-worker-1 Removing 
+ Container catraca-w6-f06-eval-worker-1 Removed 
+ Container catraca-w6-f06-eval-web-1 Stopped 
+ Container catraca-w6-f06-eval-web-1 Removing 
+ Container catraca-w6-f06-eval-web-1 Removed 
+ Container catraca-w6-f06-eval-bootstrap-1 Stopping 
+ Container catraca-w6-f06-eval-bootstrap-1 Stopped 
+ Container catraca-w6-f06-eval-bootstrap-1 Removing 
+ Container catraca-w6-f06-eval-bootstrap-1 Removed 
+ Container catraca-w6-f06-eval-db-1 Stopping 
+ Container catraca-w6-f06-eval-db-1 Stopped 
+ Container catraca-w6-f06-eval-db-1 Removing 
+ Container catraca-w6-f06-eval-db-1 Removed 
+ Network catraca-w6-f06-eval_default Removing 
+ Network catraca-w6-f06-eval_default Removed 
+Catraca project catraca-w6-f06-eval stopped; data volume preserved.
+containers_remaining=0
+preserved_volume=catraca-w6-f06-eval_db_data
+project=catraca-w6-f06-fixtures command=bash bin/down
+ Container catraca-w6-f06-fixtures-web-1 Stopping 
+ Container catraca-w6-f06-fixtures-worker-1 Stopping 
+ Container catraca-w6-f06-fixtures-worker-1 Stopped 
+ Container catraca-w6-f06-fixtures-worker-1 Removing 
+ Container catraca-w6-f06-fixtures-worker-1 Removed 
+ Container catraca-w6-f06-fixtures-web-1 Stopped 
+ Container catraca-w6-f06-fixtures-web-1 Removing 
+ Container catraca-w6-f06-fixtures-web-1 Removed 
+ Container catraca-w6-f06-fixtures-bootstrap-1 Stopping 
+ Container catraca-w6-f06-fixtures-bootstrap-1 Stopped 
+ Container catraca-w6-f06-fixtures-bootstrap-1 Removing 
+ Container catraca-w6-f06-fixtures-bootstrap-1 Removed 
+ Container catraca-w6-f06-fixtures-db-1 Stopping 
+ Container catraca-w6-f06-fixtures-db-1 Stopped 
+ Container catraca-w6-f06-fixtures-db-1 Removing 
+ Container catraca-w6-f06-fixtures-db-1 Removed 
+ Network catraca-w6-f06-fixtures_default Removing 
+ Network catraca-w6-f06-fixtures_default Removed 
+Catraca project catraca-w6-f06-fixtures stopped; data volume preserved.
+containers_remaining=0
+preserved_volume=catraca-w6-f06-fixtures_db_data
+exit=0
