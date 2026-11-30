@@ -64,9 +64,43 @@ e-mail canônico e preserva contas que não pertencem a ela.
 - [Proposal](proposal.md), [Design/HLD](design.md), [Matriz](requirements-matrix.md) e [Tasks](tasks.md).
 - [PRD](docs/prd/PRD.md), [ADRs](docs/architecture/adrs/README.md), [interfaces](docs/interfaces/internal.md), [OpenAPI](docs/interfaces/partner.openapi.json) e [contrato web](docs/interfaces/web.md).
 - [Manifesto de versões W0](docs/architecture/version-manifest.md) e [guidelines](docs/engineering-guidelines.md).
-- Features, spec/plan/contract/reports em docs/features/.
 - [Gates](docs/validation/harness.md), [catálogo de testes](docs/validation/test-catalog.md), [fluxo de avaliação](docs/validation/evaluator-flow.md) e [release contract](docs/validation/release-contract.md).
 - [AGENTS](AGENTS.md), [skills](.agents/skills/README.md), [workflow](docs/agents/workflow.md) e [state](state/project-state.json).
+
+| Feature | Spec, plano, contrato e relatórios |
+| --- | --- |
+| F01 Fundação | [docs/features/F01-fundacao](docs/features/F01-fundacao/) |
+| F02 Identidade | [docs/features/F02-identidade](docs/features/F02-identidade/) |
+| F03 Eventos | [docs/features/F03-eventos](docs/features/F03-eventos/) |
+| F04 Transações | [docs/features/F04-transacoes](docs/features/F04-transacoes/) |
+| F05 Participante | [docs/features/F05-participante](docs/features/F05-participante/) |
+| F06 Parceiros | [docs/features/F06-parceiros](docs/features/F06-parceiros/) |
+| F07 Operação | [docs/features/F07-operacao](docs/features/F07-operacao/) |
+
+## Decisões
+
+- **Stack.** Django fornece sessões, formulários, templates e migrações em um
+  monólito modular. PostgreSQL oferece transações, bloqueios por linha e
+  constraints para as regras de ingressos. Docker Compose executa a aplicação,
+  o banco e o worker com as mesmas dependências no desenvolvimento e na avaliação.
+  [ADR-001](docs/architecture/adrs/ADR-001.md)
+- **Concorrência (R07).** As compras web e API passam pelo mesmo serviço. Dentro
+  da transação, o serviço bloqueia a linha do evento, reconta os ingressos
+  pendentes e confirmados e só reserva se houver vaga. Edição, liquidação,
+  check-in e cancelamento respeitam a mesma ordem de locks. As duas rodadas
+  de 30 compras do fluxo verificam o limite com requisições reais.
+  [ADR-002](docs/architecture/adrs/ADR-002.md)
+- **Gateway assíncrono.** A compra grava o ingresso pendente e o job com prazo
+  na mesma transação e responde sem aguardar o pagamento. Um worker separado
+  consulta jobs vencidos no PostgreSQL e revalida o estado sob o lock do evento
+  antes de aplicar o resultado. A fila persiste após reinícios, e uma resposta
+  tardia preserva os estados terminais.
+  [ADR-003](docs/architecture/adrs/ADR-003.md)
+- **Avaliação independente.** Cada avaliador recebeu o contrato e um SHA fixo
+  em uma sessão nova e um clone limpo. Executou os testes em um ambiente
+  isolado e registrou o veredito por item. O coordenador registrou os relatórios
+  no Git e atualizou o estado. A avaliação integrada de F06 e F07 teve novas sessões.
+  [Protocolo e evidências](docs/agents/workflow.md)
 
 ## Uso do produto
 

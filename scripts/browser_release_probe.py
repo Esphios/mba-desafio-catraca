@@ -118,8 +118,10 @@ def run(args):
 
     def form(page,name,cap,price,date):
         for label,value in [('Nome',name),('Início',date),('Local','Sala de teste'),('Lotação',str(cap)),('Preço',price)]:page.get_by_label(label,exact=True).fill(value)
-    future=(dt.datetime.now(ZoneInfo('America/Sao_Paulo'))+dt.timedelta(days=32)).replace(hour=19,minute=30,second=0,microsecond=0).strftime('%Y-%m-%dT%H:%M')
-    past=(dt.datetime.now(ZoneInfo('America/Sao_Paulo'))-dt.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M')
+    today = dt.datetime.now(ZoneInfo('America/Sao_Paulo'))
+    next_month = today.replace(day=28) + dt.timedelta(days=4)
+    future = next_month.replace(day=2, hour=19, minute=30, second=0, microsecond=0).strftime('%Y-%m-%dT%H:%M')
+    past = (today - dt.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M')
     def create(page,tag,cap,price,publish=False):
         name=f'{tag}-{nonce}';page.goto(web+'/gestao/eventos/novo/');form(page,name,cap,price,future);page.get_by_role('button',name='Criar evento',exact=True).click();expect(page.get_by_test_id('event-management')).to_be_visible();url=page.url
         eid=url.rstrip('/').split('/')[-1];assert eid and eid!='novo'
@@ -178,16 +180,28 @@ def run(args):
             confirmed_at=time.monotonic();assert confirmed_at<=start+5;expect(participant.get_by_text(name,exact=True)).to_be_visible();screenshot(participant,'05-ticket');panel(a,url,(1,0,0,1,'R$ 100,00',0));record(5,'web pending and confirmed, panel incremented',code=c1,confirmation_elapsed_s=confirmed_at-start)
             t2_at,t2=buy(e1,CARDS['slow_no']);assert catalog()[e1]['availableSeats']==0;record(6,'partner pending consumes last seat',ticket=t2['ticketId'],code=t2['code'],observed_elapsed_s=time.monotonic()-t2_at)
             assert http(f'/events/{e1}/purchases','POST',{'buyerEmail':'full@example.test','cardNumber':CARDS['fast_ok']})==(409,{'error':'sold_out'})
-            anonymous.goto(web+'/')
-            sold_card = anonymous.get_by_test_id('event-card').filter(has_text=name)
+            participant.goto(web+'/')
+            sold_card = participant.get_by_test_id('event-card').filter(has_text=name)
             expect(sold_card.get_by_text('Ingressos esgotados',exact=True)).to_be_visible()
             assert time.monotonic()<t2_at+30
-            record(7,'catalog sold out before slow decline',status=409,elapsed_s=time.monotonic()-t2_at)
+            record(7,'signed-in participant sees sold-out event before slow decline',status=409,elapsed_s=time.monotonic()-t2_at)
             wait_until(t2_at,45);assert ticket(t2['ticketId'])['status']=='declined' and catalog()[e1]['availableSeats']==1;decline_at=time.monotonic();t3_at,t3=buy(e1,CARDS['fast_ok']);wait_ticket(t3['ticketId'],'confirmed',t3_at+5);record(8,'decline freed seat',ticket=t3['ticketId'],code=t3['code'],decline_recheck_s=decline_at-t2_at,confirmation_elapsed_s=time.monotonic()-t3_at)
             a.goto(url);form(a,name,1,'100,00',future);a.get_by_role('button',name='Salvar',exact=True).click();assert catalog()[e1]['availableSeats']==0;a.goto(url);expect(a.get_by_label('Lotação',exact=True)).to_have_value('2');form(a,name,3,'150,00',future);a.get_by_role('button',name='Salvar',exact=True).click();assert catalog()[e1]['priceCents']==15000 and catalog()[e1]['availableSeats']==1;t4_at,t4=buy(e1,CARDS['fast_ok']);wait_ticket(t4['ticketId'],'confirmed',t4_at+5);panel(a,url,(3,0,0,0,'R$ 350,00',0));screenshot(a,'09-panel');record(9,'historical revenue correct',ticket=t4['ticketId'],code=t4['code'],revenue_cents=35000)
             admission(a,url,c1,'Entrada liberada');admission(a,url,c1,'Ingresso já utilizado');admission(a,url,t2['code'],'Ingresso não confirmado');admission(a,url,'ZZZZZZZZ','Ingresso inválido para este evento');panel(a,url,(3,0,1,0,'R$ 350,00',0));record(10,'check-in cases')
-            b.goto(web+'/gestao/eventos/');assert b.get_by_text(name,exact=True).count()==0;denied(b,url,name);denied(seed_p,url,name);denied(anonymous,url,name);_,e2,url2=create(b,'E2',1,'20,00',True);t_at,t=buy(e2,CARDS['fast_ok']);wait_ticket(t['ticketId'],'confirmed',t_at+5);admission(a,url,t['code'],'Ingresso inválido para este evento');record(11,'owner isolation and foreign code',event=e2,ticket=t['ticketId'],code=t['code'])
-            name3,e3,url3=create(a,'E3',5,'50,00',True);t5_at,t5=buy(e3,CARDS['slow_ok']);t6_at,t6=buy(e3,CARDS['fast_ok']);wait_ticket(t6['ticketId'],'confirmed',t6_at+5);assert ticket(t5['ticketId'])['status']=='pending';a.goto(url3);cancel_at=time.monotonic();assert cancel_at<t5_at+30;a.get_by_role('button',name='Cancelar evento',exact=True).click();assert time.monotonic()<t5_at+30;record(12,'cancel submitted before slow payment',event=e3,slow_ticket=t5['ticketId'],slow_code=t5['code'],fast_ticket=t6['ticketId'],fast_code=t6['code'],cancel_elapsed_s=cancel_at-t5_at)
+            b.goto(web+'/gestao/eventos/')
+            assert b.get_by_text(name,exact=True).count()==0
+            denied(b,url,name)
+            name2,created_e2,url2=create(b,'E2',1,'20,00',True)
+            e2=next(row['id'] for row in catalog().values() if row['name']==name2)
+            assert e2==created_e2
+            t_at,t=buy(e2,CARDS['fast_ok'])
+            wait_ticket(t['ticketId'],'confirmed',t_at+5)
+            denied(seed_p,url,name)
+            denied(anonymous,url,name)
+            admission(a,url,t['code'],'Ingresso inválido para este evento')
+            record(11,'owner isolation and foreign code after E2 discovery via API',
+                   event=e2,ticket=t['ticketId'],code=t['code'])
+            name3,e3,url3=create(a,'E3',5,'50,00',True);a.goto(url3);t5_at,t5=buy(e3,CARDS['slow_ok']);t6_at,t6=buy(e3,CARDS['fast_ok']);wait_ticket(t6['ticketId'],'confirmed',t6_at+5);assert ticket(t5['ticketId'])['status']=='pending';cancel_at=time.monotonic();assert cancel_at<t5_at+30;a.get_by_role('button',name='Cancelar evento',exact=True).click();assert time.monotonic()<t5_at+30;record(12,'cancel submitted before slow payment',event=e3,slow_ticket=t5['ticketId'],slow_code=t5['code'],fast_ticket=t6['ticketId'],fast_code=t6['code'],cancel_elapsed_s=cancel_at-t5_at)
             assert e3 not in catalog()
             anonymous.goto(web+'/')
             assert anonymous.get_by_text(name3,exact=True).count()==0
